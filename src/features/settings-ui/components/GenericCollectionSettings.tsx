@@ -6,6 +6,7 @@ import {
 import { userPreferenceDefinitions } from '@/domain/user-preferences/user-preferences';
 
 import { useLingui } from '@lingui/react/macro';
+import { useMemo } from 'react';
 import { ConfigRowType, EditConfigList } from './EditConfigList';
 
 type GenericCollectionSettingsProps = {
@@ -24,32 +25,36 @@ const GenericCollectionSettings = ({
   withOnChange
 }: GenericCollectionSettingsProps) => {
   const { t, i18n } = useLingui();
+  const rows: ConfigRowType[] = useMemo(
+    () => [
+      {
+        key: 'sort_by',
+        label: t`Sort items by...`,
+        type: 'enum',
+        values: [
+          { val: 'createdAt', label: t`Creation Date` },
+          { val: 'lastActivityAt', label: t`Updated Date` },
+          { val: 'order', label: t`Manual Order` }
+        ] as { val: CollectionItemSortType; label: string }[]
+      },
+      {
+        key: 'sort_descending',
+        label: t`In descending order`,
+        type: 'boolean',
+        if: state => state.sort_by === 'order'
+      },
+      {
+        key: 'stats_enabled',
+        label: i18n._(userPreferenceDefinitions['statsEnabled'].label),
+        type: 'boolean'
+      },
+      ...withRows
+    ],
+    [i18n, t, withRows]
+  );
   return (
     <EditConfigList
-      rows={[
-        {
-          key: 'sort_by',
-          label: t`Sort items by...`,
-          type: 'enum',
-          values: [
-            { val: 'createdAt', label: t`Creation Date` },
-            { val: 'updatedAt', label: t`Modified Date` },
-            { val: 'order', label: t`Manual Order` }
-          ] as { val: CollectionItemSortType; label: string }[]
-        },
-        {
-          key: 'sort_descending',
-          label: t`In descending order`,
-          type: 'boolean',
-          if: state => state.sort_by === 'order'
-        },
-        {
-          key: 'stats_enabled',
-          label: i18n._(userPreferenceDefinitions['statsEnabled'].label),
-          type: 'boolean'
-        },
-        ...withRows
-      ]}
+      rows={rows}
       initialState={{
         sort_by: defaultSettings.sort.by,
         sort_descending: defaultSettings.sort.descending,

@@ -24,14 +24,14 @@ type SortFilterInlineListProps = {
 };
 
 const buildChoices = (type: CollectionItemTypeValues) => {
-  const choices = ['createdAt', 'updatedAt'];
+  const choices: CollectionItemSortType[] = ['createdAt', 'lastActivityAt'];
   if (type === CollectionItemType.document) {
     choices.push('previewText');
   } else {
     choices.push('title');
   }
   choices.push('order');
-  return choices as CollectionItemSortType[];
+  return choices;
 };
 
 const SortFilterInlineList = ({

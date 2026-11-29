@@ -31,7 +31,7 @@ msgstr "{wordCount} words"
 msgid "a document"
 msgstr "a document"
 
-#: src/features/dev-tools/components/TasksCard.tsx:40
+#: src/features/dev-tools/components/TasksCard.tsx:33
 msgid "A document has pending changes"
 msgstr "A document has pending changes"
 
@@ -75,7 +75,7 @@ msgstr "Align left"
 msgid "Align right"
 msgstr "Align right"
 
-#: src/app/components/MainHeader.tsx:75
+#: src/app/components/MainHeader.tsx:79
 msgid "An error occurred during sync."
 msgstr "An error occurred during sync."
 
@@ -123,7 +123,7 @@ msgstr "cancel"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/features/dev-tools/components/TasksCard.tsx:176
+#: src/features/dev-tools/components/TasksCard.tsx:163
 msgid "Cancel Task"
 msgstr "Cancel Task"
 
@@ -160,7 +160,7 @@ msgstr "Choose a session length"
 msgid "Choose where to save your work"
 msgstr "Choose where to save your work"
 
-#: src/features/dev-tools/components/TasksCard.tsx:136
+#: src/features/dev-tools/components/TasksCard.tsx:123
 #: src/features/notifications-ui/Notifications.tsx:123
 msgid "close"
 msgstr "close"
@@ -244,7 +244,7 @@ msgstr "Default"
 msgid "Default sort field"
 msgstr "Default sort field"
 
-#: src/features/dev-tools/components/LogsCard.tsx:151
+#: src/features/dev-tools/components/LogsCard.tsx:139
 msgid "Delete All"
 msgstr "Delete All"
 
@@ -306,7 +306,7 @@ msgstr "Document grouped"
 msgid "Document History"
 msgstr "Document History"
 
-#: src/features/dev-tools/components/LogsCard.tsx:139
+#: src/features/dev-tools/components/LogsCard.tsx:127
 msgid "Download Logs"
 msgstr "Download Logs"
 
@@ -382,7 +382,7 @@ msgstr "go to current folder"
 msgid "Header {level}"
 msgstr "Header {level}"
 
-#: src/features/dev-tools/components/LogsCard.tsx:155
+#: src/features/dev-tools/components/LogsCard.tsx:143
 msgid "Hide Filters"
 msgstr "Hide Filters"
 
@@ -390,7 +390,7 @@ msgstr "Hide Filters"
 msgid "History idle time (s)"
 msgstr "History idle time (s)"
 
-#: src/features/dev-tools/components/TasksCard.tsx:43
+#: src/features/dev-tools/components/TasksCard.tsx:36
 msgid "History Maintenance"
 msgstr "History Maintenance"
 
@@ -434,7 +434,7 @@ msgstr "Include metadata in zip"
 msgid "Incorrect Metadata"
 msgstr "Incorrect Metadata"
 
-#: src/features/dev-tools/components/TasksCard.tsx:133
+#: src/features/dev-tools/components/TasksCard.tsx:120
 msgid "Inputs: {inputsStr} </br> {errorMsg}"
 msgstr "Inputs: {inputsStr} </br> {errorMsg}"
 
@@ -503,11 +503,11 @@ msgstr "Local:  {lastLocalChange}"
 msgid "Local: <0>never</0>"
 msgstr "Local: <0>never</0>"
 
-#: src/features/dev-tools/components/TasksCard.tsx:42
+#: src/features/dev-tools/components/TasksCard.tsx:35
 msgid "Log Maintenance"
 msgstr "Log Maintenance"
 
-#: src/features/dev-tools/components/LogsCard.tsx:87
+#: src/features/dev-tools/components/LogsCard.tsx:75
 msgid "Logs"
 msgstr "Logs"
 
@@ -560,10 +560,6 @@ msgstr "merged"
 msgid "Metadata found in the archive"
 msgstr "Metadata found in the archive"
 
-#: src/features/settings-ui/components/GenericCollectionSettings.tsx:36
-msgid "Modified Date"
-msgstr "Modified Date"
-
 #: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:121
 #: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:124
 msgid "Name"
@@ -573,7 +569,7 @@ msgstr "Name"
 msgid "Name your new profile"
 msgstr "Name your new profile"
 
-#: src/features/dev-tools/components/TasksCard.tsx:38
+#: src/features/dev-tools/components/TasksCard.tsx:31
 msgid "Native Storage"
 msgstr "Native Storage"
 
@@ -609,7 +605,7 @@ msgstr "New tag"
 msgid "no"
 msgstr "no"
 
-#: src/features/dev-tools/components/TasksCard.tsx:72
+#: src/features/dev-tools/components/TasksCard.tsx:59
 msgid "No pending tasks"
 msgstr "No pending tasks"
 
@@ -617,7 +613,7 @@ msgstr "No pending tasks"
 msgid "No tag yet"
 msgstr "No tag yet"
 
-#: src/features/dev-tools/components/TasksCard.tsx:59
+#: src/features/dev-tools/components/TasksCard.tsx:46
 #: src/features/notifications-ui/Notifications.tsx:62
 msgid "none"
 msgstr "none"
@@ -634,7 +630,7 @@ msgstr "Notebook Selection"
 msgid "Notebooks found in the archive, they will be converted to folders"
 msgstr "Notebooks found in the archive, they will be converted to folders"
 
-#: src/features/dev-tools/components/TasksCard.tsx:44
+#: src/features/dev-tools/components/TasksCard.tsx:37
 msgid "Notification Maintenance"
 msgstr "Notification Maintenance"
 
@@ -681,15 +677,15 @@ msgstr "Path"
 msgid "PCloud Configuration"
 msgstr "PCloud Configuration"
 
-#: src/features/dev-tools/components/TasksCard.tsx:41
+#: src/features/dev-tools/components/TasksCard.tsx:34
 msgid "Pending Document Version"
 msgstr "Pending Document Version"
 
-#: src/features/dev-tools/components/TasksCard.tsx:39
+#: src/features/dev-tools/components/TasksCard.tsx:32
 msgid "Pending Edits"
 msgstr "Pending Edits"
 
-#: src/features/dev-tools/components/TasksCard.tsx:45
+#: src/features/dev-tools/components/TasksCard.tsx:38
 msgid "Profile Cleanup"
 msgstr "Profile Cleanup"
 
@@ -701,7 +697,7 @@ msgstr "profile name"
 msgid "Profile Settings"
 msgstr "Profile Settings"
 
-#: src/features/dev-tools/components/TasksCard.tsx:104
+#: src/features/dev-tools/components/TasksCard.tsx:91
 msgid "Ran at:  {relativeDate} with errors"
 msgstr "Ran at:  {relativeDate} with errors"
 
@@ -758,7 +754,7 @@ msgstr "Restore Version"
 msgid "Rich text editor"
 msgstr "Rich text editor"
 
-#: src/features/dev-tools/components/TasksCard.tsx:165
+#: src/features/dev-tools/components/TasksCard.tsx:152
 msgid "Run Now"
 msgstr "Run Now"
 
@@ -770,11 +766,11 @@ msgstr "Save"
 msgid "Save your work"
 msgstr "Save your work"
 
-#: src/features/dev-tools/components/TasksCard.tsx:97
+#: src/features/dev-tools/components/TasksCard.tsx:84
 msgid "Scheduled at:  "
 msgstr "Scheduled at:  "
 
-#: src/features/dev-tools/components/TasksCard.tsx:65
+#: src/features/dev-tools/components/TasksCard.tsx:52
 msgid "Scheduled Tasks"
 msgstr "Scheduled Tasks"
 
@@ -811,12 +807,12 @@ msgstr "Session Mode"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/features/dev-tools/components/TasksCard.tsx:124
+#: src/features/dev-tools/components/TasksCard.tsx:111
 #: src/features/notifications-ui/Notifications.tsx:85
 msgid "Show details"
 msgstr "Show details"
 
-#: src/features/dev-tools/components/LogsCard.tsx:157
+#: src/features/dev-tools/components/LogsCard.tsx:145
 msgid "Show Filters"
 msgstr "Show Filters"
 
@@ -902,7 +898,7 @@ msgstr "The number of versions to keep per document. Set 0 for unlimited."
 msgid "This is different than the import / export of the collection. Your collection consists of your files and folders, and can be configured to synchronize with a cloud provider. The app settings consist of anything configured in this page and the Settings page."
 msgstr "This is different than the import / export of the collection. Your collection consists of your files and folders, and can be configured to synchronize with a cloud provider. The app settings consist of anything configured in this page and the Settings page."
 
-#: src/features/dev-tools/components/TasksCard.tsx:150
+#: src/features/dev-tools/components/TasksCard.tsx:137
 msgid "This will cancel the task"
 msgstr "This will cancel the task"
 
@@ -914,7 +910,7 @@ msgstr "This will delete this folder and move all its items to the current one."
 msgid "This will delete your existing data. Are you sure?"
 msgstr "This will delete your existing data. Are you sure?"
 
-#: src/features/dev-tools/components/TasksCard.tsx:141
+#: src/features/dev-tools/components/TasksCard.tsx:128
 msgid "This will execute the task immediately"
 msgstr "This will execute the task immediately"
 
@@ -974,6 +970,10 @@ msgstr "Updated at"
 #: src/features/collection-notes-ui/components/NotesActions.tsx:36
 msgid "Updated at: {relativeUpdatedAt}"
 msgstr "Updated at: {relativeUpdatedAt}"
+
+#: src/features/settings-ui/components/GenericCollectionSettings.tsx:36
+msgid "Updated Date"
+msgstr "Updated Date"
 
 #: src/features/synchronization-ui/settings-ui/components/providers/PCloudSettings.tsx:93
 msgid "US"
