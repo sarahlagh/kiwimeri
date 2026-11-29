@@ -4,6 +4,7 @@ type NetworkStatus = Pick<ConnectionStatus, 'connected'>;
 type NetworkStatusChangeListener = (status: NetworkStatus) => void;
 
 class NetworkService {
+  private enabled = true; // for tests
   private listeners: Set<NetworkStatusChangeListener> = new Set();
   private networkStatus: NetworkStatus = {
     connected: false

@@ -11,6 +11,7 @@ import { i18n } from '@lingui/core';
 // allow the log level to be applied to tests
 import { postInitMigrationService } from '@/core/db/post-init-migrations/post-init-migration.service';
 import { startDbListeners, stopDbListeners } from '@/core/db/store-listeners';
+import { networkService } from '@/core/infra/network.service';
 import { schedule } from '@/core/tasks/scheduler.service';
 import { historyService } from '@/domain/history/history.service';
 import localChangesService from '@/domain/synchronization/local-changes.service';
@@ -35,6 +36,8 @@ i18n.activate('en');
 
 beforeAll(async () => {
   syncService.initStatusListeners();
+  networkService['networkStatus'].connected = true;
+  await networkService.init();
   postInitMigrationService['enabled'] = false;
   historyService['enabled'] = false;
 });

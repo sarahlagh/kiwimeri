@@ -60,5 +60,8 @@ export default function Migration(_space: NoSchemaStore) {
     if (defaultSortBy?._v === 'updated' || defaultSortBy?._v === 'updatedAt') {
       _space.setCell(UP, 'defaultSortBy', 'value', { _v: 'lastActivityAt' });
     }
+    if (defaultSortBy?._v === 'created') {
+      _space.setCell(UP, 'defaultSortBy', 'value', { _v: 'createdAt' });
+    }
   });
 }
