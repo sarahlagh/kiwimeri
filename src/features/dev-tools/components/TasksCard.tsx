@@ -3,6 +3,7 @@ import { useQueryResults } from '@/core/db/queries-helper';
 import { schedule } from '@/core/tasks/scheduler.service';
 import { TaskNames } from '@/core/tasks/tasks-registry';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
+import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import { dateToStr } from '@/shared/misc/date-utils';
 import { defineI18nMap } from '@/shared/misc/i18n-utils';
 import AreYouSureAlert from '@/shared/modals/AreYouSureAlert';
@@ -24,15 +25,7 @@ import {
 } from '@ionic/react';
 import { msg, ph } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useEffect } from 'react';
 import fetchTasksQuery from '../queries/fetchTasksQuery';
-
-function onRouteEnter() {
-  fetchTasksQuery.initQuery();
-}
-function onRouteLeave() {
-  fetchTasksQuery.close();
-}
 
 const tasksLabels = defineI18nMap([
   [TaskNames.NATIVE_STORE_SAVE, msg`Native Storage`],
@@ -46,15 +39,9 @@ const tasksLabels = defineI18nMap([
 ]);
 
 const TasksCard = () => {
-  useEffect(() => {
-    onRouteEnter();
-    return () => {
-      onRouteLeave();
-    };
-  }, []);
-
   const { t, i18n } = useLingui();
   const isWideEnough = useIsWideEnough();
+  useLoadQuery(fetchTasksQuery, {});
   const tasks = useQueryResults(fetchTasksQuery);
   const noneLabel = t`none`;
 

@@ -26,18 +26,6 @@ import {
 import { AsId, TableIdFromSchema, WithId } from './types';
 
 export type SortCell<T> = Exclude<AsId<keyof T>, 'id'>;
-// export type SortCell<T> = AsId<keyof T>;
-
-function getQueries(storeId: StoreQueriesId) {
-  switch (storeId) {
-    case 'store':
-      return storeQueries;
-    case 'space':
-      return spaceQueries;
-    case 'spaceArchive':
-      return spaceArchiveQueries;
-  }
-}
 
 type QueryDefinition<
   Schema extends OptionalSchemas,
@@ -183,7 +171,14 @@ export class TinybaseQueryDefinition<
   }
 
   public getQueries() {
-    return getQueries(this.storeId);
+    switch (this.storeId) {
+      case 'store':
+        return storeQueries;
+      case 'space':
+        return spaceQueries;
+      case 'spaceArchive':
+        return spaceArchiveQueries;
+    }
   }
 }
 

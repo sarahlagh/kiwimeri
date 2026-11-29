@@ -19,7 +19,7 @@ const useGenericQueryInstance = <
   >,
   initialParams?: ParamDef
 ) => {
-  const [query] = useState(initialQuery.clone(querySuffix));
+  const [query] = useState(() => initialQuery.clone(querySuffix));
   useEffect(() => {
     // don't load params beyond init
     // this hook is supposed to be used with useGenericQueryParamsState

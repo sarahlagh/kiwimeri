@@ -11,7 +11,7 @@ const useLoadQuery = <
   QueryResult extends WithId<unknown>
 >(
   query: TinybaseQueryDefinition<Schema, RootTableId, ParamDef, QueryResult>,
-  initialParams?: ParamDef
+  initialParams: ParamDef
 ) => {
   useEffect(() => {
     return () => {
@@ -19,9 +19,7 @@ const useLoadQuery = <
     };
   }, []);
   useEffect(() => {
-    if (initialParams) {
-      query.loadParams(initialParams);
-    }
+    query.loadParams(initialParams);
   }, [initialParams]);
   return query;
 };

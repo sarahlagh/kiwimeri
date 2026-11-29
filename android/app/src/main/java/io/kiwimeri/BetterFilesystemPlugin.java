@@ -22,7 +22,6 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
-import java.io.EOFException;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -46,7 +45,7 @@ public class BetterFilesystemPlugin extends Plugin {
         int readOffset;
         long fileLength;
     }
-    private static record Chunk(String chunk, boolean eof) {}
+    private record Chunk(String chunk, boolean eof) {}
 
     private int idCount = 1;
     private static final Map<Integer, StreamedFile> streamedFiles = new HashMap<>();

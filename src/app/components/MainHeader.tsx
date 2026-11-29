@@ -60,6 +60,10 @@ const MainHeader = ({
   useEffect(() => {
     conflictsService.initConflictQueries();
     fetchRemotesQuery.initQuery();
+    return () => {
+      conflictsService.closeConflictQueries();
+      fetchRemotesQuery.close();
+    };
   }, []);
 
   function getColor() {

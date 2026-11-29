@@ -2,6 +2,7 @@ import { useQueryResults } from '@/core/db/queries-helper';
 import { appLevels, AppLogLevel } from '@/core/logs/logs';
 import { appLog } from '@/core/logs/logs.service';
 import GenericExportFileButton from '@/shared/buttons/GenericExportFileButton';
+import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import { dateToStr } from '@/shared/misc/date-utils';
 import {
   IonButton,
@@ -18,13 +19,6 @@ import {
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useRef, useState } from 'react';
 import fetchLogsQuery from '../queries/fetchLogsQuery';
-
-function onRouteEnter() {
-  fetchLogsQuery.initQuery();
-}
-function onRouteLeave() {
-  fetchLogsQuery.close();
-}
 
 function getColor(
   level: AppLogLevel
@@ -44,6 +38,7 @@ function getColor(
 
 const LogsCard = () => {
   const { t } = useLingui();
+  useLoadQuery(fetchLogsQuery, {});
   const [stateMap, setStateMap] = useState<{ [key in AppLogLevel]: boolean }>({
     trace: false,
     debug: true,
@@ -59,13 +54,6 @@ const LogsCard = () => {
   const logs = useQueryResults(fetchLogsQuery, 'ts', false).filter(l =>
     filters ? filters.includes(l.longLevelName) : true
   );
-
-  useEffect(() => {
-    onRouteEnter();
-    return () => {
-      onRouteLeave();
-    };
-  }, []);
 
   useEffect(() => {
     // scroll to last
