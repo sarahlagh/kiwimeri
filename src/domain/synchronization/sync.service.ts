@@ -8,18 +8,15 @@ export type SyncDirection = 'sync' | 'force-push' | 'force-pull';
 class SyncService {
   public initStatusListeners() {
     if (deviceSettings.isSyncEnabled()) {
-      networkService.onStatusUp(
-        '[storage reinit]',
-        () => {
-          setTimeout(async () => {
-            console.log(
-              '[sync] network connected - will attempt to re init remotes'
-            );
-            await this.reinit();
-          });
-        },
-        true
-      );
+      networkService.onStatusChange(status => {
+        if (!status.connected) return;
+        setTimeout(async () => {
+          console.log(
+            '[sync] network connected - will attempt to re init remotes'
+          );
+          await this.reinit();
+        });
+      });
     }
   }
 

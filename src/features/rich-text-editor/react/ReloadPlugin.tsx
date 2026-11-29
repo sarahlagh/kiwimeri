@@ -102,7 +102,7 @@ export default function ReloadPlugin(data: ReloadPluginProps) {
             }
           );
         } catch (e) {
-          console.error('unable to set selection', e);
+          console.warn('unable to set selection', e);
         }
       });
     });

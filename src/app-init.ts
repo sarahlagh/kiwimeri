@@ -1,4 +1,3 @@
-import { Network } from '@capacitor/network';
 import { postInitMigrationService } from './core/db/post-init-migrations/post-init-migration.service';
 import { space, store } from './core/db/store';
 import { startDbListeners } from './core/db/store-listeners';
@@ -21,12 +20,11 @@ export function appInit() {
 
   setTimeout(async () => {
     await postInitMigrationService.start(store, space);
-    const initialStatus = await Network.getStatus();
-    console.debug('[app-init] got initial network status', initialStatus);
-    networkService.init(initialStatus);
+
+    syncService.initStatusListeners();
+    await networkService.init();
 
     notebooksService.initNotebooks();
-    syncService.initStatusListeners();
     console.debug('[app-init] app started');
   });
 }

@@ -22,7 +22,6 @@ import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import MainLayout from './app/MainLayout';
 import InitialRoutingProvider from './app/providers/InitialRoutingProvider';
-import { NetworkStatusProvider } from './app/providers/NetworkStatusProvider';
 import TinybaseProvider from './app/providers/TinybaseProvider';
 import { ToastProvider } from './app/providers/ToastProvider';
 
@@ -43,19 +42,17 @@ const App = () => {
   return (
     <>
       <I18nProvider i18n={i18n}>
-        <NetworkStatusProvider>
-          <TinybaseProvider>
-            <ToastProvider>
-              <BrowserRouter>
-                <IonApp className={plt.getPlatform()}>
-                  <InitialRoutingProvider>
-                    <MainLayout />
-                  </InitialRoutingProvider>
-                </IonApp>
-              </BrowserRouter>
-            </ToastProvider>
-          </TinybaseProvider>
-        </NetworkStatusProvider>
+        <TinybaseProvider>
+          <ToastProvider>
+            <BrowserRouter>
+              <IonApp className={plt.getPlatform()}>
+                <InitialRoutingProvider>
+                  <MainLayout />
+                </InitialRoutingProvider>
+              </IonApp>
+            </BrowserRouter>
+          </ToastProvider>
+        </TinybaseProvider>
       </I18nProvider>
     </>
   );

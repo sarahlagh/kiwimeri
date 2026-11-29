@@ -1,4 +1,4 @@
-import { useNetworkStatus } from '@/app/context/NetworkStatusContext';
+import { useNetworkStatus } from '@/app/hooks/useNetworkStatus';
 import { APPICONS } from '@/constants';
 import {
   SyncDirection,
@@ -44,13 +44,6 @@ const SyncRemoteButton = ({
     const resp = await syncService.sync(direction, remote);
     if (onSyncEnd) onSyncEnd(resp);
   };
-  if (!networkStatus?.connected) {
-    return (
-      <IonButton disabled={true}>
-        <IonIcon icon={APPICONS.cloudOffline}></IonIcon>
-      </IonButton>
-    );
-  }
 
   const getIcon = () => {
     if (direction === 'sync') {
@@ -60,6 +53,14 @@ const SyncRemoteButton = ({
     if (direction === 'force-pull') return APPICONS.cloudDownload;
     return APPICONS.cloudUpload;
   };
+
+  if (!networkStatus.connected) {
+    return (
+      <IonButton disabled={true}>
+        <IonIcon icon={APPICONS.cloudOffline}></IonIcon>
+      </IonButton>
+    );
+  }
 
   return (
     <>

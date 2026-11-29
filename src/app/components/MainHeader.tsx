@@ -87,7 +87,7 @@ const MainHeader = ({
   return (
     <IonToolbar color={color}>
       <IonButtons slot="start">
-        <IonMenuButton></IonMenuButton>
+        <IonMenuButton />
       </IonButtons>
       {!editable && <IonTitle>{title}</IonTitle>}
       {editable && (

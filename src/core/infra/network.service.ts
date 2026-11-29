@@ -1,89 +1,44 @@
-import {
-  ConnectionStatus,
-  ConnectionStatusChangeListener,
-  Network
-} from '@capacitor/network';
+import { ConnectionStatus, Network } from '@capacitor/network';
+
+type NetworkStatus = Pick<ConnectionStatus, 'connected'>;
+type NetworkStatusChangeListener = (status: NetworkStatus) => void;
 
 class NetworkService {
-  private listeners: Map<string, ConnectionStatusChangeListener> = new Map();
+  private listeners: Set<NetworkStatusChangeListener> = new Set();
+  private networkStatus: NetworkStatus = {
+    connected: false
+  };
 
-  constructor(private networkStatus?: ConnectionStatus) {}
-
-  public init(networkStatus: ConnectionStatus) {
-    this.networkStatus = networkStatus;
-    this.fireInternalListeners(networkStatus);
+  public async init() {
+    const initialStatus = await Network.getStatus();
+    console.debug('[network] got initial network status', initialStatus);
+    this.networkStatus = { connected: initialStatus.connected };
+    this.notify(initialStatus);
 
     Network.addListener('networkStatusChange', status => {
-      if (this.networkStatus!.connected !== status.connected) {
+      if (this.networkStatus?.connected !== status.connected) {
         console.log('[network] network status changed', status);
-        this.networkStatus = status;
-        this.fireInternalListeners(status);
+        this.networkStatus = { connected: status.connected };
+        this.notify(this.networkStatus);
       }
     });
   }
 
-  private fireInternalListeners(status: ConnectionStatus) {
+  private notify(status: NetworkStatus) {
     console.debug(`[network] ${this.listeners.size} listeners to notify`);
-    this.listeners.values().forEach(listener => listener(status));
+    this.listeners.forEach(listener => listener(status));
   }
 
-  onStatusUp(callbackName: string, callback: () => void, onInit = false) {
-    console.debug(
-      '[network] adding "status up" listener',
-      callbackName,
-      this.listeners.size
-    );
-    this.listeners.set(callbackName, status => {
-      if (status.connected) {
-        console.debug(`[network]${callbackName} got status up`);
-        callback();
-      }
-    });
-    if (
-      onInit &&
-      this.networkStatus !== undefined &&
-      this.networkStatus.connected
-    ) {
-      this.listeners.get(callbackName)!(this.networkStatus);
-    }
-    return this.listeners.get(callbackName);
-  }
+  public onStatusChange = (callback: NetworkStatusChangeListener) => {
+    this.listeners.add(callback);
+    return () => {
+      this.listeners.delete(callback);
+    };
+  };
 
-  onStatusChange(
-    callbackName: string,
-    callback: (status: ConnectionStatus) => void,
-    onInit = false
-  ) {
-    console.debug(
-      '[network] adding "status change" listener',
-      callbackName,
-      this.listeners.size
-    );
-    this.listeners.set(callbackName, status => {
-      console.debug(
-        `[network]${callbackName} got a status change`,
-        status.connected
-      );
-      callback(status);
-    });
-    if (onInit && this.networkStatus !== undefined) {
-      this.listeners.get(callbackName)!(this.networkStatus);
-    }
-    return this.listeners.get(callbackName);
-  }
-
-  getStatus() {
+  public getStatus = () => {
     return this.networkStatus;
-  }
-
-  setStatus(networkStatus: ConnectionStatus) {
-    this.networkStatus = networkStatus;
-  }
-
-  stop() {
-    console.debug('[network] stop');
-    this.listeners.clear();
-  }
+  };
 }
 
 export const networkService = new NetworkService();
