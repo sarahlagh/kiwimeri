@@ -8,6 +8,7 @@ import { ROOT_COLLECTION } from '@/constants';
 import collectionService from '@/domain/collection/collection.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
+import { useCurrentNotebook } from '@/features/collection-notebooks-ui';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import { ReactNode, useEffect, useMemo } from 'react';
 import { Navigate, useLocation } from 'react-router';
@@ -19,23 +20,23 @@ type InitialRoutingProviderProps = {
 
 const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   const location = useLocation();
+  const notebook = useCurrentNotebook();
+  const rememberLastRoute = useDeviceSetting('rememberLastRoute');
+
   const searchParams = new URLSearchParams(location.search);
   const route = location.pathname;
-  const notebook = notebooksService.getCurrentNotebook();
   const folder = searchParams.get('folder') || notebook;
   const document = searchParams.get('document') || undefined;
   const docVersion = searchParams.get('docVersion') || undefined;
-  const rememberLastRoute = useDeviceSetting('rememberLastRoute');
 
   const routeContext = useMemo(
     () => ({
       route,
-      notebook,
       folder,
       document,
       docVersion
     }),
-    [route, notebook, folder, document, docVersion]
+    [route, folder, document, docVersion]
   );
 
   useEffect(() => {

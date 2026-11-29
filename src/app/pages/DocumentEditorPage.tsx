@@ -1,4 +1,5 @@
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
+import { useCurrentNotebook } from '@/features/collection-notebooks-ui';
 import { DocumentEditorHandle } from '@/features/document-editor';
 import { onTitleChangeFn } from '@/shared/misc/onTitleChangeFn';
 import { lazy, Suspense, useRef, useState } from 'react';
@@ -21,7 +22,7 @@ const CollectionItemBrowserList = lazy(() =>
 const DocumentEditorPage = () => {
   const editorRef = useRef<DocumentEditorHandle | null>(null);
   const routeCtx = useRouteContext();
-  const notebook = routeCtx.notebook;
+  const notebook = useCurrentNotebook();
   const docId = routeCtx.document || notebook;
   const parent = routeCtx.folder;
 

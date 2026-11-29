@@ -5,7 +5,6 @@ import { FOLDER_ROUTE } from '../routes';
 
 type RouteContextSpec = {
   route: string; // without search params
-  notebook: string;
   folder: string;
   document?: string;
   docVersion?: string;
@@ -13,7 +12,6 @@ type RouteContextSpec = {
 
 export const RouteContext = createContext<RouteContextSpec | undefined>({
   route: FOLDER_ROUTE,
-  notebook: DEFAULT_NOTEBOOK_ID,
   folder: DEFAULT_NOTEBOOK_ID
 });
 
