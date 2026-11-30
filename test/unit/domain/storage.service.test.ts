@@ -762,6 +762,10 @@ describe('storage service', () => {
         const { items, notes } = scenario.bulkOperation();
         collectionService.saveItems(items);
         annotsService.saveNotes(notes);
+        // exportJson doesn't export prefs! -> ignore in test, or change that?
+        // prefs?.forEach(pref =>
+        //   userPrefs.set(pref.id as UserPreferenceKey, pref.value._v)
+        // );
         const exportedContent = storageService.exportJson(true);
         storageService.nukeStorage();
         vi.setSystemTime(init);

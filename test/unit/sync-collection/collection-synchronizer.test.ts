@@ -1472,9 +1472,14 @@ describe('collection synchronizer', () => {
         vi.setSystemTime(init);
         const before = Date.now();
 
-        const { items, notes, updatedAt } = scenario.bulkOperation();
+        const { items, notes, prefs, updatedAt } = scenario.bulkOperation();
 
-        await driver.setCollectionContentWithAnnots(items, notes, updatedAt);
+        await driver.setCollectionContentWithAnnotsAndPrefs(
+          items,
+          notes,
+          prefs || [],
+          updatedAt
+        );
         await synchronizer.sync();
         vi.advanceTimersByTime(100);
 

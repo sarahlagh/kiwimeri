@@ -84,9 +84,10 @@ class CollectionSettingsService {
     valToMerge: CollectionItemSettings[K],
     callback?: (cellValue: CollectionItemSettings) => void
   ) {
-    if (!callback)
+    if (!callback) {
       callback = cellValue =>
         collectionService.setItemSettings(rowId, cellValue);
+    }
     let cellValue: CollectionItemSettings | undefined = space.getCell(
       C,
       rowId,
@@ -152,6 +153,10 @@ class CollectionSettingsService {
 
   public getFolderSettings(rowId: Id): FolderSettings | undefined {
     return space.getCell(C, rowId, 'settings') as FolderSettings;
+  }
+
+  public deleteFolderSettings(rowId: Id) {
+    collectionService.setItemSettings(rowId, null);
   }
 
   public getDocumentSettings(rowId: Id): DocumentSettings | undefined {

@@ -99,6 +99,7 @@ export const cellEquals = (
   cell2?: DbSerializableData | unknown
 ): boolean => {
   if (cell1 === cell2) return true;
+  if (cell1 === undefined && cell2 === undefined) return true;
   if (!(cell1 instanceof Object) || !(cell2 instanceof Object)) return false;
   // array comparison
   if (Array.isArray(cell1) && Array.isArray(cell2)) {

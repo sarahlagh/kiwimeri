@@ -466,14 +466,13 @@ class StorageMergeService {
     spaceDocContent.startTransaction();
     space.startTransaction();
     try {
+      if (withUserPrefs) {
+        this.set(structuredClone(content), 'userPrefs', UP);
+      }
       this.setWithContent(structuredClone(content), 'items', C);
       projectionEngine.__backfillProjectedStates();
       this.setWithContent(structuredClone(content), 'annots', A);
       projectionEngine.__updateAllActivityAtBulk();
-
-      if (withUserPrefs) {
-        this.set(structuredClone(content), 'userPrefs', UP);
-      }
 
       this.__handleDeletedRows(projectionEngine, changes);
       if (beforeTransactionEnds) beforeTransactionEnds();

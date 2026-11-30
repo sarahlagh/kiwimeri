@@ -59,6 +59,23 @@
    - [x] doc was the newest: annot2
    - [x] doc wasn't the newest: annot1
 
+### effective settings
+
+- [x] changing space defaults affects all children inheriting root
+- [x] same with extended data
+- [x] changing notebook defaults affects all children inheriting it
+- [x] changing folder settings affects all children already inheriting it: fol8 change
+- [x] changing folder settings affects all children inheriting it directly: fol6 change
+- [x] changing folder settings affects all children inheriting it, breaking previous inheritance: fol10 change
+- [x] removing folder settings affects all children inheriting it, breaking previous inheritance: reset fol8
+- [x] ungrouping (delete folder, move children up) with settings affects all children inheriting it: fol8
+- [x] ungrouping (delete folder, move children up) with inherited settings does nothing: fol9
+- [x] moving folder with settings does not break previous settings inheritance: fol8 -> N5
+- [x] moving folder with inherited settings under a folder with settings does break previous settings inheritance: fol10 -> fol8
+- [x] moving folder with inherited settings under a folder with different inherited settings does break previous settings inheritance: fol10 -> fol9
+- [x] moving folder with inherited settings under a folder with default space inherited settings does break previous settings inheritance: fol10 -> fol5
+- [x] moving folder with default space inherited settings under another with default space inherited settings does not break previous settings inheritance: fol5 -> N5
+
 ```
 0
    ~~N1~~
@@ -85,4 +102,25 @@ N6
       doc7
         annot3
         annot4
+```
+
+extended:
+```
+N6
+   fol5
+   fol4*
+      doc7
+        annot3
+        annot4
+      fol6 // new
+         doc8
+            annot5
+         fol8*
+            fol9
+               doc9
+               doc10
+      fol10 // new
+         doc11
+         fol11
+            fol12
 ```

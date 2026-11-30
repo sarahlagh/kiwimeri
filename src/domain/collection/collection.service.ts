@@ -304,7 +304,7 @@ class CollectionService {
     return contentToAppend;
   }
 
-  public setItemSettings(rowId: Id, settings: CollectionItemSettings) {
+  public setItemSettings(rowId: Id, settings: CollectionItemSettings | null) {
     this.setItemField(rowId, 'settings', settings);
   }
 
@@ -392,14 +392,14 @@ class CollectionService {
   public setItemField(
     rowId: Id,
     key: CollectionItemUpdatableFieldEnum,
-    value: DbSerializableData,
+    value: DbSerializableData | null,
     flags?: {
       skipVersion?: boolean;
       skipAncestryRecalc?: boolean;
     }
   ) {
     const oldValue = this.getItemField(rowId, key);
-    if (cellEquals(oldValue, value)) {
+    if (cellEquals(oldValue, value !== null ? value : undefined)) {
       console.debug('no change, skipping', rowId, key);
       return false; // don't add unnecessary changes
     }
@@ -408,6 +408,7 @@ class CollectionService {
     // title and content are real changes, order and settings are not (won't trigger an update ts)
     const isRowUpdateChange = this.shouldTriggerActivityChange(key);
     const isParentChange = key === 'parentId';
+    const isSettingsChange = key === 'settings';
 
     const projectionEngine = new ProjectionEngine();
     space.transaction(() => {
@@ -416,7 +417,7 @@ class CollectionService {
         projectionEngine.$setCollectionCell(
           rowId,
           `${key}_meta`,
-          setMetaField(updatedAt, `${value}`)
+          setMetaField(updatedAt, value)
         );
       }
       if (isRowUpdateChange) {
@@ -425,7 +426,7 @@ class CollectionService {
       }
 
       if (isParentChange) {
-        projectionEngine.__propagateBreadcrumbChangesToSelfAndChildren(rowId);
+        projectionEngine.__propagateProjectionChangesToSelfAndChildren(rowId);
         if (flags?.skipAncestryRecalc !== true) {
           // must update ancestry of old and new parent
           projectionEngine.__recalcAncestryLastActivityAt([
@@ -433,6 +434,10 @@ class CollectionService {
             value as string
           ]);
         }
+      }
+
+      if (isSettingsChange) {
+        projectionEngine.__propagateProjectionChangesToSelfAndChildren(rowId);
       }
 
       if (CollectionItemResetConflictFields.includes(key)) {

@@ -209,6 +209,24 @@ export class InMemDriver extends CloudStorageDriver {
     } as RemoteCollectionFileContent);
   }
 
+  public setCollectionContentWithAnnotsAndPrefs(
+    items: TableOf<BaseCollectionItem> | CollectionItem[],
+    annots: TableOf<BaseDocAnnotation> | DocAnnotation[],
+    prefs: TableOf<BaseUserPreference> | UserPreference[],
+    updated: number
+  ) {
+    const _itemsArr = Array.isArray(items) ? items : toArray(items);
+    const _annotsArr = Array.isArray(annots) ? annots : toArray(annots);
+    const _prefsArr = Array.isArray(prefs) ? prefs : toArray(prefs);
+    return this.setContent({
+      i: minimizeItemsForStorage(_itemsArr),
+      a: minimizeAnnotForStorage(_annotsArr),
+      o: minimizePrefsForStorage(_prefsArr),
+      u: updated,
+      _v: REMOTE_COLLECTION_SCHEMA_VERSION
+    } as RemoteCollectionFileContent);
+  }
+
   public setCollectionContent(
     items: TableOf<BaseCollectionItem> | CollectionItem[],
     updated: number

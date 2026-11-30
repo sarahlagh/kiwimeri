@@ -7,6 +7,8 @@ import notebooksService from '@/domain/collection/notebooks.service';
 import { ProjectionEngine } from '@/domain/collection/projection-engine';
 import { storageService } from '@/domain/space-merging/storage.service';
 import localChangesService from '@/domain/synchronization/local-changes.service';
+import { UserPreferenceKey } from '@/domain/user-preferences/user-preferences';
+import { userPrefs } from '@/domain/user-preferences/user-preferences.service';
 import { oneDocument, oneFolder } from '@@/_setup/test.utils';
 import { describe, expect, it } from 'vitest';
 import {
@@ -242,10 +244,13 @@ describe('derived state', () => {
             vi.setSystemTime(init);
             const before = Date.now();
 
-            const { items, notes } = scenario.bulkOperation();
+            const { items, notes, prefs } = scenario.bulkOperation();
 
             collectionService.saveItems(items);
             annotsService.saveNotes(notes);
+            prefs?.forEach(pref =>
+              userPrefs.set(pref.id as UserPreferenceKey, pref.value._v)
+            );
             vi.advanceTimersByTime(100);
 
             const expectedData = scenario.expected(before);

@@ -1,8 +1,10 @@
 import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
+import { setMetaField } from '@/core/db/types';
 import { CollectionItem } from '@/domain/collection/collection';
 import { SpaceSettings } from '@/domain/collection/collection-settings';
+import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
 import {
   ItemViewRow,
@@ -11,6 +13,8 @@ import {
 import { annotsService } from '@/domain/collection/doc-annotations.service';
 import { DocAnnotation } from '@/domain/collection/document-annotations';
 import notebooksService from '@/domain/collection/notebooks.service';
+import { UserPreference } from '@/domain/user-preferences/user-preferences';
+import { userPrefs } from '@/domain/user-preferences/user-preferences.service';
 import {
   fakeTimersDelay,
   getNewContent,
@@ -30,6 +34,7 @@ type Scenario = {
     // returns data to be applied in bulk (saveItems, restore json, sync)
     items: CollectionItem[];
     notes: DocAnnotation[];
+    prefs?: UserPreference[];
     updatedAt: number;
   };
   expected: (bulkTs: number) => {
@@ -167,7 +172,7 @@ function initData() {
 
 /**
  * derived states:
- * collection's projected state: fullPath, nearestNotebookId, lastActivityAt
+ * collection's projected state: fullPath, nearestNotebookId, lastActivityAt, effectiveSettings, inheritedFrom
  * collection's view: previewText
  * annotation's view: previewText
  * see derived-state.matrix.md
@@ -1530,6 +1535,867 @@ export const annotsScenarios: Scenario[] = [
   }
 ];
 
+function initExtendedData() {
+  const { items, notes } = initData();
+  const fol4 = items.find(d => d.id === 'fol4')!;
+  vi.advanceTimersByTime(fakeTimersDelay);
+  fol4.settings = {
+    sort: {
+      by: 'lastActivityAt',
+      descending: true
+    }
+  };
+  const now = Date.now(); // bulk + 23
+  fol4.settings_meta = setMetaField(now);
+  fol4.updatedAt = now;
+  ///////////////////////////////////////
+  const fol6 = oneFolder('fol6', 'fol4', 'fol6'); // bulk + 24
+  items.push(fol6);
+  const doc8 = oneDocument('doc8', 'fol6', 'doc8'); // bulk + 25
+  doc8.content = getNewContent('doc8 preview');
+  items.push(doc8);
+  const annot5 = oneNote('doc8', 'annot5'); // bulk + 26
+  annot5.content = getNewContent('annot5 preview');
+  notes.push(annot5);
+  const fol8 = oneFolder('fol8', 'fol6', 'fol8'); // bulk + 27
+  fol8.settings = {
+    sort: {
+      by: 'title',
+      descending: false
+    },
+    statsEnabled: true
+  };
+  fol8.settings_meta = setMetaField(fol8.createdAt);
+  items.push(fol8);
+  const fol9 = oneFolder('fol9', 'fol8', 'fol9'); // bulk + 28
+  items.push(fol9);
+  const doc9 = oneDocument('doc9', 'fol9', 'doc9'); // bulk + 29
+  doc9.content = getNewContent('doc9 preview');
+  items.push(doc9);
+  const doc10 = oneDocument('doc10', 'fol9', 'doc10'); // bulk + 30
+  doc10.content = getNewContent('doc10 preview');
+  items.push(doc10);
+  const fol10 = oneFolder('fol10', 'fol4', 'fol10'); // bulk + 31
+  items.push(fol10);
+  const doc11 = oneDocument('doc11', 'fol10', 'doc11'); // bulk + 32
+  doc11.content = getNewContent('doc11 preview');
+  items.push(doc11);
+  const fol11 = oneFolder('fol11', 'fol10', 'fol11'); // bulk + 33
+  items.push(fol11);
+  const fol12 = oneFolder('fol12', 'fol11', 'fol12'); // bulk + 34
+  items.push(fol12);
+  return { items, notes, updatedAt: fol12.createdAt };
+}
+
+function extendedData(bulk: number) {
+  const data = baseData(bulk);
+  data['N6'].lastActivityAt = ts(bulk, 35);
+
+  const effectiveSettings4: any = {
+    sort: {
+      by: 'lastActivityAt',
+      descending: true
+    }
+  };
+  const effectiveSettings8: any = {
+    sort: {
+      by: 'title',
+      descending: false
+    },
+    statsEnabled: true
+  };
+  data['fol4'].updatedAt = ts(bulk, 24);
+  data['fol4'].lastActivityAt = ts(bulk, 35);
+  data['fol4'].effectiveSettings = effectiveSettings4;
+  data['fol4'].inheritedFrom = 'fol4';
+  data['doc7'].effectiveSettings = effectiveSettings4;
+  data['doc7'].inheritedFrom = 'fol4';
+  const newData = {
+    fol6: {
+      createdAt: ts(bulk, 25),
+      updatedAt: ts(bulk, 25),
+      lastActivityAt: ts(bulk, 31),
+      fullPath: ['N6', 'fol4', 'fol6'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings4,
+      inheritedFrom: 'fol4'
+    },
+    doc8: {
+      createdAt: ts(bulk, 26),
+      updatedAt: ts(bulk, 26),
+      lastActivityAt: ts(bulk, 27),
+      fullPath: ['N6', 'fol4', 'fol6', 'doc8'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings4,
+      inheritedFrom: 'fol4',
+      previewText: 'doc8 preview'
+    },
+    annot5: {
+      createdAt: ts(bulk, 27),
+      updatedAt: ts(bulk, 27),
+      previewText: 'annot5 preview'
+    },
+    fol8: {
+      createdAt: ts(bulk, 28),
+      updatedAt: ts(bulk, 28),
+      lastActivityAt: ts(bulk, 31),
+      fullPath: ['N6', 'fol4', 'fol6', 'fol8'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings8,
+      inheritedFrom: 'fol8'
+    },
+    fol9: {
+      createdAt: ts(bulk, 29),
+      updatedAt: ts(bulk, 29),
+      lastActivityAt: ts(bulk, 31),
+      fullPath: ['N6', 'fol4', 'fol6', 'fol8', 'fol9'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings8,
+      inheritedFrom: 'fol8'
+    },
+    doc9: {
+      createdAt: ts(bulk, 30),
+      updatedAt: ts(bulk, 30),
+      lastActivityAt: ts(bulk, 30),
+      fullPath: ['N6', 'fol4', 'fol6', 'fol8', 'fol9', 'doc9'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings8,
+      inheritedFrom: 'fol8',
+      previewText: 'doc9 preview'
+    },
+    doc10: {
+      createdAt: ts(bulk, 31),
+      updatedAt: ts(bulk, 31),
+      lastActivityAt: ts(bulk, 31),
+      fullPath: ['N6', 'fol4', 'fol6', 'fol8', 'fol9', 'doc10'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings8,
+      inheritedFrom: 'fol8',
+      previewText: 'doc10 preview'
+    },
+    fol10: {
+      createdAt: ts(bulk, 32),
+      updatedAt: ts(bulk, 32),
+      lastActivityAt: ts(bulk, 35),
+      fullPath: ['N6', 'fol4', 'fol10'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings4,
+      inheritedFrom: 'fol4'
+    },
+    doc11: {
+      createdAt: ts(bulk, 33),
+      updatedAt: ts(bulk, 33),
+      lastActivityAt: ts(bulk, 33),
+      fullPath: ['N6', 'fol4', 'fol10', 'doc11'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings4,
+      inheritedFrom: 'fol4',
+      previewText: 'doc11 preview'
+    },
+    fol11: {
+      createdAt: ts(bulk, 34),
+      updatedAt: ts(bulk, 34),
+      lastActivityAt: ts(bulk, 35),
+      fullPath: ['N6', 'fol4', 'fol10', 'fol11'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings4,
+      inheritedFrom: 'fol4'
+    },
+    fol12: {
+      createdAt: ts(bulk, 35),
+      updatedAt: ts(bulk, 35),
+      lastActivityAt: ts(bulk, 35),
+      fullPath: ['N6', 'fol4', 'fol10', 'fol11', 'fol12'],
+      nearestNotebookId: 'N6',
+      effectiveSettings: effectiveSettings4,
+      inheritedFrom: 'fol4'
+    }
+  };
+  return { ...data, ...newData };
+}
+
+export const effectiveSettingsScenarios: Scenario[] = [
+  {
+    description:
+      'changing space defaults before operation affects all children inheriting root',
+    applyLocalData() {
+      userPrefs.set('defaultSortBy', 'title');
+      userPrefs.set('statsEnabled', true);
+    },
+    bulkOperation() {
+      const data = initData();
+      const now = Date.now();
+      return {
+        ...data,
+        prefs: [
+          { id: 'defaultSortBy', value: { _v: 'title' }, updatedAt: now },
+          { id: 'statsEnabled', value: { _v: true }, updatedAt: now }
+        ]
+      };
+    },
+    expected(bulk) {
+      const base = baseData(bulk) as any;
+      Object.keys(base).forEach(rowId => {
+        if ('effectiveSettings' in base[rowId]) {
+          base[rowId].effectiveSettings = {
+            sort: { by: 'title', descending: false },
+            statsEnabled: true
+          };
+        }
+      });
+      return base;
+    }
+  },
+  {
+    description: 'changing space defaults affects all children inheriting root',
+    applyLocalData() {
+      const { items, notes } = initData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      userPrefs.set('defaultSortBy', 'title');
+      userPrefs.set('statsEnabled', true);
+    },
+    bulkOperation() {
+      const data = initData();
+      const now = Date.now();
+      return {
+        ...data,
+        prefs: [
+          { id: 'defaultSortBy', value: { _v: 'title' }, updatedAt: now },
+          { id: 'statsEnabled', value: { _v: true }, updatedAt: now }
+        ]
+      };
+    },
+    expected(bulk) {
+      const base = baseData(bulk) as any;
+      Object.keys(base).forEach(rowId => {
+        if ('effectiveSettings' in base[rowId]) {
+          base[rowId].effectiveSettings = {
+            sort: { by: 'title', descending: false },
+            statsEnabled: true
+          };
+        }
+      });
+      return base;
+    }
+  },
+  {
+    description:
+      'changing space defaults affects all children directly inheriting root',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      userPrefs.set('defaultSortBy', 'title');
+      userPrefs.set('statsEnabled', true);
+    },
+    bulkOperation() {
+      const data = initExtendedData();
+      const now = Date.now();
+      return {
+        ...data,
+        prefs: [
+          { id: 'defaultSortBy', value: { _v: 'title' }, updatedAt: now },
+          { id: 'statsEnabled', value: { _v: true }, updatedAt: now }
+        ]
+      };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk) as any;
+      Object.keys(base)
+        .filter(
+          rowId =>
+            ![
+              'fol4',
+              'doc7',
+              'fol6',
+              'doc8',
+              'fol8',
+              'fol9',
+              'doc9',
+              'doc10',
+              'fol10',
+              'doc11',
+              'fol11',
+              'fol12'
+            ].includes(rowId)
+        )
+        .forEach(rowId => {
+          if ('effectiveSettings' in base[rowId]) {
+            base[rowId].effectiveSettings = {
+              sort: { by: 'title', descending: false },
+              statsEnabled: true
+            };
+          }
+        });
+
+      return base;
+    }
+  },
+  {
+    description:
+      'changing notebook defaults affects all children inheriting it',
+    applyLocalData() {
+      const { items, notes } = initData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.setNotebookDefaultSort('N6', {
+        by: 'lastActivityAt',
+        descending: true
+      });
+    },
+    bulkOperation() {
+      const { items, notes } = initData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'N6');
+      items[idx].settings = {
+        sort: {
+          by: 'lastActivityAt',
+          descending: true
+        }
+      };
+      const now = Date.now();
+      items[idx].updatedAt = now;
+      items[idx].settings_meta = setMetaField(now);
+      return { items, notes, updatedAt: now };
+    },
+    expected(bulk) {
+      const effectiveSettings: any = {
+        sort: {
+          by: 'lastActivityAt',
+          descending: true
+        }
+      };
+      const base = baseData(bulk);
+      base['N6'].updatedAt = _ts(bulk, 1);
+      base['N6'].lastActivityAt = _ts(bulk, 1);
+      base['N6'].effectiveSettings = effectiveSettings;
+      base['N6'].inheritedFrom = 'N6';
+      base['fol4'].effectiveSettings = effectiveSettings;
+      base['fol4'].inheritedFrom = 'N6';
+      base['fol5'].effectiveSettings = effectiveSettings;
+      base['fol5'].inheritedFrom = 'N6';
+      base['doc5'].effectiveSettings = effectiveSettings;
+      base['doc5'].inheritedFrom = 'N6';
+      base['doc6'].effectiveSettings = effectiveSettings;
+      base['doc6'].inheritedFrom = 'N6';
+      base['doc7'].effectiveSettings = effectiveSettings;
+      base['doc7'].inheritedFrom = 'N6';
+      return base;
+    }
+  },
+  {
+    description:
+      'changing folder settings affects all children already inheriting it',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.setFolderSettings('fol8', {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      });
+    },
+    bulkOperation() {
+      const { items, notes } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol8');
+      items[idx].settings = {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      };
+      const now = Date.now();
+      items[idx].updatedAt = now;
+      items[idx].settings_meta = setMetaField(now);
+      return { items, notes, updatedAt: now };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      const effectiveSettings8: any = {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      };
+      base['N6'].lastActivityAt = _ts(bulk, 13);
+      base['fol4'].lastActivityAt = _ts(bulk, 13);
+      base['fol6'].lastActivityAt = _ts(bulk, 13);
+      base['fol8'].lastActivityAt = _ts(bulk, 13);
+      base['fol8'].lastActivityAt = _ts(bulk, 13);
+      base['fol8'].updatedAt = _ts(bulk, 13);
+      base['fol8'].effectiveSettings = effectiveSettings8;
+      base['fol9'].effectiveSettings = effectiveSettings8;
+      base['doc9'].effectiveSettings = effectiveSettings8;
+      base['doc10'].effectiveSettings = effectiveSettings8;
+      return base;
+    }
+  },
+  {
+    description:
+      'changing folder settings affects all children inheriting it directly',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.setFolderSettings('fol6', {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      });
+    },
+    bulkOperation() {
+      const { items, notes } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol6');
+      items[idx].settings = {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      };
+      const now = Date.now();
+      items[idx].updatedAt = now;
+      items[idx].settings_meta = setMetaField(now);
+      return { items, notes, updatedAt: now };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      const effectiveSettings6: any = {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      };
+      base['N6'].lastActivityAt = _ts(bulk, 13);
+      base['fol4'].lastActivityAt = _ts(bulk, 13);
+      base['fol6'].lastActivityAt = _ts(bulk, 13);
+      base['fol6'].updatedAt = _ts(bulk, 13);
+      base['fol6'].effectiveSettings = effectiveSettings6;
+      base['fol6'].inheritedFrom = 'fol6';
+      base['doc8'].effectiveSettings = effectiveSettings6;
+      base['doc8'].inheritedFrom = 'fol6';
+      return base;
+    }
+  },
+  {
+    description:
+      'changing folder settings affects all children inheriting it, breaking previous inheritance',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.setFolderSettings('fol10', {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      });
+    },
+    bulkOperation() {
+      const { items, notes } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol10');
+      items[idx].settings = {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      };
+      const now = Date.now();
+      items[idx].updatedAt = now;
+      items[idx].settings_meta = setMetaField(now);
+      return { items, notes, updatedAt: now };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      const effectiveSettings10: any = {
+        sort: {
+          by: 'title',
+          descending: false
+        }
+      };
+      base['N6'].lastActivityAt = _ts(bulk, 13);
+      base['fol4'].lastActivityAt = _ts(bulk, 13);
+      base['fol10'].updatedAt = _ts(bulk, 13);
+      base['fol10'].lastActivityAt = _ts(bulk, 13);
+      base['fol10'].effectiveSettings = effectiveSettings10;
+      base['fol10'].inheritedFrom = 'fol10';
+      base['doc11'].effectiveSettings = effectiveSettings10;
+      base['doc11'].inheritedFrom = 'fol10';
+      base['fol11'].effectiveSettings = effectiveSettings10;
+      base['fol11'].inheritedFrom = 'fol10';
+      base['fol12'].effectiveSettings = effectiveSettings10;
+      base['fol12'].inheritedFrom = 'fol10';
+      return base;
+    }
+  },
+  {
+    description:
+      'removing folder settings affects all children inheriting it, breaking previous inheritance',
+    appliesToSaveItems: false,
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.deleteFolderSettings('fol8');
+    },
+    bulkOperation() {
+      const { items, notes } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol8');
+      delete items[idx].settings;
+      const now = Date.now();
+      items[idx].updatedAt = Date.now();
+      items[idx].settings_meta = setMetaField(now);
+      return { items, notes, updatedAt: now };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      const effectiveSettings4 = base['fol4'].effectiveSettings;
+      base['N6'].lastActivityAt = _ts(bulk, 13);
+      base['fol4'].lastActivityAt = _ts(bulk, 13);
+      base['fol6'].lastActivityAt = _ts(bulk, 13);
+      base['fol8'].lastActivityAt = _ts(bulk, 13);
+      base['fol8'].lastActivityAt = _ts(bulk, 13);
+      base['fol8'].updatedAt = _ts(bulk, 13);
+      base['fol8'].effectiveSettings = effectiveSettings4;
+      base['fol8'].inheritedFrom = 'fol4';
+      base['fol9'].effectiveSettings = effectiveSettings4;
+      base['fol9'].inheritedFrom = 'fol4';
+      base['doc9'].effectiveSettings = effectiveSettings4;
+      base['doc9'].inheritedFrom = 'fol4';
+      base['doc10'].effectiveSettings = effectiveSettings4;
+      base['doc10'].inheritedFrom = 'fol4';
+      return base;
+    }
+  },
+  {
+    description:
+      'ungrouping (delete folder, move children up) with settings affects all children inheriting it',
+    appliesToSaveItems: false,
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      collectionService.deleteItem('fol8', { moveItemsUp: true });
+    },
+    bulkOperation() {
+      const { items, notes } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const now = Date.now();
+      const idx = items.findIndex(d => d.id === 'fol8');
+      items.splice(idx, 1); // remove fol8
+      {
+        const idx = items.findIndex(d => d.id === 'fol9');
+        items[idx].parentId = 'fol6';
+        items[idx].parentId_meta = setMetaField(now);
+      }
+      return { items, notes, updatedAt: now };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk) as any;
+      const effectiveSettings4 = base['fol4'].effectiveSettings;
+      delete base['fol8'];
+      base['fol9'].fullPath = ['N6', 'fol4', 'fol6', 'fol9'];
+      base['doc9'].fullPath = ['N6', 'fol4', 'fol6', 'fol9', 'doc9'];
+      base['doc10'].fullPath = ['N6', 'fol4', 'fol6', 'fol9', 'doc10'];
+      base['fol9'].effectiveSettings = effectiveSettings4;
+      base['fol9'].inheritedFrom = 'fol4';
+      base['doc9'].effectiveSettings = effectiveSettings4;
+      base['doc9'].inheritedFrom = 'fol4';
+      base['doc10'].effectiveSettings = effectiveSettings4;
+      base['doc10'].inheritedFrom = 'fol4';
+      return base;
+    }
+  },
+  {
+    description:
+      'ungrouping (delete folder, move children up) with inherited settings does nothing',
+    appliesToSaveItems: false,
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      collectionService.deleteItem('fol9', { moveItemsUp: true });
+    },
+    bulkOperation() {
+      const { items, notes } = initExtendedData();
+      const now = Date.now();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol9');
+      items.splice(idx, 1); // remove
+      ['doc9', 'doc10'].forEach(id => {
+        const idx = items.findIndex(d => d.id === id);
+        items[idx].parentId = 'fol8';
+        items[idx].parentId_meta = setMetaField(now);
+      });
+      return { items, notes, updatedAt: now };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk) as any;
+      delete base['fol9'];
+      base['doc9'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'doc9'];
+      base['doc10'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'doc10'];
+      return base;
+    }
+  },
+  {
+    description:
+      'moving folder with settings does not break previous settings inheritance',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      collectionService.setItemParent('fol8', 'N5');
+    },
+    bulkOperation() {
+      const { items, notes, updatedAt } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol8');
+      const fol2 = items[idx];
+      fol2.parentId = 'N5';
+      fol2.parentId_meta._u = Date.now();
+      return { items, notes, updatedAt };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      base['N5'].lastActivityAt = base['fol8'].lastActivityAt;
+      base['fol6'].lastActivityAt = base['annot5'].createdAt;
+      base['fol8'].fullPath = ['N5', 'fol8'];
+      base['fol8'].nearestNotebookId = 'N5';
+      base['fol9'].fullPath = ['N5', 'fol8', 'fol9'];
+      base['fol9'].nearestNotebookId = 'N5';
+      base['doc9'].fullPath = ['N5', 'fol8', 'fol9', 'doc9'];
+      base['doc9'].nearestNotebookId = 'N5';
+      base['doc10'].fullPath = ['N5', 'fol8', 'fol9', 'doc10'];
+      base['doc10'].nearestNotebookId = 'N5';
+      return base;
+    }
+  },
+  {
+    description:
+      'moving folder with inherited settings under a folder with settings does break previous settings inheritance',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      collectionService.setItemParent('fol10', 'fol8');
+    },
+    bulkOperation() {
+      const { items, notes, updatedAt } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol10');
+      const fol2 = items[idx];
+      fol2.parentId = 'fol8';
+      fol2.parentId_meta._u = Date.now();
+      return { items, notes, updatedAt };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      const effectiveSettings8 = base['fol8'].effectiveSettings;
+      base['fol6'].lastActivityAt = base['fol10'].lastActivityAt;
+      base['fol8'].lastActivityAt = base['fol10'].lastActivityAt;
+      base['fol10'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'fol10'];
+      base['fol10'].effectiveSettings = effectiveSettings8;
+      base['fol10'].inheritedFrom = 'fol8';
+      base['doc11'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'fol10', 'doc11'];
+      base['doc11'].effectiveSettings = effectiveSettings8;
+      base['doc11'].inheritedFrom = 'fol8';
+      base['fol11'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'fol10', 'fol11'];
+      base['fol11'].effectiveSettings = effectiveSettings8;
+      base['fol11'].inheritedFrom = 'fol8';
+      base['fol12'].fullPath = [
+        'N6',
+        'fol4',
+        'fol6',
+        'fol8',
+        'fol10',
+        'fol11',
+        'fol12'
+      ];
+      base['fol12'].effectiveSettings = effectiveSettings8;
+      base['fol12'].inheritedFrom = 'fol8';
+      return base;
+    }
+  },
+  {
+    description:
+      'moving folder with inherited settings under a folder with different inherited settings does break previous settings inheritance',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      collectionService.setItemParent('fol10', 'fol9');
+    },
+    bulkOperation() {
+      const { items, notes, updatedAt } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol10');
+      const fol2 = items[idx];
+      fol2.parentId = 'fol9';
+      fol2.parentId_meta._u = Date.now();
+      return { items, notes, updatedAt };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      const effectiveSettings8 = base['fol8'].effectiveSettings;
+      base['fol6'].lastActivityAt = base['fol10'].lastActivityAt;
+      base['fol8'].lastActivityAt = base['fol10'].lastActivityAt;
+      base['fol9'].lastActivityAt = base['fol10'].lastActivityAt;
+      base['fol10'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'fol9', 'fol10'];
+      base['fol10'].effectiveSettings = effectiveSettings8;
+      base['fol10'].inheritedFrom = 'fol8';
+      base['doc11'].fullPath = [
+        'N6',
+        'fol4',
+        'fol6',
+        'fol8',
+        'fol9',
+        'fol10',
+        'doc11'
+      ];
+      base['doc11'].effectiveSettings = effectiveSettings8;
+      base['doc11'].inheritedFrom = 'fol8';
+      base['fol11'].fullPath = [
+        'N6',
+        'fol4',
+        'fol6',
+        'fol8',
+        'fol9',
+        'fol10',
+        'fol11'
+      ];
+      base['fol11'].effectiveSettings = effectiveSettings8;
+      base['fol11'].inheritedFrom = 'fol8';
+      base['fol12'].fullPath = [
+        'N6',
+        'fol4',
+        'fol6',
+        'fol8',
+        'fol9',
+        'fol10',
+        'fol11',
+        'fol12'
+      ];
+      base['fol12'].effectiveSettings = effectiveSettings8;
+      base['fol12'].inheritedFrom = 'fol8';
+      return base;
+    }
+  },
+  {
+    description:
+      'moving folder with inherited settings under a folder with different inherited settings does break previous settings inheritance',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      collectionService.setItemParent('fol10', 'fol5');
+    },
+    bulkOperation() {
+      const { items, notes, updatedAt } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol10');
+      const fol2 = items[idx];
+      fol2.parentId = 'fol5';
+      fol2.parentId_meta._u = Date.now();
+      return { items, notes, updatedAt };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      base['fol4'].lastActivityAt = base['doc10'].lastActivityAt;
+      base['fol5'].lastActivityAt = base['fol10'].lastActivityAt;
+      base['fol10'].fullPath = ['N6', 'fol5', 'fol10'];
+      base['fol10'].effectiveSettings = spaceDefaultSettings;
+      base['fol10'].inheritedFrom = 'root';
+      base['doc11'].fullPath = ['N6', 'fol5', 'fol10', 'doc11'];
+      base['doc11'].effectiveSettings = spaceDefaultSettings;
+      base['doc11'].inheritedFrom = 'root';
+      base['fol11'].fullPath = ['N6', 'fol5', 'fol10', 'fol11'];
+      base['fol11'].effectiveSettings = spaceDefaultSettings;
+      base['fol11'].inheritedFrom = 'root';
+      base['fol12'].fullPath = ['N6', 'fol5', 'fol10', 'fol11', 'fol12'];
+      base['fol12'].effectiveSettings = spaceDefaultSettings;
+      base['fol12'].inheritedFrom = 'root';
+      return base;
+    }
+  },
+  {
+    description:
+      'moving folder with default space inherited settings under another with default space inherited settings does not break previous settings inheritance',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      collectionService.setItemParent('fol5', 'N5');
+    },
+    bulkOperation() {
+      const { items, notes, updatedAt } = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'fol5');
+      const fol2 = items[idx];
+      fol2.parentId = 'N5';
+      fol2.parentId_meta._u = Date.now();
+      return { items, notes, updatedAt };
+    },
+    expected(bulk) {
+      const base = extendedData(bulk);
+      base['N5'].lastActivityAt = base['fol5'].lastActivityAt;
+      base['fol5'].fullPath = ['N5', 'fol5'];
+      base['fol5'].nearestNotebookId = 'N5';
+      base['doc5'].fullPath = ['N5', 'fol5', 'doc5'];
+      base['doc5'].nearestNotebookId = 'N5';
+      base['doc6'].fullPath = ['N5', 'fol5', 'doc6'];
+      base['doc6'].nearestNotebookId = 'N5';
+      return base;
+    }
+  }
+];
+
 export const derivedStatesScenarios: Scenario[] = [
   {
     description: 'new data in bulk from remote source',
@@ -1540,5 +2406,10 @@ export const derivedStatesScenarios: Scenario[] = [
   ...folderScenarios,
   ...notebookScenarios,
   ...annotsScenarios
-  // TODO add scenarios for effective settings
+  {
+    description: 'new extended data in bulk from remote source',
+    bulkOperation: initExtendedData,
+    expected: extendedData
+  },
+  ...effectiveSettingsScenarios
 ];

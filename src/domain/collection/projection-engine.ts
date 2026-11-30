@@ -52,8 +52,13 @@ export class ProjectionEngine {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     value: any
   ) {
-    this._nextCollection[rowId][key] = value;
-    space.setCell(C, rowId, key, value);
+    if (value !== null) {
+      this._nextCollection[rowId][key] = value;
+      space.setCell(C, rowId, key, value);
+    } else {
+      delete this._nextCollection[rowId][key];
+      space.delCell(C, rowId, key);
+    }
   }
 
   public $setCollectionRow(rowId: Id, row: CollectionItemRow) {
@@ -156,7 +161,7 @@ export class ProjectionEngine {
   }
 
   // TODO optimize
-  public __propagateBreadcrumbChangesToSelfAndChildren(id: string) {
+  public __propagateProjectionChangesToSelfAndChildren(id: string) {
     // if has children, update their breadcrumbs too
     Object.keys(this._nextProjection).forEach(rowId => {
       // if (rowId === id) return;
