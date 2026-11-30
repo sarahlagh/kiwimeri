@@ -1,5 +1,5 @@
 /* eslint-disable vitest/no-conditional-expect */
-import { DEFAULT_NOTEBOOK_ID } from '@/constants';
+import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
 import { spaceArchive } from '@/core/db/store';
 import { CollectionItem } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
@@ -558,6 +558,13 @@ describe('collection history service', () => {
 
     // STATE BEFORE
 
+    const effectiveSettings = {
+      sort: {
+        by: 'createdAt',
+        descending: false
+      },
+      statsEnabled: false
+    };
     let projectedStates = getLocalSpaceDataForDerivedStateMatrix();
     expect(projectedStates[DEFAULT_NOTEBOOK_ID].lastActivityAt).toBe(beforeTs);
     expect(projectedStates[fol1]).toEqual({
@@ -565,7 +572,9 @@ describe('collection history service', () => {
       updatedAt: init,
       lastActivityAt: beforeTs,
       fullPath: ['0', fol1],
-      nearestNotebookId: '0'
+      nearestNotebookId: '0',
+      effectiveSettings,
+      inheritedFrom: ROOT_COLLECTION
     });
     expect(projectedStates[docId]).toEqual({
       createdAt: init + fakeTimersDelay,
@@ -573,6 +582,8 @@ describe('collection history service', () => {
       lastActivityAt: beforeTs,
       fullPath: ['0', fol1, docId],
       nearestNotebookId: '0',
+      effectiveSettings,
+      inheritedFrom: ROOT_COLLECTION,
       previewText: 'test 2'
     });
 
@@ -588,7 +599,9 @@ describe('collection history service', () => {
       updatedAt: init,
       lastActivityAt: afterTs,
       fullPath: ['0', fol1],
-      nearestNotebookId: '0'
+      nearestNotebookId: '0',
+      effectiveSettings,
+      inheritedFrom: ROOT_COLLECTION
     });
     expect(projectedStates[docId]).toEqual({
       createdAt: init + fakeTimersDelay,
@@ -596,6 +609,8 @@ describe('collection history service', () => {
       lastActivityAt: afterTs,
       fullPath: ['0', fol1, docId],
       nearestNotebookId: '0',
+      effectiveSettings,
+      inheritedFrom: ROOT_COLLECTION,
       previewText: 'test 1'
     });
   });

@@ -12,6 +12,7 @@ import collectionService from '@/domain/collection/collection.service';
 import { Notebook, NotebookSort } from '@/domain/collection/notebooks';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import { getUniqueId } from 'tinybase/with-schemas';
+import { settingsService } from './collection-settings.service';
 import fetchItemsQuery from './queries/fetchItemsQuery';
 
 const C = SpaceTables.Collection;
@@ -36,13 +37,16 @@ class NotebooksService {
       ROOT_COLLECTION,
       tt('defaultNotebookName')
     );
+    const settings = settingsService.getSpaceDefaultSettings();
     const id = DEFAULT_NOTEBOOK_ID;
     const row = { ...item, itemId: id };
     space.transaction(() => {
       space.setRow(P, id, {
         fullPath: [id],
         nearestNotebookId: id,
-        lastActivityAt: item.updatedAt
+        lastActivityAt: item.updatedAt,
+        effectiveSettings: settings,
+        inheritedFrom: ROOT_COLLECTION
       });
       space.setRow(C, id, row);
     });

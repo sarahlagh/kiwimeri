@@ -2,6 +2,7 @@ import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
 import { CollectionItem } from '@/domain/collection/collection';
+import { SpaceSettings } from '@/domain/collection/collection-settings';
 import collectionService from '@/domain/collection/collection.service';
 import {
   ItemViewRow,
@@ -64,7 +65,9 @@ export function getLocalSpaceDataForDerivedStateMatrix() {
       ...result[rowId],
       fullPath: projectedState[rowId].fullPath,
       nearestNotebookId: projectedState[rowId].nearestNotebookId,
-      lastActivityAt: projectedState[rowId].lastActivityAt
+      lastActivityAt: projectedState[rowId].lastActivityAt,
+      effectiveSettings: projectedState[rowId].effectiveSettings,
+      inheritedFrom: projectedState[rowId].inheritedFrom
     };
   });
   Object.keys(itemView).forEach(rowId => {
@@ -89,6 +92,11 @@ function ts(bulk: number, n = 0) {
 function _ts(bulk: number, n = 0) {
   return bulk + (23 + n) * fakeTimersDelay;
 }
+
+const spaceDefaultSettings: SpaceSettings = {
+  sort: { by: 'createdAt', descending: false },
+  statsEnabled: false
+};
 
 function initData() {
   const items: CollectionItem[] = [];
@@ -170,35 +178,45 @@ const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 1),
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0'],
-    nearestNotebookId: '0'
+    nearestNotebookId: '0',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   N1: {
     createdAt: ts(bulk, 2),
     updatedAt: ts(bulk, 2),
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0', 'N1'],
-    nearestNotebookId: 'N1'
+    nearestNotebookId: 'N1',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   N2: {
     createdAt: ts(bulk, 3),
     updatedAt: ts(bulk, 3),
     lastActivityAt: ts(bulk, 10),
     fullPath: ['0', 'N2'],
-    nearestNotebookId: 'N2'
+    nearestNotebookId: 'N2',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   fol1: {
     createdAt: ts(bulk, 4),
     updatedAt: ts(bulk, 4),
     lastActivityAt: ts(bulk, 4),
     fullPath: ['0', 'N2', 'fol1'],
-    nearestNotebookId: 'N2'
+    nearestNotebookId: 'N2',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   fol2: {
     createdAt: ts(bulk, 5),
     updatedAt: ts(bulk, 5),
     lastActivityAt: ts(bulk, 9),
     fullPath: ['0', 'N2', 'fol2'],
-    nearestNotebookId: 'N2'
+    nearestNotebookId: 'N2',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   doc1: {
     createdAt: ts(bulk, 6),
@@ -206,7 +224,9 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 7),
     fullPath: ['0', 'N2', 'fol2', 'doc1'],
     nearestNotebookId: 'N2',
-    previewText: 'doc1 preview'
+    previewText: 'doc1 preview',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   annot1: {
     createdAt: ts(bulk, 7),
@@ -219,7 +239,9 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 8),
     fullPath: ['0', 'N2', 'fol2', 'doc2'],
     nearestNotebookId: 'N2',
-    previewText: 'doc2 preview'
+    previewText: 'doc2 preview',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   doc3: {
     createdAt: ts(bulk, 9),
@@ -227,21 +249,27 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 9),
     fullPath: ['0', 'N2', 'fol2', 'doc3'],
     nearestNotebookId: 'N2',
-    previewText: 'doc3 preview'
+    previewText: 'doc3 preview',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   fol3: {
     createdAt: ts(bulk, 10),
     updatedAt: ts(bulk, 10),
     lastActivityAt: ts(bulk, 10),
     fullPath: ['0', 'N2', 'fol3'],
-    nearestNotebookId: 'N2'
+    nearestNotebookId: 'N2',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   N3: {
     createdAt: ts(bulk, 11),
     updatedAt: ts(bulk, 11),
     lastActivityAt: ts(bulk, 12),
     fullPath: ['0', 'N3'],
-    nearestNotebookId: 'N3'
+    nearestNotebookId: 'N3',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   doc4: {
     createdAt: ts(bulk, 12),
@@ -249,42 +277,54 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 12),
     fullPath: ['0', 'N3', 'doc4'],
     nearestNotebookId: 'N3',
-    previewText: 'doc4 preview'
+    previewText: 'doc4 preview',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   N4: {
     createdAt: ts(bulk, 13),
     updatedAt: ts(bulk, 13),
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0', 'N1', 'N4'],
-    nearestNotebookId: 'N4'
+    nearestNotebookId: 'N4',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   N5: {
     createdAt: ts(bulk, 14),
     updatedAt: ts(bulk, 14),
     lastActivityAt: ts(bulk, 14),
     fullPath: ['N5'],
-    nearestNotebookId: 'N5'
+    nearestNotebookId: 'N5',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   N6: {
     createdAt: ts(bulk, 15),
     updatedAt: ts(bulk, 15),
     lastActivityAt: ts(bulk, 23),
     fullPath: ['N6'],
-    nearestNotebookId: 'N6'
+    nearestNotebookId: 'N6',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   fol4: {
     createdAt: ts(bulk, 16),
     updatedAt: ts(bulk, 16),
     lastActivityAt: ts(bulk, 23),
     fullPath: ['N6', 'fol4'],
-    nearestNotebookId: 'N6'
+    nearestNotebookId: 'N6',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   fol5: {
     createdAt: ts(bulk, 17),
     updatedAt: ts(bulk, 17),
     lastActivityAt: ts(bulk, 20),
     fullPath: ['N6', 'fol5'],
-    nearestNotebookId: 'N6'
+    nearestNotebookId: 'N6',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   doc5: {
     createdAt: ts(bulk, 18),
@@ -292,7 +332,9 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 20),
     fullPath: ['N6', 'fol5', 'doc5'],
     nearestNotebookId: 'N6',
-    previewText: 'doc5 preview'
+    previewText: 'doc5 preview',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   doc6: {
     createdAt: ts(bulk, 19),
@@ -300,7 +342,9 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 19),
     fullPath: ['N6', 'fol5', 'doc6'],
     nearestNotebookId: 'N6',
-    previewText: 'doc6 preview'
+    previewText: 'doc6 preview',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   annot2: {
     createdAt: ts(bulk, 20),
@@ -313,7 +357,9 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 23),
     fullPath: ['N6', 'fol4', 'doc7'],
     nearestNotebookId: 'N6',
-    previewText: 'doc7 preview'
+    previewText: 'doc7 preview',
+    effectiveSettings: spaceDefaultSettings,
+    inheritedFrom: ROOT_COLLECTION
   },
   annot3: {
     createdAt: ts(bulk, 22),
@@ -1494,4 +1540,5 @@ export const derivedStatesScenarios: Scenario[] = [
   ...folderScenarios,
   ...notebookScenarios,
   ...annotsScenarios
+  // TODO add scenarios for effective settings
 ];

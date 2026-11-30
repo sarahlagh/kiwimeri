@@ -458,7 +458,11 @@ class StorageMergeService {
     withUserPrefs: boolean,
     beforeTransactionEnds?: () => void
   ) {
-    const projectionEngine = new ProjectionEngine(content.items);
+    const projectionEngine = new ProjectionEngine(
+      content.items,
+      content.annots,
+      content.userPrefs
+    );
     spaceDocContent.startTransaction();
     space.startTransaction();
     try {

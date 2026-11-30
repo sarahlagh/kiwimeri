@@ -645,7 +645,9 @@ describe('local changes listeners', () => {
               space.setRow(SpaceTables.ProjectedState, 'testId1', {
                 fullPath: ['testId1'],
                 nearestNotebookId: '0',
-                lastActivityAt: 0
+                lastActivityAt: 0,
+                effectiveSettings: {},
+                inheritedFrom: 'root'
               });
             }
           });

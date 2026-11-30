@@ -224,27 +224,49 @@
       "0": {
         "fullPath": ["0"],
         "lastActivityAt": 1780926700174,
-        "nearestNotebookId": "0"
+        "nearestNotebookId": "0",
+        "effectiveSettings": {
+          "sort": { "by": "createdAt", "descending": false },
+          "statsEnabled": true
+        },
+        "inheritedFrom": "0"
       },
       "h-MOhEAYItMcMOJb": {
         "fullPath": ["0", "h-MOhEAYItMcMOJb"],
         "lastActivityAt": 1780926410096,
-        "nearestNotebookId": "0"
+        "nearestNotebookId": "0",
+        "effectiveSettings": {
+          "documentSort": { "by": "order", "descending": false }
+        },
+        "inheritedFrom": "h-MOhEAYItMcMOJb"
       },
       "cZ6l5keLw_D7s9Yq": {
         "fullPath": ["0", "cZ6l5keLw_D7s9Yq"],
         "lastActivityAt": 1782124333143,
-        "nearestNotebookId": "0"
+        "nearestNotebookId": "0",
+        "effectiveSettings": {
+          "sort": { "by": "createdAt", "descending": false },
+          "statsEnabled": true
+        },
+        "inheritedFrom": "0"
       },
       "-br8f-vij3m0LJ8k": {
         "fullPath": ["0", "-br8f-vij3m0LJ8k"],
         "lastActivityAt": 1780926689771,
-        "nearestNotebookId": "0"
+        "nearestNotebookId": "0",
+        "effectiveSettings": {
+          "sort": { "by": "lastActivityAt", "descending": false }
+        },
+        "inheritedFrom": "-br8f-vij3m0LJ8k"
       },
       "xtid1X1laW4E5oUI": {
         "fullPath": ["0", "-br8f-vij3m0LJ8k", "xtid1X1laW4E5oUI"],
         "lastActivityAt": 1780926465066,
-        "nearestNotebookId": "0"
+        "nearestNotebookId": "0",
+        "effectiveSettings": {
+          "sort": { "by": "lastActivityAt", "descending": false }
+        },
+        "inheritedFrom": "-br8f-vij3m0LJ8k"
       }
     },
     "collection_item_view": {

@@ -469,7 +469,7 @@ class CollectionService {
     space.transaction(() => {
       const row: CollectionItemRow = { ...item };
       projectionEngine.$setCollectionRow(rowId, row);
-      projectionEngine.$setAncestryPath(rowId);
+      projectionEngine.$setAncestryPathAndEffectiveSettings(rowId);
       projectionEngine.__updateAncestryLastActivityAt(item.updatedAt, rowId);
     });
     if (content) {

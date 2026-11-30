@@ -1,3 +1,4 @@
+import { AnyObject } from 'tinybase';
 import { NoSchemaStore } from './migrate';
 
 enum _SpaceTables {
@@ -13,6 +14,7 @@ const UP = _SpaceTables.UserPreference;
 export default function Migration(_space: NoSchemaStore) {
   const collection = _space.getTable(C);
   const projected = _space.getTable(P);
+  const defaultSettings = getProjectedSpaceDefaultSettings(_space);
 
   _space.transaction(() => {
     _space.getRowIds(P).forEach(rowId => {
@@ -51,6 +53,23 @@ export default function Migration(_space: NoSchemaStore) {
           (projected[rowId].shortPath as string[])[0]
         );
       }
+
+      if (
+        projected[rowId].effectiveSettings === undefined ||
+        projected[rowId].inheritedFrom === undefined
+      ) {
+        let inheritedFrom: string = 'root';
+        let effectiveSettings: AnyObject = defaultSettings;
+        (projected[rowId].fullPath as string[])?.forEach((parentId: string) => {
+          const localSettings = collection[parentId].settings;
+          if (localSettings) {
+            effectiveSettings = localSettings as AnyObject;
+            inheritedFrom = parentId;
+          }
+        });
+        _space.setCell(P, rowId, 'effectiveSettings', effectiveSettings);
+        _space.setCell(P, rowId, 'inheritedFrom', inheritedFrom);
+      }
     });
 
     // update defaultSortBy - KO since 001-refacto-migration!
@@ -64,4 +83,14 @@ export default function Migration(_space: NoSchemaStore) {
       _space.setCell(UP, 'defaultSortBy', 'value', { _v: 'createdAt' });
     }
   });
+}
+
+function getProjectedSpaceDefaultSettings(_space: NoSchemaStore) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const nextUserPrefs = _space.getTable(UP) as any;
+  const by = nextUserPrefs['defaultSortBy']?.value?._v || 'createdAt';
+  const descending = nextUserPrefs['defaultSortDesc']?.value?._v || false;
+  const sort = { by, descending };
+  const statsEnabled = nextUserPrefs['statsEnabled']?.value?._v || false;
+  return { sort, statsEnabled };
 }

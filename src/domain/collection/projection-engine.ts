@@ -4,11 +4,16 @@ import { SpaceDocContentTables, SpaceTables } from '@/core/db/store-constants';
 import { TableOf } from '@/core/db/types';
 import { Id, Ids } from 'tinybase/with-schemas';
 import {
+  userPreferenceDefinitions,
+  UserPreferenceRow
+} from '../user-preferences/user-preferences';
+import {
   CollectionItemRow,
   CollectionItemType,
   CollectionItemTypeValues,
   isDocument
 } from './collection';
+import { CollectionItemSettings, SpaceSettings } from './collection-settings';
 import { ProjectedItemStateRow } from './derived-item-state';
 import { DocAnnotationRow } from './document-annotations';
 
@@ -20,20 +25,26 @@ const ResumeState = SpaceTables.ResumeState;
 const P = SpaceTables.ProjectedState;
 const AV = SpaceTables.AnnotationView;
 const AC = SpaceDocContentTables.AnnotationContent;
+const UP = SpaceTables.UserPreference;
 
 export type CollectionTable = TableOf<Partial<CollectionItemRow>>;
 export type AnnotationTable = TableOf<Partial<DocAnnotationRow>>;
 export type ProjectionTable = TableOf<Partial<ProjectedItemStateRow>>;
+export type UserPrefTable = TableOf<Partial<UserPreferenceRow>>;
 
 /** __ prefix indicates the method doesn't create a transaction and must be called inside one
  *   $ prefix indicates the method is an individual action on space
  */
 export class ProjectionEngine {
+  private spaceDefaultSettings: SpaceSettings;
   constructor(
     private _nextCollection = space.getTable(C) as CollectionTable,
-    private _nextProjection = space.getTable(P) as ProjectionTable,
-    private _nextAnnotation?: AnnotationTable
-  ) {}
+    private _nextAnnotation = space.getTable(A) as AnnotationTable,
+    private _nextUserPrefs = space.getTable(UP) as UserPrefTable,
+    private _nextProjection = space.getTable(P) as ProjectionTable
+  ) {
+    this.spaceDefaultSettings = this.getProjectedSpaceDefaultSettings();
+  }
 
   public $setCollectionCell(
     rowId: Id,
@@ -58,19 +69,23 @@ export class ProjectionEngine {
     return this._nextProjection[rowId]?.fullPath !== undefined;
   }
 
-  public $setAncestryPath(rowId: Id) {
-    const { fullPath, nearestNotebookId } = this.computePaths(
-      rowId,
-      this._nextCollection
-    );
+  public $setAncestryPathAndEffectiveSettings(rowId: Id) {
+    const { fullPath, nearestNotebookId, effectiveSettings, inheritedFrom } =
+      this.computeProjection(rowId, this._nextCollection);
     if (!this._nextProjection[rowId]) this._nextProjection[rowId] = {};
     this._nextProjection[rowId].fullPath = fullPath;
     this._nextProjection[rowId].nearestNotebookId = nearestNotebookId;
+    this._nextProjection[rowId].effectiveSettings = effectiveSettings;
+    this._nextProjection[rowId].inheritedFrom = inheritedFrom;
+
     space.setPartialRow(P, rowId, {
       fullPath,
-      nearestNotebookId
+      nearestNotebookId,
+      effectiveSettings,
+      inheritedFrom
     });
-    return { fullPath, nearestNotebookId };
+
+    return { fullPath, nearestNotebookId, effectiveSettings, inheritedFrom };
   }
 
   public __deleteCollectionItem(rowId: Id) {
@@ -88,9 +103,6 @@ export class ProjectionEngine {
   }
 
   public __deleteAnnot(rowId: Id) {
-    if (!this._nextAnnotation) {
-      this._nextAnnotation = space.getTable(A) as AnnotationTable;
-    }
     delete this._nextAnnotation[rowId];
     space.delRow(A, rowId);
     this.__cleanupDeletedAnnot(rowId);
@@ -106,14 +118,11 @@ export class ProjectionEngine {
     // TODO can optimize by sorting by depth
     // computing top levels first, then taking parent's fullPath + rowId in descendants
     rowIds.forEach(rowId => {
-      this.$setAncestryPath(rowId);
+      this.$setAncestryPathAndEffectiveSettings(rowId);
     });
   }
 
   public __updateAllActivityAtBulk() {
-    if (!this._nextAnnotation) {
-      this._nextAnnotation = space.getTable(A) as AnnotationTable;
-    }
     const index = this.buildChildrenIndex(this._nextCollection);
     const annotIndex = this.buildChildrenIndex(this._nextAnnotation);
     const rowIds = Object.keys(this._nextCollection);
@@ -154,7 +163,7 @@ export class ProjectionEngine {
       const state = this._nextProjection[rowId];
       if (state.fullPath?.includes(id)) {
         // is a child
-        this.$setAncestryPath(rowId);
+        this.$setAncestryPathAndEffectiveSettings(rowId);
       }
     });
   }
@@ -203,9 +212,6 @@ export class ProjectionEngine {
     rowId: string,
     annotIndex?: Map<string, Set<string>>
   ) {
-    if (!this._nextAnnotation) {
-      this._nextAnnotation = space.getTable(A) as AnnotationTable;
-    }
     if (!annotIndex) annotIndex = this.buildChildrenIndex(this._nextAnnotation);
     const annots = annotIndex.get(rowId) || [];
     const row = this._nextCollection[rowId];
@@ -233,7 +239,23 @@ export class ProjectionEngine {
     return index;
   }
 
-  private computePaths(rowId: string, nextCollection: CollectionTable) {
+  private getProjectedSpaceDefaultSettings(): SpaceSettings {
+    const by =
+      this._nextUserPrefs['defaultSortBy']?.value?._v ||
+      userPreferenceDefinitions['defaultSortBy'].default;
+    const descending =
+      this._nextUserPrefs['defaultSortDesc']?.value?._v ||
+      userPreferenceDefinitions['defaultSortDesc'].default;
+
+    const sort = { by, descending } as SpaceSettings['sort'];
+
+    const statsEnabled = (this._nextUserPrefs['statsEnabled']?.value?._v ||
+      userPreferenceDefinitions['statsEnabled'].default) as boolean;
+
+    return { sort, statsEnabled };
+  }
+
+  private computeProjection(rowId: string, nextCollection: CollectionTable) {
     let fullPath: string[] = [];
     let nearestNotebookId: string | undefined = undefined;
     let parentId = rowId;
@@ -257,6 +279,17 @@ export class ProjectionEngine {
     if (!nearestNotebookId) {
       throw new Error("couln't find nearestNotebookId: " + rowId);
     }
-    return { fullPath, nearestNotebookId };
+
+    let inheritedFrom = ROOT_COLLECTION;
+    let effectiveSettings: CollectionItemSettings = this.spaceDefaultSettings;
+    fullPath.forEach(parentId => {
+      const localSettings = nextCollection[parentId].settings;
+      if (localSettings) {
+        effectiveSettings = localSettings;
+        inheritedFrom = parentId;
+      }
+    });
+
+    return { fullPath, nearestNotebookId, effectiveSettings, inheritedFrom };
   }
 }
