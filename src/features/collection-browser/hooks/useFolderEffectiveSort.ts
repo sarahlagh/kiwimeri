@@ -1,22 +1,25 @@
 import { SpaceTables } from '@/core/db/store-constants';
 import { useSpaceCell } from '@/core/db/ui-hooks';
-import { FolderSettings } from '@/domain/collection/collection-settings';
-import useNotebookDefaultSettings from '@/shared/hooks/useNotebookDefaultSettings';
+import {
+  EffectiveSettings,
+  FolderSettings
+} from '@/domain/collection/collection-settings';
+import { settingsService } from '@/domain/collection/collection-settings.service';
 import { Id } from 'tinybase/with-schemas';
 
 export default function useFolderEffectiveSort(
   folderId: Id
 ): Required<FolderSettings>['sort'] {
-  const notebookDefault = useNotebookDefaultSettings();
-  const cellValue = useSpaceCell<SpaceTables.Collection, 'settings'>(
-    SpaceTables.Collection,
+  const cellValue = useSpaceCell<
+    SpaceTables.ProjectedState,
+    'effectiveSettings'
+  >(
+    SpaceTables.ProjectedState,
     folderId,
-    'settings'
-  );
-
+    'effectiveSettings'
+  ) as EffectiveSettings;
   if (cellValue) {
-    const folderSettings = cellValue as FolderSettings;
-    if (folderSettings.sort) return folderSettings.sort;
+    return cellValue.sort;
   }
-  return notebookDefault.sort;
+  return settingsService.getSpaceDefaultSort(); // shouldn't happen
 }

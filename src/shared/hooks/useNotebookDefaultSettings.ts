@@ -1,24 +1,26 @@
 import { SpaceTables } from '@/core/db/store-constants';
 import { useSpaceCell } from '@/core/db/ui-hooks';
-import { SpaceSettings } from '@/domain/collection/collection-settings';
+import { EffectiveSettings } from '@/domain/collection/collection-settings';
+import { settingsService } from '@/domain/collection/collection-settings.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { Id } from 'tinybase/with-schemas';
-import useSpaceDefaultSettings from './useSpaceDefaultSettings';
 
 export default function useNotebookDefaultSettings(
-  notebook?: Id
-): SpaceSettings {
-  if (!notebook) {
-    notebook = notebooksService.getCurrentNotebook();
+  notebookId?: Id
+): EffectiveSettings {
+  if (!notebookId) {
+    notebookId = notebooksService.getCurrentNotebook();
   }
-  const spaceDefault = useSpaceDefaultSettings();
-  const cellValue = useSpaceCell<SpaceTables.Collection, 'settings'>(
-    SpaceTables.Collection,
-    notebook,
-    'settings'
-  );
+  const cellValue = useSpaceCell<
+    SpaceTables.ProjectedState,
+    'effectiveSettings'
+  >(
+    SpaceTables.ProjectedState,
+    notebookId,
+    'effectiveSettings'
+  ) as EffectiveSettings;
   if (cellValue) {
-    return { ...spaceDefault, ...cellValue };
+    return cellValue;
   }
-  return spaceDefault;
+  return settingsService.getSpaceDefaultSettings(); // shouldn't happen
 }

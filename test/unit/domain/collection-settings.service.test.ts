@@ -19,8 +19,7 @@ describe('settings service', () => {
     vi.useRealTimers();
   });
 
-  // TODO actually merge into one method
-  it.todo('should override space settings per folder', () => {
+  it('should override space settings per folder', () => {
     const currentNotebook = notebooksService.getCurrentNotebook();
     const folderId = collectionService.addFolder(currentNotebook);
 
@@ -28,6 +27,7 @@ describe('settings service', () => {
       by: 'lastActivityAt',
       descending: true
     });
+    settingsService.setSpaceDefaultStatsEnabled(true);
 
     settingsService.setNotebookDefaultSort(currentNotebook, {
       by: 'order',
@@ -40,7 +40,7 @@ describe('settings service', () => {
     });
 
     const defaultSort = settingsService.getNotebookDefaultSort();
-    const folderOpts = settingsService.getFolderLocalSettings(folderId)?.sort;
+    const folderOpts = settingsService.getItemEffectiveSettings(folderId);
     expect(defaultSort).toEqual({
       by: 'order',
       descending: false
@@ -50,7 +50,8 @@ describe('settings service', () => {
       sort: {
         by: 'title',
         descending: false
-      }
+      },
+      statsEnabled: true
     });
   });
 
