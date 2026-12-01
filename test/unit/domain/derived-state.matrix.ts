@@ -3,7 +3,10 @@ import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
 import { setMetaField } from '@/core/db/types';
 import { CollectionItem } from '@/domain/collection/collection';
-import { SpaceSettings } from '@/domain/collection/collection-settings';
+import {
+  EffectiveSettings,
+  SpaceSettings
+} from '@/domain/collection/collection-settings';
 import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
 import {
@@ -184,7 +187,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0'],
     nearestNotebookId: '0',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   N1: {
@@ -193,7 +196,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0', 'N1'],
     nearestNotebookId: 'N1',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   N2: {
@@ -202,7 +205,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 10),
     fullPath: ['0', 'N2'],
     nearestNotebookId: 'N2',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   fol1: {
@@ -211,7 +214,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 4),
     fullPath: ['0', 'N2', 'fol1'],
     nearestNotebookId: 'N2',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   fol2: {
@@ -220,7 +223,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 9),
     fullPath: ['0', 'N2', 'fol2'],
     nearestNotebookId: 'N2',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   doc1: {
@@ -230,7 +233,7 @@ const baseData = (bulk: number) => ({
     fullPath: ['0', 'N2', 'fol2', 'doc1'],
     nearestNotebookId: 'N2',
     previewText: 'doc1 preview',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   annot1: {
@@ -245,7 +248,7 @@ const baseData = (bulk: number) => ({
     fullPath: ['0', 'N2', 'fol2', 'doc2'],
     nearestNotebookId: 'N2',
     previewText: 'doc2 preview',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   doc3: {
@@ -255,7 +258,7 @@ const baseData = (bulk: number) => ({
     fullPath: ['0', 'N2', 'fol2', 'doc3'],
     nearestNotebookId: 'N2',
     previewText: 'doc3 preview',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   fol3: {
@@ -264,7 +267,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 10),
     fullPath: ['0', 'N2', 'fol3'],
     nearestNotebookId: 'N2',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   N3: {
@@ -273,7 +276,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 12),
     fullPath: ['0', 'N3'],
     nearestNotebookId: 'N3',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   doc4: {
@@ -283,7 +286,7 @@ const baseData = (bulk: number) => ({
     fullPath: ['0', 'N3', 'doc4'],
     nearestNotebookId: 'N3',
     previewText: 'doc4 preview',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   N4: {
@@ -292,7 +295,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0', 'N1', 'N4'],
     nearestNotebookId: 'N4',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   N5: {
@@ -301,7 +304,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 14),
     fullPath: ['N5'],
     nearestNotebookId: 'N5',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   N6: {
@@ -310,7 +313,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 23),
     fullPath: ['N6'],
     nearestNotebookId: 'N6',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   fol4: {
@@ -319,7 +322,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 23),
     fullPath: ['N6', 'fol4'],
     nearestNotebookId: 'N6',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   fol5: {
@@ -328,7 +331,7 @@ const baseData = (bulk: number) => ({
     lastActivityAt: ts(bulk, 20),
     fullPath: ['N6', 'fol5'],
     nearestNotebookId: 'N6',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   doc5: {
@@ -338,7 +341,7 @@ const baseData = (bulk: number) => ({
     fullPath: ['N6', 'fol5', 'doc5'],
     nearestNotebookId: 'N6',
     previewText: 'doc5 preview',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   doc6: {
@@ -348,7 +351,7 @@ const baseData = (bulk: number) => ({
     fullPath: ['N6', 'fol5', 'doc6'],
     nearestNotebookId: 'N6',
     previewText: 'doc6 preview',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   annot2: {
@@ -363,7 +366,7 @@ const baseData = (bulk: number) => ({
     fullPath: ['N6', 'fol4', 'doc7'],
     nearestNotebookId: 'N6',
     previewText: 'doc7 preview',
-    effectiveSettings: spaceDefaultSettings,
+    effectiveSettings: { ...spaceDefaultSettings },
     inheritedFrom: ROOT_COLLECTION
   },
   annot3: {
@@ -1591,13 +1594,14 @@ function extendedData(bulk: number) {
   const data = baseData(bulk);
   data['N6'].lastActivityAt = ts(bulk, 35);
 
-  const effectiveSettings4: any = {
+  const effectiveSettings4: EffectiveSettings = {
     sort: {
       by: 'lastActivityAt',
       descending: true
-    }
+    },
+    statsEnabled: false
   };
-  const effectiveSettings8: any = {
+  const effectiveSettings8: EffectiveSettings = {
     sort: {
       by: 'title',
       descending: false
@@ -1606,9 +1610,9 @@ function extendedData(bulk: number) {
   };
   data['fol4'].updatedAt = ts(bulk, 24);
   data['fol4'].lastActivityAt = ts(bulk, 35);
-  data['fol4'].effectiveSettings = effectiveSettings4;
+  data['fol4'].effectiveSettings = { ...effectiveSettings4 };
   data['fol4'].inheritedFrom = 'fol4';
-  data['doc7'].effectiveSettings = effectiveSettings4;
+  data['doc7'].effectiveSettings = { ...effectiveSettings4 };
   data['doc7'].inheritedFrom = 'fol4';
   const newData = {
     fol6: {
@@ -1806,7 +1810,13 @@ export const effectiveSettingsScenarios: Scenario[] = [
     },
     expected(bulk) {
       const base = extendedData(bulk) as any;
-      Object.keys(base)
+      const all = Object.keys(base);
+      all.forEach(rowId => {
+        if ('effectiveSettings' in base[rowId]) {
+          base[rowId].effectiveSettings.statsEnabled = true;
+        }
+      });
+      all
         .filter(
           rowId =>
             ![
@@ -1866,26 +1876,27 @@ export const effectiveSettingsScenarios: Scenario[] = [
       return { items, notes, updatedAt: now };
     },
     expected(bulk) {
-      const effectiveSettings: any = {
+      const effectiveSettings: EffectiveSettings = {
         sort: {
           by: 'lastActivityAt',
           descending: true
-        }
+        },
+        statsEnabled: false // space default
       };
       const base = baseData(bulk);
       base['N6'].updatedAt = _ts(bulk, 1);
       base['N6'].lastActivityAt = _ts(bulk, 1);
-      base['N6'].effectiveSettings = effectiveSettings;
+      base['N6'].effectiveSettings = { ...effectiveSettings };
       base['N6'].inheritedFrom = 'N6';
-      base['fol4'].effectiveSettings = effectiveSettings;
+      base['fol4'].effectiveSettings = { ...effectiveSettings };
       base['fol4'].inheritedFrom = 'N6';
-      base['fol5'].effectiveSettings = effectiveSettings;
+      base['fol5'].effectiveSettings = { ...effectiveSettings };
       base['fol5'].inheritedFrom = 'N6';
-      base['doc5'].effectiveSettings = effectiveSettings;
+      base['doc5'].effectiveSettings = { ...effectiveSettings };
       base['doc5'].inheritedFrom = 'N6';
-      base['doc6'].effectiveSettings = effectiveSettings;
+      base['doc6'].effectiveSettings = { ...effectiveSettings };
       base['doc6'].inheritedFrom = 'N6';
-      base['doc7'].effectiveSettings = effectiveSettings;
+      base['doc7'].effectiveSettings = { ...effectiveSettings };
       base['doc7'].inheritedFrom = 'N6';
       return base;
     }
@@ -1924,11 +1935,12 @@ export const effectiveSettingsScenarios: Scenario[] = [
     },
     expected(bulk) {
       const base = extendedData(bulk);
-      const effectiveSettings8: any = {
+      const effectiveSettings8: EffectiveSettings = {
         sort: {
           by: 'title',
           descending: false
-        }
+        },
+        statsEnabled: false
       };
       base['N6'].lastActivityAt = _ts(bulk, 13);
       base['fol4'].lastActivityAt = _ts(bulk, 13);
@@ -1936,10 +1948,10 @@ export const effectiveSettingsScenarios: Scenario[] = [
       base['fol8'].lastActivityAt = _ts(bulk, 13);
       base['fol8'].lastActivityAt = _ts(bulk, 13);
       base['fol8'].updatedAt = _ts(bulk, 13);
-      base['fol8'].effectiveSettings = effectiveSettings8;
-      base['fol9'].effectiveSettings = effectiveSettings8;
-      base['doc9'].effectiveSettings = effectiveSettings8;
-      base['doc10'].effectiveSettings = effectiveSettings8;
+      base['fol8'].effectiveSettings = { ...effectiveSettings8 };
+      base['fol9'].effectiveSettings = { ...effectiveSettings8 };
+      base['doc9'].effectiveSettings = { ...effectiveSettings8 };
+      base['doc10'].effectiveSettings = { ...effectiveSettings8 };
       return base;
     }
   },
@@ -1977,19 +1989,20 @@ export const effectiveSettingsScenarios: Scenario[] = [
     },
     expected(bulk) {
       const base = extendedData(bulk);
-      const effectiveSettings6: any = {
+      const effectiveSettings6: EffectiveSettings = {
         sort: {
           by: 'title',
           descending: false
-        }
+        },
+        statsEnabled: false
       };
       base['N6'].lastActivityAt = _ts(bulk, 13);
       base['fol4'].lastActivityAt = _ts(bulk, 13);
       base['fol6'].lastActivityAt = _ts(bulk, 13);
       base['fol6'].updatedAt = _ts(bulk, 13);
-      base['fol6'].effectiveSettings = effectiveSettings6;
+      base['fol6'].effectiveSettings = { ...effectiveSettings6 };
       base['fol6'].inheritedFrom = 'fol6';
-      base['doc8'].effectiveSettings = effectiveSettings6;
+      base['doc8'].effectiveSettings = { ...effectiveSettings6 };
       base['doc8'].inheritedFrom = 'fol6';
       return base;
     }
@@ -2028,11 +2041,12 @@ export const effectiveSettingsScenarios: Scenario[] = [
     },
     expected(bulk) {
       const base = extendedData(bulk);
-      const effectiveSettings10: any = {
+      const effectiveSettings10: EffectiveSettings = {
         sort: {
           by: 'title',
           descending: false
-        }
+        },
+        statsEnabled: false
       };
       base['N6'].lastActivityAt = _ts(bulk, 13);
       base['fol4'].lastActivityAt = _ts(bulk, 13);
@@ -2081,13 +2095,13 @@ export const effectiveSettingsScenarios: Scenario[] = [
       base['fol8'].lastActivityAt = _ts(bulk, 13);
       base['fol8'].lastActivityAt = _ts(bulk, 13);
       base['fol8'].updatedAt = _ts(bulk, 13);
-      base['fol8'].effectiveSettings = effectiveSettings4;
+      base['fol8'].effectiveSettings = { ...effectiveSettings4 };
       base['fol8'].inheritedFrom = 'fol4';
-      base['fol9'].effectiveSettings = effectiveSettings4;
+      base['fol9'].effectiveSettings = { ...effectiveSettings4 };
       base['fol9'].inheritedFrom = 'fol4';
-      base['doc9'].effectiveSettings = effectiveSettings4;
+      base['doc9'].effectiveSettings = { ...effectiveSettings4 };
       base['doc9'].inheritedFrom = 'fol4';
-      base['doc10'].effectiveSettings = effectiveSettings4;
+      base['doc10'].effectiveSettings = { ...effectiveSettings4 };
       base['doc10'].inheritedFrom = 'fol4';
       return base;
     }
@@ -2125,11 +2139,11 @@ export const effectiveSettingsScenarios: Scenario[] = [
       base['fol9'].fullPath = ['N6', 'fol4', 'fol6', 'fol9'];
       base['doc9'].fullPath = ['N6', 'fol4', 'fol6', 'fol9', 'doc9'];
       base['doc10'].fullPath = ['N6', 'fol4', 'fol6', 'fol9', 'doc10'];
-      base['fol9'].effectiveSettings = effectiveSettings4;
+      base['fol9'].effectiveSettings = { ...effectiveSettings4 };
       base['fol9'].inheritedFrom = 'fol4';
-      base['doc9'].effectiveSettings = effectiveSettings4;
+      base['doc9'].effectiveSettings = { ...effectiveSettings4 };
       base['doc9'].inheritedFrom = 'fol4';
-      base['doc10'].effectiveSettings = effectiveSettings4;
+      base['doc10'].effectiveSettings = { ...effectiveSettings4 };
       base['doc10'].inheritedFrom = 'fol4';
       return base;
     }
@@ -2231,13 +2245,13 @@ export const effectiveSettingsScenarios: Scenario[] = [
       base['fol6'].lastActivityAt = base['fol10'].lastActivityAt;
       base['fol8'].lastActivityAt = base['fol10'].lastActivityAt;
       base['fol10'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'fol10'];
-      base['fol10'].effectiveSettings = effectiveSettings8;
+      base['fol10'].effectiveSettings = { ...effectiveSettings8 };
       base['fol10'].inheritedFrom = 'fol8';
       base['doc11'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'fol10', 'doc11'];
-      base['doc11'].effectiveSettings = effectiveSettings8;
+      base['doc11'].effectiveSettings = { ...effectiveSettings8 };
       base['doc11'].inheritedFrom = 'fol8';
       base['fol11'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'fol10', 'fol11'];
-      base['fol11'].effectiveSettings = effectiveSettings8;
+      base['fol11'].effectiveSettings = { ...effectiveSettings8 };
       base['fol11'].inheritedFrom = 'fol8';
       base['fol12'].fullPath = [
         'N6',
@@ -2248,7 +2262,7 @@ export const effectiveSettingsScenarios: Scenario[] = [
         'fol11',
         'fol12'
       ];
-      base['fol12'].effectiveSettings = effectiveSettings8;
+      base['fol12'].effectiveSettings = { ...effectiveSettings8 };
       base['fol12'].inheritedFrom = 'fol8';
       return base;
     }
@@ -2281,7 +2295,7 @@ export const effectiveSettingsScenarios: Scenario[] = [
       base['fol8'].lastActivityAt = base['fol10'].lastActivityAt;
       base['fol9'].lastActivityAt = base['fol10'].lastActivityAt;
       base['fol10'].fullPath = ['N6', 'fol4', 'fol6', 'fol8', 'fol9', 'fol10'];
-      base['fol10'].effectiveSettings = effectiveSettings8;
+      base['fol10'].effectiveSettings = { ...effectiveSettings8 };
       base['fol10'].inheritedFrom = 'fol8';
       base['doc11'].fullPath = [
         'N6',
@@ -2292,7 +2306,7 @@ export const effectiveSettingsScenarios: Scenario[] = [
         'fol10',
         'doc11'
       ];
-      base['doc11'].effectiveSettings = effectiveSettings8;
+      base['doc11'].effectiveSettings = { ...effectiveSettings8 };
       base['doc11'].inheritedFrom = 'fol8';
       base['fol11'].fullPath = [
         'N6',
@@ -2303,7 +2317,7 @@ export const effectiveSettingsScenarios: Scenario[] = [
         'fol10',
         'fol11'
       ];
-      base['fol11'].effectiveSettings = effectiveSettings8;
+      base['fol11'].effectiveSettings = { ...effectiveSettings8 };
       base['fol11'].inheritedFrom = 'fol8';
       base['fol12'].fullPath = [
         'N6',
@@ -2315,7 +2329,7 @@ export const effectiveSettingsScenarios: Scenario[] = [
         'fol11',
         'fol12'
       ];
-      base['fol12'].effectiveSettings = effectiveSettings8;
+      base['fol12'].effectiveSettings = { ...effectiveSettings8 };
       base['fol12'].inheritedFrom = 'fol8';
       return base;
     }
@@ -2346,16 +2360,16 @@ export const effectiveSettingsScenarios: Scenario[] = [
       base['fol4'].lastActivityAt = base['doc10'].lastActivityAt;
       base['fol5'].lastActivityAt = base['fol10'].lastActivityAt;
       base['fol10'].fullPath = ['N6', 'fol5', 'fol10'];
-      base['fol10'].effectiveSettings = spaceDefaultSettings;
+      base['fol10'].effectiveSettings = { ...spaceDefaultSettings };
       base['fol10'].inheritedFrom = 'root';
       base['doc11'].fullPath = ['N6', 'fol5', 'fol10', 'doc11'];
-      base['doc11'].effectiveSettings = spaceDefaultSettings;
+      base['doc11'].effectiveSettings = { ...spaceDefaultSettings };
       base['doc11'].inheritedFrom = 'root';
       base['fol11'].fullPath = ['N6', 'fol5', 'fol10', 'fol11'];
-      base['fol11'].effectiveSettings = spaceDefaultSettings;
+      base['fol11'].effectiveSettings = { ...spaceDefaultSettings };
       base['fol11'].inheritedFrom = 'root';
       base['fol12'].fullPath = ['N6', 'fol5', 'fol10', 'fol11', 'fol12'];
-      base['fol12'].effectiveSettings = spaceDefaultSettings;
+      base['fol12'].effectiveSettings = { ...spaceDefaultSettings };
       base['fol12'].inheritedFrom = 'root';
       return base;
     }

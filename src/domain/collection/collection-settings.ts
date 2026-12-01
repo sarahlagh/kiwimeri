@@ -37,3 +37,5 @@ export type DocumentSettings = {
 };
 
 export type SpaceSettings = Required<Omit<NotebookSettings, 'browserMode'>>;
+
+export type EffectiveSettings = SpaceSettings;

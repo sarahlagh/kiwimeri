@@ -40,7 +40,7 @@ describe('settings service', () => {
     });
 
     const defaultSort = settingsService.getNotebookDefaultSort();
-    const folderOpts = settingsService.getFolderSettings(folderId)?.sort;
+    const folderOpts = settingsService.getFolderLocalSettings(folderId)?.sort;
     expect(defaultSort).toEqual({
       by: 'order',
       descending: false

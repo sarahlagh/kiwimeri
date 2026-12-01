@@ -13,7 +13,11 @@ import {
   CollectionItemTypeValues,
   isDocument
 } from './collection';
-import { CollectionItemSettings, SpaceSettings } from './collection-settings';
+import {
+  CollectionItemSettings,
+  EffectiveSettings,
+  SpaceSettings
+} from './collection-settings';
 import { ProjectedItemStateRow } from './derived-item-state';
 import { DocAnnotationRow } from './document-annotations';
 
@@ -244,7 +248,7 @@ export class ProjectionEngine {
     return index;
   }
 
-  private getProjectedSpaceDefaultSettings(): SpaceSettings {
+  private getProjectedSpaceDefaultSettings(): EffectiveSettings {
     const by =
       this._nextUserPrefs['defaultSortBy']?.value?._v ||
       userPreferenceDefinitions['defaultSortBy'].default;
@@ -252,7 +256,7 @@ export class ProjectionEngine {
       this._nextUserPrefs['defaultSortDesc']?.value?._v ||
       userPreferenceDefinitions['defaultSortDesc'].default;
 
-    const sort = { by, descending } as SpaceSettings['sort'];
+    const sort = { by, descending } as EffectiveSettings['sort'];
 
     const statsEnabled = (this._nextUserPrefs['statsEnabled']?.value?._v ||
       userPreferenceDefinitions['statsEnabled'].default) as boolean;
@@ -290,7 +294,7 @@ export class ProjectionEngine {
     fullPath.forEach(parentId => {
       const localSettings = nextCollection[parentId].settings;
       if (localSettings) {
-        effectiveSettings = localSettings;
+        effectiveSettings = { ...effectiveSettings, ...localSettings };
         inheritedFrom = parentId;
       }
     });

@@ -8,12 +8,14 @@ import {
   CollectionItemSettings,
   CollectionItemSortType,
   DocumentSettings,
+  EffectiveSettings,
   FolderSettings,
   NotebookSettings,
   SpaceSettings
 } from './collection-settings';
 
 const C = SpaceTables.Collection;
+const P = SpaceTables.ProjectedState;
 
 class CollectionSettingsService {
   public getSpaceDefaultSort(): Required<NotebookSettings>['sort'] {
@@ -50,32 +52,24 @@ class CollectionSettingsService {
   }
 
   public getNotebookDefaultSort(
-    notebook?: Id
+    notebookId?: Id
   ): Required<NotebookSettings>['sort'] {
-    if (!notebook) {
-      notebook = notebooksService.getCurrentNotebook();
+    if (!notebookId) {
+      notebookId = notebooksService.getCurrentNotebook();
     }
-    const cellValue = space.getCell(C, notebook, 'settings');
-    if (cellValue) {
-      const notebookSettings = cellValue as NotebookSettings;
-      if (notebookSettings.sort) return notebookSettings.sort;
-    }
-    return this.getSpaceDefaultSort();
+    return (
+      this.getItemEffectiveSettings(notebookId)?.sort ||
+      this.getSpaceDefaultSort()
+    );
   }
 
   public getNotebookDefaultStatsEnabled(
-    notebook?: Id
+    notebookId?: Id
   ): Required<NotebookSettings>['statsEnabled'] {
-    if (!notebook) {
-      notebook = notebooksService.getCurrentNotebook();
+    if (!notebookId) {
+      notebookId = notebooksService.getCurrentNotebook();
     }
-    const cellValue = space.getCell(C, notebook, 'settings');
-    if (cellValue) {
-      const notebookSettings = cellValue as NotebookSettings;
-      if (notebookSettings.statsEnabled !== undefined)
-        return notebookSettings.statsEnabled;
-    }
-    return this.getSpaceDefaultSettings().statsEnabled;
+    return this.getItemEffectiveSettings(notebookId).statsEnabled;
   }
 
   private mergeCellValue<K extends keyof CollectionItemSettings>(
@@ -147,11 +141,15 @@ class CollectionSettingsService {
     collectionService.setItemSettings(rowId, settings);
   }
 
-  public getNotebookSettings(rowId: Id): NotebookSettings | undefined {
+  public getItemEffectiveSettings(rowId: Id): EffectiveSettings {
+    return space.getCell(P, rowId, 'effectiveSettings') as EffectiveSettings;
+  }
+
+  public getNotebookLocalSettings(rowId: Id): NotebookSettings | undefined {
     return space.getCell(C, rowId, 'settings') as NotebookSettings;
   }
 
-  public getFolderSettings(rowId: Id): FolderSettings | undefined {
+  public getFolderLocalSettings(rowId: Id): FolderSettings | undefined {
     return space.getCell(C, rowId, 'settings') as FolderSettings;
   }
 
