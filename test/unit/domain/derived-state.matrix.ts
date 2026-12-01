@@ -1869,6 +1869,49 @@ export const effectiveSettingsScenarios: Scenario[] = [
   },
   {
     description:
+      'setting partial notebook defaults affects all children inheriting it',
+    applyLocalData() {
+      const { items, notes } = initData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.setNotebookSettings('N6', {
+        statsEnabled: true
+      });
+    },
+    bulkOperation() {
+      const { items, notes } = initData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const idx = items.findIndex(d => d.id === 'N6');
+      items[idx].settings = {
+        statsEnabled: true
+      };
+      const now = Date.now();
+      items[idx].updatedAt = now;
+      items[idx].settings_meta = setMetaField(now);
+      return { items, notes, updatedAt: now };
+    },
+    expected(bulk) {
+      const effectiveSettings: EffectiveSettings = {
+        ...spaceDefaultSettings,
+        statsEnabled: true
+      };
+      const base = baseData(bulk);
+      base['N6'].updatedAt = _ts(bulk, 1);
+      base['N6'].lastActivityAt = _ts(bulk, 1);
+      base['N6'].effectiveSettings = { ...effectiveSettings };
+      base['fol4'].effectiveSettings = { ...effectiveSettings };
+      base['fol5'].effectiveSettings = { ...effectiveSettings };
+      base['doc5'].effectiveSettings = { ...effectiveSettings };
+      base['doc6'].effectiveSettings = { ...effectiveSettings };
+      base['doc7'].effectiveSettings = { ...effectiveSettings };
+      return base;
+    }
+  },
+  {
+    description:
       'changing folder settings affects all children already inheriting it',
     applyLocalData() {
       const { items, notes } = initExtendedData();
