@@ -12,7 +12,7 @@ const settingsListeners: Id[] = [];
 const UP = SpaceTables.UserPreference;
 
 function addUserPrefDefaultSortListener() {
-  // TODO optimize, only recalc those with inheritedFrom === 'root'
+  // TODO optimize,
   function recalcProjectedStates(rowId: Id, newCell: AnyObject) {
     const userPrefs = space.getTable(UP) as UserPrefTable;
     userPrefs[rowId].value = newCell as UserPreferenceRow['value'];

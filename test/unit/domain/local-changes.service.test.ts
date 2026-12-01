@@ -646,8 +646,7 @@ describe('local changes listeners', () => {
                 fullPath: ['testId1'],
                 nearestNotebookId: '0',
                 lastActivityAt: 0,
-                effectiveSettings: {},
-                inheritedFrom: 'root'
+                effectiveSettings: {}
               });
             }
           });

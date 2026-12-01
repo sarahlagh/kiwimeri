@@ -54,21 +54,18 @@ export default function Migration(_space: NoSchemaStore) {
         );
       }
 
-      if (
-        projected[rowId].effectiveSettings === undefined ||
-        projected[rowId].inheritedFrom === undefined
-      ) {
-        let inheritedFrom: string = 'root';
+      if (projected[rowId].effectiveSettings === undefined) {
         let effectiveSettings: AnyObject = defaultSettings;
         (projected[rowId].fullPath as string[])?.forEach((parentId: string) => {
           const localSettings = collection[parentId].settings;
           if (localSettings) {
-            effectiveSettings = localSettings as AnyObject;
-            inheritedFrom = parentId;
+            effectiveSettings = {
+              ...effectiveSettings,
+              ...(localSettings as AnyObject)
+            };
           }
         });
         _space.setCell(P, rowId, 'effectiveSettings', effectiveSettings);
-        _space.setCell(P, rowId, 'inheritedFrom', inheritedFrom);
       }
     });
 

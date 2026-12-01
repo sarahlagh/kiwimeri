@@ -45,8 +45,7 @@ class NotebooksService {
         fullPath: [id],
         nearestNotebookId: id,
         lastActivityAt: item.updatedAt,
-        effectiveSettings: settings,
-        inheritedFrom: ROOT_COLLECTION
+        effectiveSettings: settings
       });
       space.setRow(C, id, row);
     });

@@ -79,22 +79,20 @@ export class ProjectionEngine {
   }
 
   public $setAncestryPathAndEffectiveSettings(rowId: Id) {
-    const { fullPath, nearestNotebookId, effectiveSettings, inheritedFrom } =
+    const { fullPath, nearestNotebookId, effectiveSettings } =
       this.computeProjection(rowId, this._nextCollection);
     if (!this._nextProjection[rowId]) this._nextProjection[rowId] = {};
     this._nextProjection[rowId].fullPath = fullPath;
     this._nextProjection[rowId].nearestNotebookId = nearestNotebookId;
     this._nextProjection[rowId].effectiveSettings = effectiveSettings;
-    this._nextProjection[rowId].inheritedFrom = inheritedFrom;
 
     space.setPartialRow(P, rowId, {
       fullPath,
       nearestNotebookId,
-      effectiveSettings,
-      inheritedFrom
+      effectiveSettings
     });
 
-    return { fullPath, nearestNotebookId, effectiveSettings, inheritedFrom };
+    return { fullPath, nearestNotebookId, effectiveSettings };
   }
 
   public __deleteCollectionItem(rowId: Id) {
@@ -289,16 +287,14 @@ export class ProjectionEngine {
       throw new Error("couln't find nearestNotebookId: " + rowId);
     }
 
-    let inheritedFrom = ROOT_COLLECTION;
     let effectiveSettings: CollectionItemSettings = this.spaceDefaultSettings;
     fullPath.forEach(parentId => {
       const localSettings = nextCollection[parentId].settings;
       if (localSettings) {
         effectiveSettings = { ...effectiveSettings, ...localSettings };
-        inheritedFrom = parentId;
       }
     });
 
-    return { fullPath, nearestNotebookId, effectiveSettings, inheritedFrom };
+    return { fullPath, nearestNotebookId, effectiveSettings };
   }
 }

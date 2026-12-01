@@ -1,5 +1,5 @@
 /* eslint-disable vitest/no-conditional-expect */
-import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
+import { DEFAULT_NOTEBOOK_ID } from '@/constants';
 import { spaceArchive } from '@/core/db/store';
 import { CollectionItem } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
@@ -573,8 +573,7 @@ describe('collection history service', () => {
       lastActivityAt: beforeTs,
       fullPath: ['0', fol1],
       nearestNotebookId: '0',
-      effectiveSettings,
-      inheritedFrom: ROOT_COLLECTION
+      effectiveSettings
     });
     expect(projectedStates[docId]).toEqual({
       createdAt: init + fakeTimersDelay,
@@ -583,7 +582,6 @@ describe('collection history service', () => {
       fullPath: ['0', fol1, docId],
       nearestNotebookId: '0',
       effectiveSettings,
-      inheritedFrom: ROOT_COLLECTION,
       previewText: 'test 2'
     });
 
@@ -600,8 +598,7 @@ describe('collection history service', () => {
       lastActivityAt: afterTs,
       fullPath: ['0', fol1],
       nearestNotebookId: '0',
-      effectiveSettings,
-      inheritedFrom: ROOT_COLLECTION
+      effectiveSettings
     });
     expect(projectedStates[docId]).toEqual({
       createdAt: init + fakeTimersDelay,
@@ -610,7 +607,6 @@ describe('collection history service', () => {
       fullPath: ['0', fol1, docId],
       nearestNotebookId: '0',
       effectiveSettings,
-      inheritedFrom: ROOT_COLLECTION,
       previewText: 'test 1'
     });
   });
