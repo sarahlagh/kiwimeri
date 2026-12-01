@@ -1,4 +1,3 @@
-import { WithId } from '@/core/db/types';
 import { msg } from '@lingui/core/macro';
 import { CellSchema } from 'tinybase/with-schemas';
 
@@ -64,7 +63,7 @@ export type UserPreferenceValue<
     : string;
 
 export type BaseUserPreference = UserPreferenceRow;
-export type UserPreference = WithId<UserPreferenceRow>;
+export type UserPreference = UserPreferenceRow & { id: UserPreferenceKey };
 
 export type UserPrefUpdatableFieldEnum = keyof Pick<UserPreferenceRow, 'value'>;
 export const UserPrefUpdatableFields: UserPrefUpdatableFieldEnum[] = ['value'];

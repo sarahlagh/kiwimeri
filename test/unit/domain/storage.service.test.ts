@@ -759,14 +759,14 @@ describe('storage service', () => {
       test(`${scenario.description}`, async () => {
         // must get exported json format
         const init = Date.now();
-        const { items, notes } = scenario.bulkOperation();
+        const { items, notes, prefs } = scenario.bulkOperation();
         collectionService.saveItems(items);
         annotsService.saveNotes(notes);
-        // exportJson doesn't export prefs! -> ignore in test, or change that?
-        // prefs?.forEach(pref =>
-        //   userPrefs.set(pref.id as UserPreferenceKey, pref.value._v)
-        // );
+        if (prefs) {
+          userPrefs.save(prefs);
+        }
         const exportedContent = storageService.exportJson(true);
+        const exportedSettings = storageService.exportSpaceSettings();
         storageService.nukeStorage();
         vi.setSystemTime(init);
 
@@ -777,6 +777,10 @@ describe('storage service', () => {
 
         storageService.restoreJson(exportedContent);
         vi.advanceTimersByTime(100);
+        if (prefs) {
+          storageService.restoreSpaceSettings(exportedSettings);
+          vi.advanceTimersByTime(100);
+        }
 
         const expectedData = scenario.expected(before);
         const actualData = getLocalSpaceDataForDerivedStateMatrix();

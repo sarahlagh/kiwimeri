@@ -1,6 +1,7 @@
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
 import {
+  UserPreference,
   UserPreferenceKey,
   UserPreferenceValue,
   userPreferenceDefinitions
@@ -24,23 +25,32 @@ class UserPreferenceService {
   }
 
   public set<P extends UserPreferenceKey>(
-    pref: P,
-    value: UserPreferenceValue<P> | null
+    prefKey: P,
+    value: UserPreferenceValue<P> | null,
+    updatedAt = Date.now()
   ) {
     let finalValue;
     if (value === null) {
-      finalValue = userPreferenceDefinitions[pref].default;
+      finalValue = userPreferenceDefinitions[prefKey].default;
     } else {
       finalValue = value;
     }
-    space.setPartialRow(UP, pref, {
+    space.setPartialRow(UP, prefKey, {
       value: { _v: finalValue },
-      updatedAt: Date.now()
+      updatedAt
     });
   }
 
   public del<P extends UserPreferenceKey>(pref: P) {
     space.delRow(UP, pref);
+  }
+
+  public save(prefs: UserPreference[]) {
+    space.transaction(() => {
+      prefs.forEach(pref =>
+        userPrefs.set(pref.id, pref.value._v, pref.updatedAt)
+      );
+    });
   }
 }
 

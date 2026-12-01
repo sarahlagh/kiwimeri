@@ -1,4 +1,5 @@
 import { space, spaceArchive, spaceDocContent, store } from '@/core/db/store';
+import { SpaceTables } from '@/core/db/store-constants';
 import { startDbListeners, stopDbListeners } from '@/core/db/store-listeners';
 import { schedule } from '@/core/tasks/scheduler.service';
 import { TaskNames } from '@/core/tasks/tasks-registry';
@@ -7,6 +8,8 @@ import localChangesService from '@/domain/synchronization/local-changes.service'
 import tagsService from '../collection/tags.service';
 import { storageMergeService } from './storage-merge.service';
 import { AfterMergeChange, SpacePortableData } from './types';
+
+const SETTINGS_SCHEMA_VERSION = 1;
 
 class StorageService {
   public getSpaceRepresentation(schemaVersion?: number): SpacePortableData {
@@ -55,6 +58,35 @@ class StorageService {
     localContent: SpacePortableData
   ) {
     return storageMergeService.afterMergeChanges(newLocalContent, localContent);
+  }
+
+  public exportSpaceSettings() {
+    const remotes = space.getTable(SpaceTables.Remote);
+    const user_preference = space.getTable(SpaceTables.UserPreference);
+    const values = space.getValues();
+    const valuesToExport = {
+      ...values,
+      appVersion: undefined,
+      currentNotebook: undefined,
+      schemaVersion: SETTINGS_SCHEMA_VERSION
+    };
+    return JSON.stringify([
+      {
+        remotes,
+        user_preference
+      },
+      valuesToExport
+    ]);
+  }
+
+  public restoreSpaceSettings(content: string) {
+    const [tables, values] = JSON.parse(content);
+    delete values['schemaVersion'];
+    space.transaction(() => {
+      space.setTable(SpaceTables.Remote, tables.remotes);
+      space.setTable(SpaceTables.UserPreference, tables.user_preference);
+      space.setPartialValues(values);
+    });
   }
 }
 

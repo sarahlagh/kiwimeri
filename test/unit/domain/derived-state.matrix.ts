@@ -1719,8 +1719,8 @@ export const effectiveSettingsScenarios: Scenario[] = [
     description:
       'changing space defaults before operation affects all children inheriting root',
     applyLocalData() {
-      userPrefs.set('defaultSortBy', 'title');
-      userPrefs.set('statsEnabled', true);
+      userPrefs.set('defaultSortBy', 'lastActivityAt');
+      userPrefs.set('statsEnabled', false);
     },
     bulkOperation() {
       const data = initData();
@@ -1832,7 +1832,6 @@ export const effectiveSettingsScenarios: Scenario[] = [
             };
           }
         });
-
       return base;
     }
   },
@@ -2405,7 +2404,7 @@ export const derivedStatesScenarios: Scenario[] = [
   ...documentScenarios,
   ...folderScenarios,
   ...notebookScenarios,
-  ...annotsScenarios
+  ...annotsScenarios,
   {
     description: 'new extended data in bulk from remote source',
     bulkOperation: initExtendedData,

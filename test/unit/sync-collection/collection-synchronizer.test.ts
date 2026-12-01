@@ -16,6 +16,7 @@ import {
   REMOTE_COLLECTION_SCHEMA_VERSION,
   RemoteCollectionFileContent
 } from '@/domain/synchronization/synchronizers/collection-synchronizer-schema';
+import { UserPreference } from '@/domain/user-preferences/user-preferences';
 import { userPrefs } from '@/domain/user-preferences/user-preferences.service';
 import useItemsConflictMixIn from '@/features/collection-browser/hooks/useItemsConflictMixIn';
 import fetchBrowsableItemsQuery from '@/features/collection-browser/queries/fetchBrowsableItemsQuery';
@@ -720,77 +721,6 @@ describe('collection synchronizer', () => {
     });
 
     it('should pull updated notes and fill plainText', async () => {
-      // spaceDocContent.addInvalidCellListener(
-      //   null,
-      //   null,
-      //   null,
-      //   (_store, tableId, rowId, cellId, invalidCells) => {
-      //     console.error('INVALID CELL', {
-      //       tableId,
-      //       rowId,
-      //       cellId,
-      //       invalidCells
-      //     });
-      //   }
-      // );
-
-      // spaceDocContent.addCellListener(
-      //   'document_annotation_content',
-      //   null,
-      //   'content',
-      //   (_store, tableId, rowId, cellId, newCell, oldCell) => {
-      //     console.debug('ANY CELL CHANGE ON DOC ANNOT CONTENT', {
-      //       tableId,
-      //       rowId,
-      //       cellId,
-      //       newCell,
-      //       oldCell
-      //     });
-      //   }
-      // );
-
-      // spaceDocContent.addCellListener(
-      //   'document_annotation_content',
-      //   null,
-      //   null,
-      //   (_store, tableId, rowId, cellId, newCell, oldCell) => {
-      //     console.debug('ANY CELL CHANGE ON DOC ANNOT', {
-      //       tableId,
-      //       rowId,
-      //       cellId,
-      //       newCell,
-      //       oldCell
-      //     });
-      //   }
-      // );
-
-      // spaceDocContent.addCellListener(
-      //   null,
-      //   null,
-      //   null,
-      //   (_store, tableId, rowId, cellId, newCell, oldCell) => {
-      //     console.debug('ANY CELL CHANGE', {
-      //       tableId,
-      //       rowId,
-      //       cellId,
-      //       newCell,
-      //       oldCell
-      //     });
-      //   }
-      // );
-
-      // spaceDocContent.addStartTransactionListener(() => {
-      //   console.debug('spaceDocContent transaction started');
-      // });
-
-      // spaceDocContent.addWillFinishTransactionListener(() => {
-      //   console.debug('spaceDocContent will finish');
-      // });
-
-      // spaceDocContent.addDidFinishTransactionListener(() => {
-      //   console.debug('spaceDocContent did finish');
-      // });
-
       const items = [oneNotebook(), oneDocument()];
       const notes = [oneNote(items[1].id!), oneNote(items[1].id!)];
       notes[0].content = getNewContent('test');
@@ -871,7 +801,7 @@ describe('collection synchronizer', () => {
       userPrefs.set('defaultSortBy', 'manual');
       vi.advanceTimersByTime(100);
       const items = [oneNotebook(), oneDocument()];
-      const remotePrefs = [
+      const remotePrefs: UserPreference[] = [
         { id: 'maxHistoryPerDoc', value: { _v: 127 }, updatedAt: Date.now() }
       ];
       await driver.setCollectionContentWithPrefs(
@@ -902,7 +832,7 @@ describe('collection synchronizer', () => {
       userPrefs.set('defaultSortBy', 'manual');
       vi.advanceTimersByTime(100);
       const items = [oneNotebook(), oneDocument()];
-      const remotePrefs = [
+      const remotePrefs: UserPreference[] = [
         { id: 'defaultSortBy', value: { _v: 'order' }, updatedAt: Date.now() }
       ];
       await driver.setCollectionContentWithPrefs(
@@ -925,7 +855,7 @@ describe('collection synchronizer', () => {
 
     it('should merge changed user prefs (local wins 2)', async () => {
       const items = [oneNotebook(), oneDocument()];
-      const remotePrefs = [
+      const remotePrefs: UserPreference[] = [
         { id: 'defaultSortBy', value: { _v: 'order' }, updatedAt: Date.now() }
       ];
       await driver.setCollectionContentWithPrefs(

@@ -1,5 +1,4 @@
-import { space } from '@/core/db/store';
-import { SpaceTables } from '@/core/db/store-constants';
+import { storageService } from '@/domain/space-merging/storage.service';
 import { syncService } from '@/domain/synchronization/sync.service';
 import GenericExportFileButton from '@/shared/buttons/GenericExportFileButton';
 import GenericImportFileButton from '@/shared/buttons/GenericImportFileButton';
@@ -14,8 +13,6 @@ import {
 } from '@ionic/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 
-const SETTINGS_SCHEMA_VERSION = 1;
-
 const ImportExportStoreSettings = () => {
   const { t } = useLingui();
 
@@ -24,30 +21,11 @@ const ImportExportStoreSettings = () => {
 
   const exportFileSuffix = 'app-settings';
   const onRestoreContent = async (content: string) => {
-    const [tables, values] = JSON.parse(content);
-    space.setTable(SpaceTables.Remote, tables.remotes);
-    space.setTable(SpaceTables.UserPreference, tables.user_preference);
-    space.setPartialValues(values);
+    storageService.restoreSpaceSettings(content);
     await syncService.reinit(true);
   };
   const getContentToExport = async () => {
-    // export remotes and & space values
-    const remotes = space.getTable(SpaceTables.Remote);
-    const user_preference = space.getTable(SpaceTables.UserPreference);
-    const values = space.getValues();
-    const valuesToExport = {
-      ...values,
-      appVersion: undefined,
-      currentNotebook: undefined,
-      schemaVersion: SETTINGS_SCHEMA_VERSION
-    };
-    return JSON.stringify([
-      {
-        remotes,
-        user_preference
-      },
-      valuesToExport
-    ]);
+    return storageService.exportSpaceSettings();
   };
 
   const onImportContentRead = async (content: string) => {

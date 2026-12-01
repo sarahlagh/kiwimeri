@@ -1,4 +1,8 @@
 import {
+  startCollectionSettingsListeners,
+  stopCollectionSettingsListeners
+} from '@/domain/collection/collection-settings-listeners';
+import {
   startDerivedTablesListeners,
   stopDerivedTablesListeners
 } from '@/domain/collection/derived-tables-listeners';
@@ -16,6 +20,7 @@ export function startDbListeners() {
   startStoreChangesListeners();
   startLocalChangesListeners();
   startDerivedTablesListeners();
+  startCollectionSettingsListeners();
 }
 
 export function stopDbListeners() {
@@ -23,6 +28,7 @@ export function stopDbListeners() {
   stopStoreChangesListeners();
   stopLocalChangesListeners();
   stopDerivedTablesListeners();
+  stopCollectionSettingsListeners();
 }
 
 export function disableListeners(callback: () => void) {
