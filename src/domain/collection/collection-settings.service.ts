@@ -13,6 +13,7 @@ import {
   NotebookSettings,
   SpaceSettings
 } from './collection-settings';
+import { ProjectionEngine } from './projection-engine';
 
 const C = SpaceTables.Collection;
 const P = SpaceTables.ProjectedState;
@@ -28,15 +29,7 @@ class CollectionSettingsService {
   }
 
   public getSpaceDefaultSettings(): SpaceSettings {
-    const sort = this.getSpaceDefaultSort();
-    let statsEnabled = userPrefs.get('statsEnabled');
-    if (statsEnabled === undefined) {
-      statsEnabled = userPrefs.getDefault('statsEnabled');
-    }
-    return {
-      sort,
-      statsEnabled
-    };
+    return new ProjectionEngine().getProjectedSpaceDefaultSettings();
   }
 
   public setSpaceDefaultSort(sort: Required<NotebookSettings>['sort']) {

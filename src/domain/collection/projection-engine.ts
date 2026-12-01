@@ -50,6 +50,22 @@ export class ProjectionEngine {
     this.spaceDefaultSettings = this.getProjectedSpaceDefaultSettings();
   }
 
+  public getProjectedSpaceDefaultSettings(): EffectiveSettings {
+    const by =
+      this._nextUserPrefs['defaultSortBy']?.value?._v ||
+      userPreferenceDefinitions['defaultSortBy'].default;
+    const descending =
+      this._nextUserPrefs['defaultSortDesc']?.value?._v ||
+      userPreferenceDefinitions['defaultSortDesc'].default;
+
+    const sort = { by, descending } as EffectiveSettings['sort'];
+
+    const statsEnabled = (this._nextUserPrefs['statsEnabled']?.value?._v ||
+      userPreferenceDefinitions['statsEnabled'].default) as boolean;
+
+    return { sort, statsEnabled };
+  }
+
   public $setCollectionCell(
     rowId: Id,
     key: keyof CollectionItemRow,
@@ -244,22 +260,6 @@ export class ProjectionEngine {
       index.get(parentId)?.add(rowId);
     });
     return index;
-  }
-
-  private getProjectedSpaceDefaultSettings(): EffectiveSettings {
-    const by =
-      this._nextUserPrefs['defaultSortBy']?.value?._v ||
-      userPreferenceDefinitions['defaultSortBy'].default;
-    const descending =
-      this._nextUserPrefs['defaultSortDesc']?.value?._v ||
-      userPreferenceDefinitions['defaultSortDesc'].default;
-
-    const sort = { by, descending } as EffectiveSettings['sort'];
-
-    const statsEnabled = (this._nextUserPrefs['statsEnabled']?.value?._v ||
-      userPreferenceDefinitions['statsEnabled'].default) as boolean;
-
-    return { sort, statsEnabled };
   }
 
   private computeProjection(rowId: string, nextCollection: CollectionTable) {
