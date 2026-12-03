@@ -19,7 +19,7 @@ export type BrowserQueryMode = (typeof browserModes)[number] | 'conflicts';
 
 export default function useCollectionItemBrowserListResults(
   mode: BrowserQueryMode,
-  parent?: string,
+  parentId?: string,
   userSort?: BrowsableItemSort,
   limit?: number
 ): BrowsableItemResult[] {
@@ -30,7 +30,7 @@ export default function useCollectionItemBrowserListResults(
     let opts;
     if (mode === 'browser') {
       opts = {
-        parentId: parent || notebook,
+        parentId: parentId || notebook,
         recursive: false
       };
     } else {
@@ -50,7 +50,7 @@ export default function useCollectionItemBrowserListResults(
       };
     }
     fetchBrowsableItemsQuery.loadParams(opts);
-  }, [mode, parent, itemsConflicts, annotsConflicts]);
+  }, [mode, parentId, itemsConflicts, annotsConflicts]);
 
   let sort: BrowsableItemSort;
   //   let limit;

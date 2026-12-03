@@ -1,13 +1,8 @@
 import {
-  CollectionItemType,
-  CollectionItemTypeValues
-} from '@/domain/collection/collection';
-import {
   CollectionItemSort,
   CollectionItemSortType
 } from '@/domain/collection/collection-settings';
 import { settingsService } from '@/domain/collection/collection-settings.service';
-import collectionService from '@/domain/collection/collection.service';
 import { ReactNode } from 'react';
 import { Id } from 'tinybase/with-schemas';
 import useFolderEffectiveSort from '../hooks/useFolderEffectiveSort';
@@ -23,16 +18,12 @@ type SortFilterInlineListProps = {
   readonly children?: ReactNode;
 };
 
-const buildChoices = (type: CollectionItemTypeValues) => {
-  const choices: CollectionItemSortType[] = ['createdAt', 'lastActivityAt'];
-  if (type === CollectionItemType.document) {
-    choices.push('previewText');
-  } else {
-    choices.push('title');
-  }
-  choices.push('order');
-  return choices;
-};
+const choices: CollectionItemSortType[] = [
+  'createdAt',
+  'lastActivityAt',
+  'title',
+  'order'
+];
 
 const SortFilterInlineList = ({
   id,
@@ -42,8 +33,6 @@ const SortFilterInlineList = ({
   onSearch,
   children
 }: SortFilterInlineListProps) => {
-  const type = collectionService.getItemType(id);
-  const choices = buildChoices(type);
   const sort = useFolderEffectiveSort(id);
 
   return (

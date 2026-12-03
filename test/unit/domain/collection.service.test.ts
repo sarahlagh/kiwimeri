@@ -659,7 +659,7 @@ describe('collection service', () => {
       expect(
         collectionService
           .getBrowsableCollectionItems(DEFAULT_NOTEBOOK_ID, {
-            by: 'previewText',
+            by: 'title',
             descending: false
           })
           .map(i => `${i.title}`)
@@ -668,7 +668,7 @@ describe('collection service', () => {
       expect(
         collectionService
           .getBrowsableCollectionItems(DEFAULT_NOTEBOOK_ID, {
-            by: 'previewText',
+            by: 'title',
             descending: true
           })
           .map(i => `${i.title}`)

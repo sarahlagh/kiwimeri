@@ -742,7 +742,7 @@ describe('import service', () => {
         validateRootMetadataFile({
           settings: {
             sort: {
-              by: 'previewText',
+              by: 'title',
               descending: true
             }
           }

@@ -6,7 +6,6 @@ export const docSortBy = [
   'createdAt',
   'lastActivityAt',
   'title',
-  'previewText',
   'order'
 ] as const;
 export type CollectionItemSortType = (typeof docSortBy)[number];
