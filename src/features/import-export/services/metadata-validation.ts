@@ -51,7 +51,7 @@ function validateMetadataSettings(
   }
   if (sort.by === 'order' && sort.descending !== false) {
     throw new Error(
-      'parsing error: settings.sort.descending must be a false for settings.sort.by = order'
+      'parsing error: settings.sort.descending must be false for settings.sort.by = order'
     );
   }
 }

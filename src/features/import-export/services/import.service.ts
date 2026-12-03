@@ -435,11 +435,11 @@ class ImportService {
   }
 
   public findDuplicates(
-    parent: string,
+    parentId: string,
     firstLevel: Pick<ZipMergeFistLevel, 'title' | 'type'>[]
   ) {
     const itemsInCollection =
-      collectionService.getBrowsableCollectionItems(parent);
+      collectionService.getBrowsableCollectionItems(parentId);
     const duplicates = new Set<CollectionItemResult>();
     firstLevel.forEach(item => {
       itemsInCollection
@@ -528,12 +528,12 @@ class ImportService {
 
   private mergeZipItemsWithOptions(
     items: CollectionItem[],
-    parent: string,
+    parentId: string,
     options: ZipMergeOptions
   ) {
-    const firstLevelItems = items.filter(item => item.parentId === parent);
+    const firstLevelItems = items.filter(item => item.parentId === parentId);
     // check duplicates for each item
-    const duplicates = this.findDuplicates(parent, firstLevelItems);
+    const duplicates = this.findDuplicates(parentId, firstLevelItems);
     const newItems = [...items];
     const updatedItems: CollectionItemUpdate[] = [];
     let firstLevel: ZipMergeFistLevel[];
@@ -550,10 +550,10 @@ class ImportService {
       this.overwriteDuplicates(newItems, updatedItems);
       firstLevel = [
         ...updatedItems
-          .filter(item => item.parentId === parent)
+          .filter(item => item.parentId === parentId)
           .map(item => ({ ...item, status: 'merged' }) as ZipMergeFistLevel),
         ...newItems
-          .filter(item => item.parentId === parent)
+          .filter(item => item.parentId === parentId)
           .map(item => ({ ...item, status: 'new' }) as ZipMergeFistLevel)
       ];
     }
@@ -565,8 +565,8 @@ class ImportService {
     };
   }
 
-  private removeFirstFolder(items: CollectionItem[], parent: string) {
-    const firstLayer = items.filter(item => item.parentId === parent);
+  private removeFirstFolder(items: CollectionItem[], parentId: string) {
+    const firstLayer = items.filter(item => item.parentId === parentId);
     if (
       firstLayer.length !== 1 ||
       firstLayer[0].type !== CollectionItemType.folder
@@ -581,22 +581,22 @@ class ImportService {
     // update its children
     items
       .filter(item => item.parentId === firstLayer[0].id)
-      .forEach(item => (item.parentId = parent));
+      .forEach(item => (item.parentId = parentId));
   }
 
   private createNewParent(
     type: CollectionItemTypeValues,
     items: CollectionItem[],
-    parent: string,
+    parentId: string,
     zipName: string,
     options: ZipMergeOptions,
     rootMeta?: ZipParsedRootMetadata
   ) {
-    const firstLayer = items.filter(item => item.parentId === parent);
+    const firstLayer = items.filter(item => item.parentId === parentId);
     const { item, id } =
       type === CollectionItemType.folder
-        ? collectionService.getNewFolderObj(parent)
-        : notebooksService.getNewNotebookObj(parent);
+        ? collectionService.getNewFolderObj(parentId)
+        : notebooksService.getNewNotebookObj(parentId);
     item.title = '';
     if (rootMeta) {
       this.fillInMeta(item, rootMeta, undefined, true);
@@ -610,7 +610,7 @@ class ImportService {
   }
 
   public mergeZipItems(
-    parent: string,
+    parentId: string,
     zipData: ZipParsedData,
     opts: ZipMergeOptions
   ): ZipMergeResult | null {
@@ -624,7 +624,7 @@ class ImportService {
     // zipRoot is a fake temporary parent, replace
     items
       .filter(i => i.parentId === this.zipRoot)
-      .forEach(i => (i.parentId = parent));
+      .forEach(i => (i.parentId = parentId));
 
     if (opts.removeNotebooks) {
       items
@@ -637,14 +637,14 @@ class ImportService {
       !opts.createNotebook &&
       zipData.hasOneFolder
     ) {
-      this.removeFirstFolder(items, parent);
+      this.removeFirstFolder(items, parentId);
     }
 
     if (opts.createNewFolder === true && !opts.createNotebook) {
       this.createNewParent(
         CollectionItemType.folder,
         items,
-        parent,
+        parentId,
         zipData.zipName,
         opts,
         zipData.rootMeta
@@ -655,31 +655,29 @@ class ImportService {
       this.createNewParent(
         CollectionItemType.notebook,
         items,
-        parent,
+        parentId,
         zipData.zipName,
         opts,
         zipData.rootMeta
       );
     }
 
-    return this.mergeZipItemsWithOptions(items, parent, opts);
+    return this.mergeZipItemsWithOptions(items, parentId, opts);
   }
 
   public commitMergeResult(zipMerge: ZipMergeResult) {
-    // TODO re-enable transactions
-    // remove the table from all queries as a start
-    // space.transaction(() => {
     const allDocIds = [
-      ...collectionService.saveItems(zipMerge.newItems, true),
-      ...collectionService.saveItems(zipMerge.updatedItems, true)
+      ...collectionService.saveItems(
+        [...zipMerge.newItems, ...zipMerge.updatedItems],
+        true
+      )
     ];
     allDocIds.forEach(docId => historyService.addVersion(docId, true));
-    // });
   }
 
   public commitDocument(
     lexical: SerializedEditorState,
-    parent: string,
+    parentId: string,
     title: string,
     docId?: string
   ) {
@@ -687,7 +685,7 @@ class ImportService {
       // handle history as one bulk change here
       historyService.disableForBulk(() => {
         if (!docId) {
-          docId = collectionService.addDocument(parent);
+          docId = collectionService.addDocument(parentId);
           collectionService.setItemTitle(docId, title);
         }
         collectionService.setItemLexicalContent(docId, lexical);

@@ -36,12 +36,12 @@ export const ariaDescLabels = defineI18nMap<CollectionItemTypeValues>([
 
 const ConfirmMultipleImportModal = ({
   params,
-  parent,
+  parent: parentId,
   onClose
 }: ConfirmMultipleImportModalProps) => {
   const { t, i18n } = useLingui();
   const parentName =
-    collectionService.getItemTitle(parent) || i18n._(APPMSG.homeTitle);
+    collectionService.getItemTitle(parentId) || i18n._(APPMSG.homeTitle);
 
   const [createNewFolder, setCreateNewFolder] = useState<boolean>(false);
   const [newFolderName, setNewFolderName] = useState<string | undefined>();
@@ -51,13 +51,13 @@ const ConfirmMultipleImportModal = ({
   const isEmpty = params.zipData.items.length === 0;
   const disableConfirm = params.zipData.errors.length > 0 || isEmpty;
   const hasOneFolder = params.zipData.hasOneFolder;
-  const effectiveParent = params.createNotebook ? ROOT_COLLECTION : parent;
+  const effectiveParentId = params.createNotebook ? ROOT_COLLECTION : parentId;
   const itemsInCollection =
-    collectionService.getBrowsableCollectionItems(effectiveParent);
+    collectionService.getBrowsableCollectionItems(effectiveParentId);
 
   const zipMerge = useMemo(
     () =>
-      importService.mergeZipItems(effectiveParent, params.zipData, {
+      importService.mergeZipItems(effectiveParentId, params.zipData, {
         createNotebook: params.createNotebook,
         removeNotebooks: true,
         createNewFolder,
@@ -67,7 +67,7 @@ const ConfirmMultipleImportModal = ({
       }),
     [
       createNewFolder,
-      effectiveParent,
+      effectiveParentId,
       newFolderName,
       overwrite,
       removeFirstFolder,
