@@ -1,9 +1,5 @@
 /* eslint-disable vitest/no-conditional-expect */
-import {
-  DEFAULT_NOTEBOOK_ID,
-  DEFAULT_ORDER,
-  ROOT_COLLECTION
-} from '@/constants';
+import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
 import { space, spaceArchive, spaceDocContent } from '@/core/db/store';
 import {
   SpaceArchiveTables,
@@ -16,6 +12,7 @@ import {
   CollectionItemType
 } from '@/domain/collection/collection';
 import { CollectionItemSort } from '@/domain/collection/collection-settings';
+import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
 import { getViewTable } from '@/domain/collection/derived-item-state';
 import { annotsService } from '@/domain/collection/doc-annotations.service';
@@ -663,7 +660,7 @@ describe('collection service', () => {
             descending: false
           })
           .map(i => `${i.title}`)
-      ).toEqual(['r2', 'r1', 'r3']);
+      ).toEqual(['r1', 'r2', 'r3']);
 
       expect(
         collectionService
@@ -672,7 +669,7 @@ describe('collection service', () => {
             descending: true
           })
           .map(i => `${i.title}`)
-      ).toEqual(['r3', 'r1', 'r2']);
+      ).toEqual(['r3', 'r2', 'r1']);
     });
 
     it(`should order items within a folder or notebook`, () => {
@@ -703,6 +700,12 @@ describe('collection service', () => {
         by: 'order',
         descending: false
       };
+
+      settingsService.setNotebookDefaultSort(DEFAULT_NOTEBOOK_ID, {
+        by: 'order',
+        descending: false
+      });
+
       let items = collectionService.getBrowsableCollectionItems(
         DEFAULT_NOTEBOOK_ID,
         sort
@@ -712,23 +715,17 @@ describe('collection service', () => {
         {
           from: 0,
           to: 1,
-          expected: [
-            `#0 r2`,
-            `#1 r1`,
-            `#${DEFAULT_ORDER} r3`,
-            `#${DEFAULT_ORDER} r4`,
-            `#${DEFAULT_ORDER} r5`
-          ]
+          expected: [`#1000 r2`, `#2000 r1`, `#3000 r3`, `#4000 r4`, `#5000 r5`]
         },
         {
           from: 4,
           to: 1,
-          expected: [`#0 r2`, `#1 r5`, `#2 r1`, `#3 r3`, `#4 r4`]
+          expected: [`#1000 r2`, `#2000 r5`, `#3000 r1`, `#4000 r3`, `#5000 r4`]
         },
         {
           from: 2,
           to: 4,
-          expected: [`#0 r2`, `#1 r5`, `#2 r3`, `#3 r4`, `#4 r1`]
+          expected: [`#1000 r2`, `#2000 r5`, `#3000 r3`, `#4000 r4`, `#5000 r1`]
         }
       ].forEach(({ from, to, expected }) => {
         collectionService.reorderItems(items, from, to);

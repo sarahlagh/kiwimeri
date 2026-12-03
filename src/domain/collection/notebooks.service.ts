@@ -1,9 +1,4 @@
-import {
-  DEFAULT_NOTEBOOK_ID,
-  DEFAULT_ORDER,
-  ROOT_COLLECTION,
-  tt
-} from '@/constants';
+import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION, tt } from '@/constants';
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
 import { setMetaField } from '@/core/db/types';
@@ -39,7 +34,6 @@ class NotebooksService {
     );
     const settings = settingsService.getSpaceDefaultSettings();
     const id = DEFAULT_NOTEBOOK_ID;
-    const row = { ...item, itemId: id };
     space.transaction(() => {
       space.setRow(P, id, {
         fullPath: [id],
@@ -47,7 +41,7 @@ class NotebooksService {
         lastActivityAt: item.updatedAt,
         effectiveSettings: settings
       });
-      space.setRow(C, id, row);
+      space.setRow(C, id, item);
     });
   }
 
@@ -68,9 +62,7 @@ class NotebooksService {
       parentId_meta: setMetaField(now, parentId),
       createdAt: now,
       updatedAt: now,
-      type: CollectionItemType.notebook,
-      order: DEFAULT_ORDER, // TODO dynamic order
-      order_meta: setMetaField(now, 0)
+      type: CollectionItemType.notebook
     };
     return {
       item,

@@ -45,13 +45,16 @@ afterAll(() => {
   //
 });
 beforeEach(() => {
+  console.log('[vitest][beforeEach] global hook start');
   startDbListeners();
   localChangesService.clear();
   notebooksService.initNotebooks();
   // eslint-disable-next-line vitest/no-standalone-expect
   expect(notebooksService.getCurrentNotebook()).toBe('0');
+  console.log('[vitest][beforeEach] global hook stop');
 });
 afterEach(() => {
+  console.log('[vitest][afterEach] global hook start');
   stopDbListeners();
   schedule.stop();
   nukeStorage();
@@ -59,4 +62,5 @@ afterEach(() => {
   postInitMigrationService['enabled'] = false;
   historyService['enabled'] = false;
   cleanup();
+  console.log('[vitest][afterEach] global hook stop');
 });

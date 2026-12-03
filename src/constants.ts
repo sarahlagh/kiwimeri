@@ -70,13 +70,11 @@ export const ROOT_COLLECTION = 'root';
 
 export const META_JSON = 'meta.json';
 
+/** @deprecated */
 export const CONFLICT_STR = '[!] ';
 
 export const ANNOT_PREVIEW_SIZE = 80;
 export const DOC_PREVIEW_SIZE = 200;
-
-/** @deprecated */
-export const DEFAULT_ORDER = 9999;
 
 // icons
 export const APPICONS = {

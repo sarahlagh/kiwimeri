@@ -24,8 +24,8 @@ export type CollectionItemRow = {
   createdAt: number;
   updatedAt: number;
   conflictId?: string;
-  order: number;
-  order_meta: MetaField;
+  order?: number;
+  order_meta?: MetaField;
   settings?: CollectionItemSettings;
   settings_meta?: MetaField;
 };

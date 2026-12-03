@@ -450,7 +450,7 @@ export const documentScenarios: Scenario[] = [
       const idx = items.findIndex(d => d.id === 'doc2');
       const doc2 = items[idx];
       doc2.order = 325;
-      doc2.order_meta._u = Date.now();
+      doc2.order_meta = setMetaField(Date.now());
       return { items, notes, updatedAt };
     },
     expected: baseData
@@ -699,7 +699,7 @@ export const folderScenarios: Scenario[] = [
       const idx = items.findIndex(d => d.id === 'fol2');
       const fol2 = items[idx];
       fol2.order = 325;
-      fol2.order_meta._u = Date.now();
+      fol2.order_meta = setMetaField(Date.now());
       return { items, notes, updatedAt };
     },
     expected: baseData
@@ -1049,7 +1049,7 @@ export const notebookScenarios: Scenario[] = [
       const idx = items.findIndex(d => d.id === 'N3');
       const N3 = items[idx];
       N3.order = 325;
-      N3.order_meta._u = now;
+      N3.order_meta = setMetaField(now);
       return { items, notes, updatedAt };
     },
     expected: baseData

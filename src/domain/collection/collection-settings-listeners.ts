@@ -5,25 +5,59 @@ import {
   UserPreferenceRow,
   UserPreferenceValue
 } from '../user-preferences/user-preferences';
+import { isParent } from './collection';
+import { CollectionItemSort, EffectiveSettings } from './collection-settings';
 import { ProjectionEngine, UserPrefTable } from './projection-engine';
 
 const settingsListeners: Id[] = [];
 
 const UP = SpaceTables.UserPreference;
+const C = SpaceTables.Collection;
+
+function recalcAllEffectiveSettings(rowId: Id, newCell: AnyObject) {
+  const userPrefs = space.getTable(UP) as UserPrefTable;
+  userPrefs[rowId].value = newCell as UserPreferenceRow['value'];
+  const projectionEngine = new ProjectionEngine(
+    undefined,
+    undefined,
+    userPrefs
+  );
+  projectionEngine.__backfillProjectedStates();
+}
+
+function recalcEffectiveSettingsForRow(rowId: Id, oldSort: CollectionItemSort) {
+  const projectionEngine = new ProjectionEngine();
+  projectionEngine.__recalcSiblingsOrder(rowId, oldSort);
+}
+
+function addSettingsListener() {
+  // problem: if effectiveSettings changed via listeners on default prefs, this one might not fire?
+  settingsListeners.push(
+    space.addCellListener(
+      SpaceTables.ProjectedState,
+      null,
+      'effectiveSettings',
+      (_store, tableId, rowId, cellId, newCell, oldCell) => {
+        const type = space.getCell(C, rowId, 'type');
+        if (!isParent({ type })) return;
+        if (!newCell) return;
+        const value = newCell as EffectiveSettings;
+        const sortBy = value.sort.by;
+        const oldSort = (oldCell as EffectiveSettings)?.sort;
+        if (oldSort?.by === sortBy) {
+          return;
+        }
+        console.log('[settings] (sort:by) changed', type, rowId, sortBy);
+        if (sortBy === 'order') {
+          recalcEffectiveSettingsForRow(rowId, oldSort);
+        }
+      },
+      true
+    )
+  );
+}
 
 function addUserPrefDefaultSortListener() {
-  // TODO optimize,
-  function recalcProjectedStates(rowId: Id, newCell: AnyObject) {
-    const userPrefs = space.getTable(UP) as UserPrefTable;
-    userPrefs[rowId].value = newCell as UserPreferenceRow['value'];
-    const projectionEngine = new ProjectionEngine(
-      undefined,
-      undefined,
-      userPrefs
-    );
-    projectionEngine.__backfillProjectedStates();
-  }
-
   settingsListeners.push(
     space.addCellListener(
       SpaceTables.UserPreference,
@@ -37,7 +71,7 @@ function addUserPrefDefaultSortListener() {
           return;
         }
         console.log('space defaultSortBy changed', rowId, sortBy);
-        recalcProjectedStates(rowId, newCell);
+        recalcAllEffectiveSettings(rowId, newCell);
       },
       true
     )
@@ -58,7 +92,7 @@ function addUserPrefDefaultSortListener() {
           return;
         }
         console.log('space defaultSortDesc changed', rowId, sortDesc);
-        recalcProjectedStates(rowId, newCell);
+        recalcAllEffectiveSettings(rowId, newCell);
       },
       true
     )
@@ -79,7 +113,7 @@ function addUserPrefDefaultSortListener() {
           return;
         }
         console.log('space statsEnabled changed', rowId, statsEnabled);
-        recalcProjectedStates(rowId, newCell);
+        recalcAllEffectiveSettings(rowId, newCell);
       },
       true
     )
@@ -87,6 +121,7 @@ function addUserPrefDefaultSortListener() {
 }
 
 export function startCollectionSettingsListeners() {
+  addSettingsListener();
   addUserPrefDefaultSortListener();
 }
 

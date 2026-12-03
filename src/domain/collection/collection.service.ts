@@ -1,4 +1,4 @@
-import { DEFAULT_ORDER, ROOT_COLLECTION, tt } from '@/constants';
+import { ROOT_COLLECTION, tt } from '@/constants';
 import { space, spaceDocContent } from '@/core/db/store';
 import { SpaceDocContentTables, SpaceTables } from '@/core/db/store-constants';
 import { DbSerializableData, MetaField, setMetaField } from '@/core/db/types';
@@ -26,7 +26,7 @@ import {
 import { settingsService } from '@/domain/collection/collection-settings.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 import fetchItemsQuery from '@/domain/collection/queries/fetchItemsQuery';
-import { genericReorder } from '@/shared/dnd/utils';
+import { genericReorder } from '@/shared/misc/sort-filter/sort-utils';
 import { cellEquals } from '@/shared/utils';
 import type { SerializedEditorState } from 'lexical';
 import { getUniqueId } from 'tinybase/common';
@@ -60,9 +60,7 @@ class CollectionService {
       content_meta: setMetaField(now, content),
       createdAt: now,
       updatedAt: now,
-      type: CollectionItemType.document,
-      order: DEFAULT_ORDER, // TODO dynamic order
-      order_meta: setMetaField(now, 0)
+      type: CollectionItemType.document
     };
     return { item, id };
   }
@@ -83,9 +81,7 @@ class CollectionService {
       parentId_meta: setMetaField(now, parentId),
       createdAt: now,
       updatedAt: now,
-      type: CollectionItemType.folder,
-      order: DEFAULT_ORDER, // TODO dynamic order
-      order_meta: setMetaField(now, 0)
+      type: CollectionItemType.folder
     };
     return { item, id };
   }
@@ -188,6 +184,7 @@ class CollectionService {
     const itemType = this.getItemType(rowId);
     const wasParent = isParent(itemType);
     const wasDocument = isDocument(itemType);
+
     if (wasParent) {
       // TODO could optimize by removing the recursivity here
       const children = this.getBrowsableCollectionItems(rowId);
@@ -219,6 +216,7 @@ class CollectionService {
       projectionEngine.__deleteCollectionItem(rowId);
       if (flags?.skipAncestryRecalc !== true) {
         projectionEngine.__recalcAncestryLastActivityAt(parentId);
+        projectionEngine.__recalcSiblingsOrder(parentId);
       }
     });
   }
@@ -315,7 +313,9 @@ class CollectionService {
   ) {
     space.transaction(() => {
       genericReorder(from, to, (idx, order) => {
-        this.setItemField(items[idx].id, 'order', order, { skipVersion: true });
+        this.setItemField(items[idx].id, 'order', (order + 1) * 1000, {
+          skipVersion: true
+        });
       });
     });
   }
@@ -420,6 +420,7 @@ class CollectionService {
           setMetaField(updatedAt, value)
         );
       }
+
       if (isRowUpdateChange) {
         projectionEngine.$setCollectionCell(rowId, 'updatedAt', updatedAt);
         projectionEngine.__updateAncestryLastActivityAt(updatedAt, rowId);
@@ -476,6 +477,7 @@ class CollectionService {
       projectionEngine.$setCollectionRow(rowId, row);
       projectionEngine.$setAncestryPathAndEffectiveSettings(rowId);
       projectionEngine.__updateAncestryLastActivityAt(item.updatedAt, rowId);
+      projectionEngine._setItemInitialOrder(rowId, row);
     });
     if (content) {
       this.setRawContent(rowId, content, content_updated || 0);

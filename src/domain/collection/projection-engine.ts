@@ -1,7 +1,8 @@
 import { ROOT_COLLECTION } from '@/constants';
 import { space, spaceDocContent } from '@/core/db/store';
 import { SpaceDocContentTables, SpaceTables } from '@/core/db/store-constants';
-import { TableOf } from '@/core/db/types';
+import { setMetaField, TableOf } from '@/core/db/types';
+import { getSortedRowIds } from '@/shared/misc/sort-filter/sort-utils';
 import { Id, Ids } from 'tinybase/with-schemas';
 import {
   userPreferenceDefinitions,
@@ -15,9 +16,11 @@ import {
 } from './collection';
 import {
   CollectionItemSettings,
+  CollectionItemSort,
   EffectiveSettings,
   SpaceSettings
 } from './collection-settings';
+import { settingsService } from './collection-settings.service';
 import { ProjectedItemStateRow } from './derived-item-state';
 import { DocAnnotationRow } from './document-annotations';
 
@@ -41,6 +44,8 @@ export type UserPrefTable = TableOf<Partial<UserPreferenceRow>>;
  */
 export class ProjectionEngine {
   private spaceDefaultSettings: SpaceSettings;
+  private index?: Map<string, Set<string>>;
+  private annotIndex?: Map<string, Set<string>>;
   constructor(
     private _nextCollection = space.getTable(C) as CollectionTable,
     private _nextAnnotation = space.getTable(A) as AnnotationTable,
@@ -111,6 +116,11 @@ export class ProjectionEngine {
     return { fullPath, nearestNotebookId, effectiveSettings };
   }
 
+  public $getDescendants(rowId: Id) {
+    if (!this.index) this.index = this.buildChildrenIndex(this._nextCollection);
+    return this.index.get(rowId);
+  }
+
   public __deleteCollectionItem(rowId: Id) {
     this.__cleanupDeletedItem(rowId);
     space.delRow(C, rowId);
@@ -146,8 +156,8 @@ export class ProjectionEngine {
   }
 
   public __updateAllActivityAtBulk() {
-    const index = this.buildChildrenIndex(this._nextCollection);
-    const annotIndex = this.buildChildrenIndex(this._nextAnnotation);
+    this.index = this.buildChildrenIndex(this._nextCollection);
+    this.annotIndex = this.buildChildrenIndex(this._nextAnnotation);
     const rowIds = Object.keys(this._nextCollection);
     rowIds.sort((id1, id2) => {
       const depth1 = this._nextProjection[id1].fullPath?.length || 0;
@@ -158,9 +168,9 @@ export class ProjectionEngine {
       const row = this._nextCollection[rowId];
       let lastActivityAt: number;
       if (isDocument(row.type)) {
-        this.__recalcDocumentLastActivityAt(rowId, annotIndex);
+        this.__recalcDocumentLastActivityAt(rowId, this.annotIndex);
       } else {
-        const descendants = index.get(rowId) || [];
+        const descendants = this.index!.get(rowId) || [];
         lastActivityAt = Math.max(
           ...descendants
             .values()
@@ -206,14 +216,14 @@ export class ProjectionEngine {
   }
 
   public __recalcAncestryLastActivityAt(ids: string | string[]) {
-    const index = this.buildChildrenIndex(this._nextCollection);
+    this.index = this.buildChildrenIndex(this._nextCollection);
     const allIds = Array.isArray(ids) ? ids : [ids];
     allIds.forEach(id => {
       if (id === ROOT_COLLECTION) return;
       const fullPath = this._nextProjection[id]?.fullPath?.toReversed();
       if (!fullPath) throw Error('undefined ancestry: ' + id);
       for (const parentId of fullPath) {
-        const descendants = index.get(parentId) || [];
+        const descendants = this.index!.get(parentId) || [];
         const lastActivityAt = Math.max(
           ...descendants
             .values()
@@ -248,6 +258,38 @@ export class ProjectionEngine {
       'lastActivityAt',
       this._nextProjection[rowId].lastActivityAt
     );
+  }
+
+  public _setItemInitialOrder(rowId: string, row: CollectionItemRow) {
+    const parentSort = settingsService.getItemEffectiveSettings(
+      row.parentId
+    ).sort;
+    if (parentSort.by === 'order') {
+      const length = this.$getDescendants(row.parentId)?.size || 0;
+      this.$setCollectionCell(rowId, 'order', length * 1000);
+      this.$setCollectionCell(rowId, 'order_meta', setMetaField(row.updatedAt));
+    }
+  }
+
+  public __recalcSiblingsOrder(parentId: string, oldSort?: CollectionItemSort) {
+    const parentSort =
+      parentId === ROOT_COLLECTION
+        ? this.spaceDefaultSettings.sort
+        : this._nextProjection[parentId].effectiveSettings?.sort;
+    if (parentSort?.by !== 'order') return;
+    const siblings = this.$getDescendants(parentId);
+    if (!siblings || siblings.size === 0) return;
+    const now = Date.now();
+    const sorts = [parentSort];
+    if (oldSort) sorts.push(oldSort);
+    getSortedRowIds(
+      siblings,
+      [this._nextCollection, this._nextProjection],
+      ...sorts
+    ).forEach((rowId, idx) => {
+      this.$setCollectionCell(rowId, 'order', (idx + 1) * 1000);
+      this.$setCollectionCell(rowId, 'order_meta', setMetaField(now));
+    });
   }
 
   private buildChildrenIndex(
