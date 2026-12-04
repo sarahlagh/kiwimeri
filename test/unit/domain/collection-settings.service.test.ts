@@ -1,6 +1,6 @@
 import { DEFAULT_NOTEBOOK_ID } from '@/constants';
 import { space } from '@/core/db/store';
-import { MetaField } from '@/core/db/types';
+import { MetaField, setMetaField } from '@/core/db/types';
 import { CollectionItemSort } from '@/domain/collection/collection-settings';
 import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
@@ -13,6 +13,8 @@ import {
   adv,
   fakeTimersDelay,
   getLocalItemField,
+  oneDocument,
+  oneFolder,
   wrappedRenderHook
 } from '@@/_setup/test.utils';
 import { describe, expect, it } from 'vitest';
@@ -851,32 +853,181 @@ describe('order on settings manual sort', () => {
     expect(getLocalItemField(doc3, 'order')).toBe(1000);
   });
 
-  it.todo(
-    'should recalc orders in parent if has manual sort on and one item is moved out of it',
-    () => {}
-  );
-  it.todo(
-    'should calc order if item has no order and is moved to a parent with manual sort on',
-    () => {}
-  );
-  // ^ test both move and ungrouping (delete folder + move items up)
+  it('should recalc orders in parent if has manual sort on and one item is moved out of it', () => {
+    const { fol1, fol2, doc1, doc2, doc3 } = createData();
 
-  it.todo(
-    'should define order in bulk saveItems inside a folder with manual sort on',
-    () => {}
-  );
-  it.todo(
-    'should define order in bulk saveItems if payload includes folder with manual sort on',
-    () => {}
-  );
+    adv(() =>
+      settingsService.setFolderSort(fol1, {
+        by: 'order',
+        descending: false
+      })
+    );
+
+    expect(getLocalItemField(doc1, 'order')).toBe(1000);
+    expect(getLocalItemField(doc2, 'order')).toBe(2000);
+    expect(getLocalItemField(doc3, 'order')).toBe(3000);
+
+    adv(() => collectionService.setItemParent(doc2, fol2));
+
+    expect(getLocalItemField(doc1, 'order')).toBe(1000);
+    expect(getLocalItemField(doc2, 'order')).toBe(2000); // moved out, unchanged
+    expect(getLocalItemField(doc3, 'order')).toBe(2000); // new second item
+  });
+
+  it('should calc order if item has no order and is moved to a parent with manual sort on', () => {
+    const { fol2, doc1, doc2, doc3 } = createData();
+
+    adv(() =>
+      settingsService.setFolderSort(fol2, {
+        by: 'order',
+        descending: false
+      })
+    );
+
+    expect(getLocalItemField(doc1, 'order')).toBeUndefined();
+    expect(getLocalItemField(doc2, 'order')).toBeUndefined();
+    expect(getLocalItemField(doc3, 'order')).toBeUndefined();
+
+    adv(() => collectionService.setItemParent(doc2, fol2));
+
+    expect(getLocalItemField(doc1, 'order')).toBeUndefined();
+    expect(getLocalItemField(doc2, 'order')).toBe(1000);
+    expect(getLocalItemField(doc3, 'order')).toBeUndefined();
+  });
+
+  it('should calc order if folder was ungrouped, item has no order and is moved up to a parent with manual sort on', () => {
+    const { n1, fol1, doc1, doc2, doc3 } = createData();
+
+    adv(() =>
+      settingsService.setFolderSort(fol1, {
+        by: 'title',
+        descending: true
+      })
+    );
+
+    // overriden while fol1 exists
+    adv(() =>
+      settingsService.setFolderSort(n1, {
+        by: 'order',
+        descending: false
+      })
+    );
+
+    expect(getLocalItemField(doc1, 'order')).toBeUndefined();
+    expect(getLocalItemField(doc2, 'order')).toBeUndefined();
+    expect(getLocalItemField(doc3, 'order')).toBeUndefined();
+
+    adv(() => collectionService.deleteItem(fol1, { moveItemsUp: true }));
+
+    expect(getLocalItemField(doc1, 'order')).toBe(1000);
+    expect(getLocalItemField(doc2, 'order')).toBe(2000);
+    expect(getLocalItemField(doc3, 'order')).toBe(3000);
+  });
+
+  it('saveItems: no orders in meta files, parent folder has manual sort: should define orders', () => {
+    const n1 = adv(() => notebooksService.addNotebook('n1'));
+    const fol1 = adv(() => collectionService.addFolder(n1));
+
+    settingsService.setFolderSort(fol1, { by: 'order', descending: false });
+
+    const newItems = [
+      oneDocument('d1', fol1),
+      oneDocument('d2', fol1),
+      oneFolder('f3', fol1)
+    ];
+
+    collectionService.saveItems(newItems);
+
+    expect(newItems.map(i => getLocalItemField(i.id, 'order'))).toEqual([
+      1000, 2000, 3000
+    ]);
+  });
+
+  it('saveItems: partial orders in meta files, parent folder has manual sort: should define orders', () => {
+    const n1 = adv(() => notebooksService.addNotebook('n1'));
+    const fol1 = adv(() => collectionService.addFolder(n1));
+
+    settingsService.setFolderSort(fol1, { by: 'order', descending: false });
+
+    const newItems = [
+      oneDocument('d1', fol1),
+      oneDocument('d2', fol1),
+      oneFolder('f3', fol1)
+    ];
+    newItems[1].order = 2;
+    newItems[1].order_meta = setMetaField(0);
+    newItems[2].order = 3;
+    newItems[2].order_meta = setMetaField(0);
+
+    collectionService.saveItems(newItems);
+
+    // ?
+    expect(newItems.map(i => getLocalItemField(i.id, 'order'))).toEqual([
+      1000, 2000, 3000
+    ]);
+  });
+
+  it('saveItems: partial orders in meta files, no manual sort on parent: save orders as they are', () => {
+    const n1 = adv(() => notebooksService.addNotebook('n1'));
+    const fol1 = adv(() => collectionService.addFolder(n1));
+
+    const newItems = [
+      oneDocument('d1', fol1),
+      oneDocument('d2', fol1),
+      oneFolder('f3', fol1)
+    ];
+    newItems[1].order = 2;
+    newItems[1].order_meta = setMetaField(0);
+    newItems[2].order = 3;
+    newItems[2].order_meta = setMetaField(0);
+
+    collectionService.saveItems(newItems);
+
+    expect(newItems.map(i => getLocalItemField(i.id, 'order'))).toEqual([
+      undefined,
+      2,
+      3
+    ]);
+  });
+
+  it('saveItems: partial orders in meta files, one of the folders has manual sort: should define orders', () => {
+    const n1 = adv(() => notebooksService.addNotebook('n1'));
+
+    const fol1 = oneFolder('fol1', n1);
+    fol1.settings = { sort: { by: 'order', descending: false } };
+    fol1.settings_meta = setMetaField(0);
+    const newItems = [
+      fol1,
+      oneDocument('d1', fol1.id),
+      oneDocument('d2', fol1.id),
+      oneFolder('f3', fol1.id)
+    ];
+    newItems[2].order = 2;
+    newItems[2].order_meta = setMetaField(0);
+    newItems[3].order = 3;
+    newItems[3].order_meta = setMetaField(0);
+
+    collectionService.saveItems(newItems);
+
+    // ?
+    expect(newItems.map(i => getLocalItemField(i.id, 'order'))).toEqual([
+      undefined,
+      1000,
+      2000,
+      3000
+    ]);
+  });
+
   it.todo(
     'should define order on new local items after pull, and parent manual sort switched on from remote',
     () => {}
   );
+
   it.todo(
     'should redefine order after pull if deleted local items and parent manual sort switched on from remote',
     () => {}
   );
+
   it.todo('should define order after json merge', () => {}); // what if orders missing from json? and parent already had manual sort?
 
   // TODO the same but for space default settings

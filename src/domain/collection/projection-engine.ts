@@ -95,6 +95,10 @@ export class ProjectionEngine {
     return this._nextCollection[rowId];
   }
 
+  public $getProjectedRow(rowId: Id) {
+    return this._nextProjection[rowId];
+  }
+
   public $hasAncetryPath(rowId: Id) {
     return this._nextProjection[rowId]?.fullPath !== undefined;
   }
@@ -116,9 +120,13 @@ export class ProjectionEngine {
     return { fullPath, nearestNotebookId, effectiveSettings };
   }
 
+  public $rebuildDescendants() {
+    this.index = this.buildChildrenIndex(this._nextCollection);
+  }
+
   public $getDescendants(rowId: Id) {
-    if (!this.index) this.index = this.buildChildrenIndex(this._nextCollection);
-    return this.index.get(rowId);
+    if (!this.index) this.$rebuildDescendants();
+    return this.index!.get(rowId);
   }
 
   public __deleteCollectionItem(rowId: Id) {
@@ -152,11 +160,12 @@ export class ProjectionEngine {
     // computing top levels first, then taking parent's fullPath + rowId in descendants
     rowIds.forEach(rowId => {
       this.$setAncestryPathAndEffectiveSettings(rowId);
+      this.__recalcSiblingsOrder(rowId);
     });
   }
 
   public __updateAllActivityAtBulk() {
-    this.index = this.buildChildrenIndex(this._nextCollection);
+    this.$rebuildDescendants();
     this.annotIndex = this.buildChildrenIndex(this._nextAnnotation);
     const rowIds = Object.keys(this._nextCollection);
     rowIds.sort((id1, id2) => {

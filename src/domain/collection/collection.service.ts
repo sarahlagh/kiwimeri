@@ -434,6 +434,8 @@ class CollectionService {
             oldValue as string,
             value as string
           ]);
+          projectionEngine.__recalcSiblingsOrder(oldValue as string);
+          projectionEngine.__recalcSiblingsOrder(value as string);
         }
       }
 
@@ -516,6 +518,7 @@ class CollectionService {
         }
         projectionEngine.$setCollectionRow(id, newRow);
       });
+      projectionEngine.$rebuildDescendants();
       // backfill all for now - should optimize
       projectionEngine.__backfillProjectedStates();
       projectionEngine.__updateAllActivityAtBulk();
