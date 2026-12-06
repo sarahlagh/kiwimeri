@@ -1,6 +1,7 @@
 import { DEFAULT_NOTEBOOK_ID } from '@/constants';
 import { space, spaceDocContent } from '@/core/db/store';
 import { SpaceDocContentTables, SpaceTables } from '@/core/db/store-constants';
+import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
 import { annotsService } from '@/domain/collection/doc-annotations.service';
 import { BaseDocAnnotation } from '@/domain/collection/document-annotations';
@@ -175,6 +176,7 @@ describe('notes service', () => {
 
   it('should reorder notes', () => {
     const docId = collectionService.addDocument(DEFAULT_NOTEBOOK_ID);
+    settingsService.setDocumentSort(docId, { by: 'order', descending: false });
     const note1 = annotsService.addNote(docId);
     const note2 = annotsService.addNote(docId);
     const note3 = annotsService.addNote(docId);
@@ -195,7 +197,7 @@ describe('notes service', () => {
 
     results = fetchNotesQuery.getResults({ parentId: docId }, 'order', false);
     expect(results.map(r => r.id)).toEqual([note1, note3, note2, note4, note5]);
-    expect(results.map(r => r.order)).toEqual([0, 1, 2, 3, 4]);
+    expect(results.map(r => r.order)).toEqual([1000, 2000, 3000, 4000, 5000]);
     expect(getDocUpdatedTs(docId)).toBe(docUpdatedAt);
     expect(getDocLastActivityTs(docId)).toBe(docLastActivityAt);
 
@@ -205,13 +207,14 @@ describe('notes service', () => {
 
     results = fetchNotesQuery.getResults({ parentId: docId }, 'order', false);
     expect(results.map(r => r.id)).toEqual([note1, note3, note2, note5, note4]);
-    expect(results.map(r => r.order)).toEqual([0, 1, 2, 3, 4]);
+    expect(results.map(r => r.order)).toEqual([1000, 2000, 3000, 4000, 5000]);
     expect(getDocUpdatedTs(docId)).toBe(docUpdatedAt);
     expect(getDocLastActivityTs(docId)).toBe(docLastActivityAt);
   });
 
   it('should reorder new notes', () => {
     const docId = collectionService.addDocument(DEFAULT_NOTEBOOK_ID);
+    settingsService.setDocumentSort(docId, { by: 'order', descending: false });
     const note1 = annotsService.addNote(docId);
     const note2 = annotsService.addNote(docId);
     const note3 = annotsService.addNote(docId);
@@ -228,7 +231,7 @@ describe('notes service', () => {
 
     results = fetchNotesQuery.getResults({ parentId: docId }, 'order', false);
     expect(results.map(r => r.id)).toEqual([note1, note3, note2]);
-    expect(results.map(r => r.order)).toEqual([0, 1, 2]);
+    expect(results.map(r => r.order)).toEqual([1000, 2000, 3000]);
     expect(getDocUpdatedTs(docId)).toBe(docUpdatedAt);
     expect(getDocLastActivityTs(docId)).toBe(docLastActivityAt);
 
@@ -239,39 +242,36 @@ describe('notes service', () => {
     const note5 = annotsService.addNote(docId);
     docLastActivityAt = getDocLastActivityTs(docId);
     results = fetchNotesQuery.getResults({ parentId: docId }, 'order', false);
-    expect(results.map(r => r.id)).toEqual([note4, note5, note1, note3, note2]);
-    expect(results.map(r => r.order)).toEqual([-1, -1, 0, 1, 2]);
+    expect(results.map(r => r.id)).toEqual([note1, note3, note2, note4, note5]);
+    expect(results.map(r => r.order)).toEqual([1000, 2000, 3000, 4000, 5000]);
 
     annotsService.reorder(results, 0, 3);
 
     results = fetchNotesQuery.getResults({ parentId: docId }, 'order', false);
-    expect(results.map(r => r.id)).toEqual([note5, note1, note3, note4, note2]);
-    expect(results.map(r => r.order)).toEqual([0, 1, 2, 3, 4]);
+    expect(results.map(r => r.id)).toEqual([note3, note2, note4, note1, note5]);
+    expect(results.map(r => r.order)).toEqual([1000, 2000, 3000, 4000, 5000]);
     expect(getDocUpdatedTs(docId)).toBe(docUpdatedAt);
     expect(getDocLastActivityTs(docId)).toBe(docLastActivityAt);
   });
 
   it('should add notes with correct order anyway', () => {
     const docId = collectionService.addDocument(DEFAULT_NOTEBOOK_ID);
-    function getResults() {
-      return fetchNotesQuery.getResults({ parentId: docId }, 'order', false);
-    }
-    let results = getResults();
-    const note1 = annotsService.addNote(docId, results.length);
-    results = getResults();
-    const note2 = annotsService.addNote(docId, results.length);
-    results = getResults();
-    const note3 = annotsService.addNote(docId, results.length);
-    results = getResults();
-    const note4 = annotsService.addNote(docId, results.length);
-    results = getResults();
-    const note5 = annotsService.addNote(docId, results.length);
+    settingsService.setDocumentSort(docId, { by: 'order', descending: false });
+    const note1 = annotsService.addNote(docId);
+    const note2 = annotsService.addNote(docId);
+    const note3 = annotsService.addNote(docId);
+    const note4 = annotsService.addNote(docId);
+    const note5 = annotsService.addNote(docId);
     vi.advanceTimersByTime(100);
 
-    results = getResults();
+    const results = fetchNotesQuery.getResults(
+      { parentId: docId },
+      'order',
+      false
+    );
     expect(results.map(r => r.id)).toEqual([note1, note2, note3, note4, note5]);
 
-    expect(results.map(r => r.order)).toEqual([0, 1, 2, 3, 4]);
+    expect(results.map(r => r.order)).toEqual([1000, 2000, 3000, 4000, 5000]);
   });
 
   it('should reset conflict on content edit', () => {

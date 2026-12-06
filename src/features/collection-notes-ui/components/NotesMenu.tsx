@@ -37,7 +37,7 @@ export const NotesMenu = ({
               size="small"
               fill="clear"
               onClick={() => {
-                const noteId = annotsService.addNote(docId, notes.length);
+                const noteId = annotsService.addNote(docId);
                 resumeService.setLastSelectedNote(docId, noteId);
               }}
             >

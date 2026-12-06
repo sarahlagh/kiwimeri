@@ -1341,7 +1341,7 @@ const annotsScenarios: Scenario[] = [
     },
     singleOperation() {
       vi.advanceTimersByTime(fakeTimersDelay);
-      annotsService.addNote('doc1', undefined, 'annot1');
+      annotsService.addNote('doc1', 'annot1');
       annotsService.edit('annot1', getNewParsedContent('annot1 preview'));
     },
     bulkOperation() {

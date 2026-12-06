@@ -116,6 +116,11 @@ export class ProjectionEngine {
     space.setRow(C, rowId, row);
   }
 
+  public $setAnnotationRow(rowId: Id, row: DocAnnotationRow) {
+    this._nextAnnotation[rowId] = row;
+    space.setRow(A, rowId, row);
+  }
+
   public $getCollectionRow(rowId: Id) {
     return this._nextCollection[rowId];
   }
@@ -293,7 +298,7 @@ export class ProjectionEngine {
     const parentSort =
       parentId === ROOT_COLLECTION
         ? this.spaceDefaultSettings.sort
-        : this._nextProjection[parentId].effectiveSettings?.sort;
+        : this._nextProjection[parentId]?.effectiveSettings?.sort;
     if (parentSort?.by !== 'order') return;
     const siblings = this.$getDescendants(parentId);
     if (!siblings || siblings.size === 0) return;

@@ -32,15 +32,16 @@ class DocumentAnnotationsService {
     return { item: note, id };
   }
 
-  public addNote(docId: Id, order?: number, _id?: string) {
+  public addNote(docId: Id, _id?: string) {
     const { item, id } = this.newNoteObj(docId);
     const noteId = _id ? _id : id;
     const content = item.content;
     const content_meta = item.content_meta;
     const projectionEngine = new ProjectionEngine();
     space.transaction(() => {
-      space.setRow(A, noteId, { ...item, order });
+      projectionEngine.$setAnnotationRow(noteId, item);
       projectionEngine.__updateAncestryLastActivityAt(item.updatedAt, docId);
+      projectionEngine.__setAnnotInitialOrder(noteId, item);
     });
     spaceDocContent.setPartialRow(AC, noteId, {
       content,
@@ -70,7 +71,9 @@ class DocumentAnnotationsService {
         space.setRow(A, id, { ...note, parentId: docId });
       });
       if (projectionEngine.$hasAncetryPath(docId)) {
+        // ^ why wouldn't it? in export / restoreJson, annots not yet deleted after a document soft delete
         projectionEngine.__updateAncestryLastActivityAt(updatedAt, docId);
+        projectionEngine.__recalcSiblingsOrder(docId);
       }
     });
     spaceDocContent.transaction(() => {
@@ -130,7 +133,8 @@ class DocumentAnnotationsService {
         const parentId = space.getCell(C, docId, 'parentId');
         // recacl for document must take into account annot index
         projectionEngine.__recalcDocumentLastActivityAt(docId);
-        projectionEngine.__recalcAncestryLastActivityAt([parentId!]);
+        projectionEngine.__recalcAncestryLastActivityAt([parentId]);
+        projectionEngine.__recalcSiblingsOrder(parentId);
       }
     });
   }
@@ -146,7 +150,8 @@ class DocumentAnnotationsService {
         }
       });
       projectionEngine.__recalcDocumentLastActivityAt(docId);
-      projectionEngine.__recalcAncestryLastActivityAt([parentId!]);
+      projectionEngine.__recalcAncestryLastActivityAt([parentId]);
+      projectionEngine.__recalcSiblingsOrder(parentId);
     });
   }
 
@@ -154,19 +159,11 @@ class DocumentAnnotationsService {
     if (notes.length === 0) return;
     const now = Date.now();
     space.transaction(() => {
-      if (notes[0].order === -1) {
-        // first time, reorder all
-        notes.forEach((n, i) => {
-          space.setPartialRow(A, n.id, {
-            order: i,
-            order_meta: setMetaField(now, `${n.id}`)
-          });
-        });
-      }
       genericReorder(from, to, (idx, order) => {
+        const value = (order + 1) * 1000;
         space.setPartialRow(A, notes[idx].id, {
-          order,
-          order_meta: setMetaField(now, `${order}`)
+          order: value,
+          order_meta: setMetaField(now, `${value}`)
         });
       });
     });

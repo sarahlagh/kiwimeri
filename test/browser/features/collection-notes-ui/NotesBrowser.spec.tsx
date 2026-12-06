@@ -22,6 +22,8 @@ import {
   getUpdatedAtNoteInfo
 } from './NotesBrowser.locators';
 
+import { space } from '@/core/db/store';
+import { SpaceTables } from '@/core/db/store-constants';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import NoteActions from '@/features/collection-notes-ui/components/NotesActions';
 import '@/features/collection-notes-ui/components/NotesBrowser.scss';
@@ -248,11 +250,14 @@ describe('NotesBrowser', () => {
 
   test('change notes sort order', async () => {
     const docId = collectionService.addDocument(DEFAULT_NOTEBOOK_ID);
-    const note1 = annotsService.addNote(docId, 0);
+    const note1 = annotsService.addNote(docId);
+    space.setCell(SpaceTables.Annotations, note1, 'order', 0);
     annotsService.edit(note1, JSON.parse(getNewContent('test 1')));
-    const note2 = annotsService.addNote(docId, 3);
+    const note2 = annotsService.addNote(docId);
+    space.setCell(SpaceTables.Annotations, note2, 'order', 3);
     annotsService.edit(note2, JSON.parse(getNewContent('test 2')));
-    const note3 = annotsService.addNote(docId, 1);
+    const note3 = annotsService.addNote(docId);
+    space.setCell(SpaceTables.Annotations, note3, 'order', 1);
     annotsService.edit(note3, JSON.parse(getNewContent('test 3')));
 
     const screen = await render(<NotesBrowser id={docId} />, {

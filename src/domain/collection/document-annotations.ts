@@ -1,4 +1,4 @@
-import { metaSchemaDefault, WithId } from '@/core/db/types';
+import { WithId } from '@/core/db/types';
 import { CellSchema } from 'tinybase/with-schemas';
 import { LocalChangeRow } from '../synchronization/local-changes';
 import { BaseRow } from './collection';
@@ -21,8 +21,8 @@ export const docAnnotationSchema = {
   type: { enum: ['note'], default: 'note' }, // later have an enum
   createdAt: { type: 'number', required: true },
   updatedAt: { type: 'number', required: true },
-  order: { type: 'number', default: -1 },
-  order_meta: { type: 'object', default: metaSchemaDefault },
+  order: { type: 'number' },
+  order_meta: { type: 'object' },
   conflictId: { type: 'string' }
 } as const satisfies Record<keyof DocAnnotationRow, CellSchema>;
 
