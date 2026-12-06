@@ -124,11 +124,6 @@ export class ProjectionEngine {
     this.index = this.buildChildrenIndex(this._nextCollection);
   }
 
-  public $getDescendants(rowId: Id) {
-    if (!this.index) this.$rebuildDescendants();
-    return this.index!.get(rowId);
-  }
-
   public __deleteCollectionItem(rowId: Id) {
     this.__cleanupDeletedItem(rowId);
     space.delRow(C, rowId);
@@ -226,7 +221,7 @@ export class ProjectionEngine {
   }
 
   public __recalcAncestryLastActivityAt(ids: string | string[]) {
-    this.index = this.buildChildrenIndex(this._nextCollection);
+    this.$rebuildDescendants();
     const allIds = Array.isArray(ids) ? ids : [ids];
     allIds.forEach(id => {
       if (id === ROOT_COLLECTION) return;
@@ -351,5 +346,10 @@ export class ProjectionEngine {
     });
 
     return { fullPath, nearestNotebookId, effectiveSettings };
+  }
+
+  private $getDescendants(rowId: Id) {
+    if (!this.index) this.$rebuildDescendants();
+    return this.index!.get(rowId);
   }
 }

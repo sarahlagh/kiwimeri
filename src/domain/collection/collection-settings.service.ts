@@ -1,11 +1,9 @@
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
-import { setMetaField } from '@/core/db/types';
 import collectionService from '@/domain/collection/collection.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { Id } from 'tinybase/with-schemas';
 import { userPrefs } from '../user-preferences/user-preferences.service';
-import { CollectionItemRow } from './collection';
 import {
   CollectionItemSettings,
   CollectionItemSortType,
@@ -157,47 +155,6 @@ class CollectionSettingsService {
 
   public getDocumentLocalSettings(rowId: Id): DocumentSettings | undefined {
     return space.getCell(C, rowId, 'settings') as DocumentSettings;
-  }
-
-  private getSortedRowIds(parentId: Id) {
-    const sort = this.getItemEffectiveSettings(parentId).sort;
-    if (sort.by === 'lastActivityAt') {
-      return space.getSortedRowIds(P, sort.by, sort.descending);
-    }
-    return space.getSortedRowIds(C, sort.by, sort.descending);
-  }
-
-  public recalcOrderOnChildren(parentId: Id) {
-    const collection = space.getTable(C);
-    const rowIds = this.getSortedRowIds(parentId);
-    let order = 0;
-    space.transaction(() => {
-      // check, the descending stuff, get the impression it's reverse at times? it is
-      rowIds.forEach(rowId => {
-        if (collection[rowId].parentId === parentId) {
-          // TODO doesn't preserve old sort though? unless... from listener i get old sort value so if was order, rowIds are sorted by order anyway
-          // yeah but if order => created at => title => order then doesn't work
-          collectionService.setItemField(rowId, 'order', order++);
-        }
-      });
-    });
-  }
-
-  public _setItemInitialOrder(
-    rowId: Id,
-    row: CollectionItemRow,
-    projectionEngine: ProjectionEngine
-  ) {
-    const parentSort = this.getItemEffectiveSettings(row.parentId).sort;
-    if (parentSort.by === 'order') {
-      const length = projectionEngine.$getDescendants(row.parentId)?.size || 0;
-      projectionEngine.$setCollectionCell(rowId, 'order', length * 1000);
-      projectionEngine.$setCollectionCell(
-        rowId,
-        'order_meta',
-        setMetaField(row.updatedAt)
-      );
-    }
   }
 }
 export const settingsService = new CollectionSettingsService();
