@@ -9,6 +9,7 @@ import {
   UserPreferenceRow
 } from '../user-preferences/user-preferences';
 import {
+  BaseRow,
   CollectionItemRow,
   CollectionItemType,
   CollectionItemTypeValues,
@@ -39,13 +40,14 @@ export type AnnotationTable = TableOf<Partial<DocAnnotationRow>>;
 export type ProjectionTable = TableOf<Partial<ProjectedItemStateRow>>;
 export type UserPrefTable = TableOf<Partial<UserPreferenceRow>>;
 
+export type BaseTable = TableOf<Partial<BaseRow>>;
+
 /** __ prefix indicates the method doesn't create a transaction and must be called inside one
  *   $ prefix indicates the method is an individual action on space
  */
 export class ProjectionEngine {
   private spaceDefaultSettings: SpaceSettings;
   private index?: Map<string, Set<string>>;
-  private annotIndex?: Map<string, Set<string>>;
   constructor(
     private _nextCollection = space.getTable(C) as CollectionTable,
     private _nextAnnotation = space.getTable(A) as AnnotationTable,
@@ -121,7 +123,10 @@ export class ProjectionEngine {
   }
 
   public $rebuildDescendants() {
-    this.index = this.buildChildrenIndex(this._nextCollection);
+    this.index = this.buildChildrenIndex([
+      this._nextCollection,
+      this._nextAnnotation
+    ]);
   }
 
   public __deleteCollectionItem(rowId: Id) {
@@ -162,7 +167,6 @@ export class ProjectionEngine {
 
   public __updateAllActivityAtBulk() {
     this.$rebuildDescendants();
-    this.annotIndex = this.buildChildrenIndex(this._nextAnnotation);
     const rowIds = Object.keys(this._nextCollection);
     rowIds.sort((id1, id2) => {
       const depth1 = this._nextProjection[id1].fullPath?.length || 0;
@@ -173,7 +177,7 @@ export class ProjectionEngine {
       const row = this._nextCollection[rowId];
       let lastActivityAt: number;
       if (isDocument(row.type)) {
-        this.__recalcDocumentLastActivityAt(rowId, this.annotIndex);
+        this.__recalcDocumentLastActivityAt(rowId);
       } else {
         const descendants = this.index!.get(rowId) || [];
         lastActivityAt = Math.max(
@@ -246,12 +250,8 @@ export class ProjectionEngine {
     });
   }
 
-  public __recalcDocumentLastActivityAt(
-    rowId: string,
-    annotIndex?: Map<string, Set<string>>
-  ) {
-    if (!annotIndex) annotIndex = this.buildChildrenIndex(this._nextAnnotation);
-    const annots = annotIndex.get(rowId) || [];
+  public __recalcDocumentLastActivityAt(rowId: string) {
+    const annots = this.$getDescendants(rowId) || [];
     const row = this._nextCollection[rowId];
     this._nextProjection[rowId].lastActivityAt = Math.max(
       ...annots.values().map(aId => this._nextAnnotation![aId].updatedAt || 0),
@@ -291,23 +291,25 @@ export class ProjectionEngine {
       siblings,
       [this._nextCollection, this._nextProjection],
       ...sorts
-    ).forEach((rowId, idx) => {
-      const newOrder = (idx + 1) * 1000;
-      if (this.$getCollectionRow(rowId).order !== newOrder) {
-        this.$setCollectionCell(rowId, 'order', (idx + 1) * 1000);
-        this.$setCollectionCell(rowId, 'order_meta', setMetaField(now));
-      }
-    });
+    )
+      .filter(rowId => this.$getCollectionRow(rowId))
+      .forEach((rowId, idx) => {
+        const newOrder = (idx + 1) * 1000;
+        if (this.$getCollectionRow(rowId).order !== newOrder) {
+          this.$setCollectionCell(rowId, 'order', (idx + 1) * 1000);
+          this.$setCollectionCell(rowId, 'order_meta', setMetaField(now));
+        }
+      });
   }
 
-  private buildChildrenIndex(
-    nextCollection: CollectionTable | AnnotationTable
-  ) {
+  private buildChildrenIndex(nextTables: BaseTable[]) {
     const index = new Map<Id, Set<Id>>();
-    Object.keys(nextCollection).forEach(rowId => {
-      const parentId = nextCollection[rowId].parentId || '';
-      if (!index.has(parentId)) index.set(parentId, new Set());
-      index.get(parentId)?.add(rowId);
+    nextTables.forEach(nextTable => {
+      Object.keys(nextTable).forEach(rowId => {
+        const parentId = nextTable[rowId].parentId || '';
+        if (!index.has(parentId)) index.set(parentId, new Set());
+        index.get(parentId)?.add(rowId);
+      });
     });
     return index;
   }

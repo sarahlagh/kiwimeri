@@ -13,21 +13,30 @@ export enum CollectionItemType {
 export const itemTypes = ['n', 'f', 'd'] as const;
 export type CollectionItemTypeValues = (typeof itemTypes)[number];
 
-export type CollectionItemRow = {
+export type BaseRow = {
   parentId: string;
+  createdAt: number;
+  updatedAt: number;
+  order?: number;
+  order_meta?: MetaField;
+  conflictId?: string;
+};
+
+export type CollectionItemRow = BaseRow & {
+  // parentId: string;
   parentId_meta: MetaField;
   type: CollectionItemTypeValues;
   title: string;
   title_meta: MetaField;
   tags?: string[];
   tags_meta?: MetaField;
-  createdAt: number;
-  updatedAt: number;
-  conflictId?: string;
-  order?: number;
-  order_meta?: MetaField;
   settings?: CollectionItemSettings;
   settings_meta?: MetaField;
+  // createdAt: number;
+  // updatedAt: number;
+  // conflictId?: string;
+  // order?: number;
+  // order_meta?: MetaField;
 };
 
 export const collectionSchema = {

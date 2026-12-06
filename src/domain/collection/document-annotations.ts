@@ -1,18 +1,19 @@
-import { MetaField, metaSchemaDefault, WithId } from '@/core/db/types';
+import { metaSchemaDefault, WithId } from '@/core/db/types';
 import { CellSchema } from 'tinybase/with-schemas';
 import { LocalChangeRow } from '../synchronization/local-changes';
+import { BaseRow } from './collection';
 import { ContentAddition } from './document-content';
 
 export type DocAnnotationType = 'note'; // only one for now, to expand
 
-export type DocAnnotationRow = {
-  parentId: string;
+export type DocAnnotationRow = BaseRow & {
   type: DocAnnotationType;
-  createdAt: number;
-  updatedAt: number;
-  order?: number;
-  order_meta?: MetaField;
-  conflictId?: string;
+  // parentId: string;
+  // createdAt: number;
+  // updatedAt: number;
+  // order?: number;
+  // order_meta?: MetaField;
+  // conflictId?: string;
 };
 
 export const docAnnotationSchema = {
