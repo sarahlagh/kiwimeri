@@ -3,7 +3,7 @@ import { space, spaceDocContent } from '@/core/db/store';
 import { SpaceDocContentTables, SpaceTables } from '@/core/db/store-constants';
 import { setMetaField, TableOf } from '@/core/db/types';
 import { getSortedRowIds } from '@/shared/misc/sort-filter/sort-utils';
-import { Id, Ids } from 'tinybase/with-schemas';
+import { Id } from 'tinybase/with-schemas';
 import {
   userPreferenceDefinitions,
   UserPreferenceRow
@@ -21,7 +21,6 @@ import {
   EffectiveSettings,
   SpaceSettings
 } from './collection-settings';
-import { settingsService } from './collection-settings.service';
 import { ProjectedItemStateRow } from './derived-item-state';
 import { DocAnnotationRow } from './document-annotations';
 
@@ -42,10 +41,18 @@ export type UserPrefTable = TableOf<Partial<UserPreferenceRow>>;
 
 export type BaseTable = TableOf<Partial<BaseRow>>;
 
+type S = {
+  [C]: CollectionTable;
+  [A]: AnnotationTable;
+  [P]: ProjectionTable;
+  [UP]: UserPrefTable;
+};
+
 /** __ prefix indicates the method doesn't create a transaction and must be called inside one
  *   $ prefix indicates the method is an individual action on space
  */
 export class ProjectionEngine {
+  private _s: S;
   private spaceDefaultSettings: SpaceSettings;
   private index?: Map<string, Set<string>>;
   constructor(
@@ -55,6 +62,12 @@ export class ProjectionEngine {
     private _nextProjection = space.getTable(P) as ProjectionTable
   ) {
     this.spaceDefaultSettings = this.getProjectedSpaceDefaultSettings();
+    this._s = {
+      collection: this._nextCollection,
+      document_annotation: this._nextAnnotation,
+      collection_projected_state: this._nextProjection,
+      user_preference: this._nextUserPrefs
+    };
   }
 
   public getProjectedSpaceDefaultSettings(): EffectiveSettings {
@@ -76,15 +89,25 @@ export class ProjectionEngine {
   public $setCollectionCell(
     rowId: Id,
     key: keyof CollectionItemRow,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    value: any
+    value: unknown
   ) {
+    this.$setCell(C, rowId, key, value);
+  }
+
+  private $setCell<T extends keyof S>(
+    tableId: T,
+    rowId: Id,
+    key: string,
+    value: unknown
+  ) {
+    const cellId = key as never;
     if (value !== null) {
-      this._nextCollection[rowId][key] = value;
-      space.setCell(C, rowId, key, value);
+      const cellValue = value as never;
+      this._s[tableId][rowId][cellId] = cellValue;
+      space.setCell(tableId, rowId, cellId, cellValue);
     } else {
-      delete this._nextCollection[rowId][key];
-      space.delCell(C, rowId, key);
+      delete this._s[tableId][rowId][cellId];
+      space.delCell(tableId, rowId, cellId);
     }
   }
 
@@ -95,10 +118,6 @@ export class ProjectionEngine {
 
   public $getCollectionRow(rowId: Id) {
     return this._nextCollection[rowId];
-  }
-
-  public $getProjectedRow(rowId: Id) {
-    return this._nextProjection[rowId];
   }
 
   public $hasAncetryPath(rowId: Id) {
@@ -127,6 +146,7 @@ export class ProjectionEngine {
       this._nextCollection,
       this._nextAnnotation
     ]);
+    return this.index;
   }
 
   public __deleteCollectionItem(rowId: Id) {
@@ -135,6 +155,8 @@ export class ProjectionEngine {
   }
 
   public __cleanupDeletedItem(rowId: Id) {
+    const parentId = this._nextCollection[rowId]?.parentId;
+    if (parentId) this.index?.get(parentId)?.delete(rowId);
     delete this._nextCollection[rowId];
     delete this._nextProjection[rowId];
     space.delRow(P, rowId);
@@ -144,6 +166,8 @@ export class ProjectionEngine {
   }
 
   public __deleteAnnot(rowId: Id) {
+    const parentId = this._nextAnnotation[rowId]?.parentId;
+    if (parentId) this.index?.get(parentId)?.delete(rowId);
     delete this._nextAnnotation[rowId];
     space.delRow(A, rowId);
     this.__cleanupDeletedAnnot(rowId);
@@ -154,8 +178,8 @@ export class ProjectionEngine {
     spaceDocContent.delRow(AC, rowId);
   }
 
-  public __backfillProjectedStates(rowIds?: Ids) {
-    if (!rowIds) rowIds = Object.keys(this._nextCollection);
+  public __backfillProjectedStates() {
+    const rowIds = Object.keys(this._nextCollection);
     // TODO can optimize by sorting by depth
     // computing top levels first, then taking parent's fullPath + rowId in descendants
     rowIds.forEach(rowId => {
@@ -179,7 +203,7 @@ export class ProjectionEngine {
       if (isDocument(row.type)) {
         this.__recalcDocumentLastActivityAt(rowId);
       } else {
-        const descendants = this.index!.get(rowId) || [];
+        const descendants = this.index?.get(rowId) || [];
         lastActivityAt = Math.max(
           ...descendants
             .values()
@@ -232,7 +256,7 @@ export class ProjectionEngine {
       const fullPath = this._nextProjection[id]?.fullPath?.toReversed();
       if (!fullPath) throw Error('undefined ancestry: ' + id);
       for (const parentId of fullPath) {
-        const descendants = this.index!.get(parentId) || [];
+        const descendants = this.index?.get(parentId) || [];
         const lastActivityAt = Math.max(
           ...descendants
             .values()
@@ -254,7 +278,7 @@ export class ProjectionEngine {
     const annots = this.$getDescendants(rowId) || [];
     const row = this._nextCollection[rowId];
     this._nextProjection[rowId].lastActivityAt = Math.max(
-      ...annots.values().map(aId => this._nextAnnotation![aId].updatedAt || 0),
+      ...annots.values().map(aId => this._nextAnnotation[aId].updatedAt || 0),
       row.updatedAt || 0
     );
     space.setCell(
@@ -263,17 +287,6 @@ export class ProjectionEngine {
       'lastActivityAt',
       this._nextProjection[rowId].lastActivityAt
     );
-  }
-
-  public __setItemInitialOrder(rowId: string, row: CollectionItemRow) {
-    const parentSort = settingsService.getItemEffectiveSettings(
-      row.parentId
-    ).sort;
-    if (parentSort.by === 'order') {
-      const length = this.$getDescendants(row.parentId)?.size || 0;
-      this.$setCollectionCell(rowId, 'order', length * 1000);
-      this.$setCollectionCell(rowId, 'order_meta', setMetaField(row.updatedAt));
-    }
   }
 
   public __recalcSiblingsOrder(parentId: string, oldSort?: CollectionItemSort) {
@@ -289,17 +302,43 @@ export class ProjectionEngine {
     if (oldSort) sorts.push(oldSort);
     getSortedRowIds(
       siblings,
-      [this._nextCollection, this._nextProjection],
+      [this._nextCollection, this._nextAnnotation, this._nextProjection],
       ...sorts
-    )
-      .filter(rowId => this.$getCollectionRow(rowId))
-      .forEach((rowId, idx) => {
-        const newOrder = (idx + 1) * 1000;
-        if (this.$getCollectionRow(rowId).order !== newOrder) {
-          this.$setCollectionCell(rowId, 'order', (idx + 1) * 1000);
-          this.$setCollectionCell(rowId, 'order_meta', setMetaField(now));
-        }
-      });
+    ).forEach((rowId, idx) => {
+      const newOrder = (idx + 1) * 1000;
+      const row = this._nextCollection[rowId] || this._nextAnnotation[rowId];
+      const tableId = this._nextCollection[rowId] ? C : A;
+      if (row.order !== newOrder) {
+        this.$setCell(tableId, rowId, 'order', (idx + 1) * 1000);
+        this.$setCell(tableId, rowId, 'order_meta', setMetaField(now));
+      }
+    });
+  }
+
+  public __setItemInitialOrder(rowId: string, row: CollectionItemRow) {
+    const parentSortBy =
+      this._nextProjection[row.parentId]?.effectiveSettings?.sort?.by ||
+      this.spaceDefaultSettings.sort.by;
+    this.__setInitialOrder(C, rowId, row, parentSortBy);
+  }
+
+  public __setAnnotInitialOrder(rowId: string, row: DocAnnotationRow) {
+    const docSortBy =
+      this._nextCollection[row.parentId]?.settings?.documentSort?.by;
+    this.__setInitialOrder(A, rowId, row, docSortBy);
+  }
+
+  private __setInitialOrder(
+    tableId: keyof S,
+    rowId: string,
+    row: BaseRow,
+    parentSortBy?: string
+  ) {
+    if (parentSortBy === 'order') {
+      const length = this.$getDescendants(row.parentId)?.size || 0;
+      this.$setCell(tableId, rowId, 'order', length * 1000);
+      this.$setCell(tableId, rowId, 'order_meta', setMetaField(row.updatedAt));
+    }
   }
 
   private buildChildrenIndex(nextTables: BaseTable[]) {

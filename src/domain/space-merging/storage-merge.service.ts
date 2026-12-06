@@ -470,8 +470,8 @@ class StorageMergeService {
         this.set(structuredClone(content), 'userPrefs', UP);
       }
       this.setWithContent(structuredClone(content), 'items', C);
-      projectionEngine.__backfillProjectedStates();
       this.setWithContent(structuredClone(content), 'annots', A);
+      projectionEngine.__backfillProjectedStates();
       projectionEngine.__updateAllActivityAtBulk();
 
       this.__handleDeletedRows(projectionEngine, changes);
