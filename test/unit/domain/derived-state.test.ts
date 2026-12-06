@@ -1,19 +1,31 @@
 import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
 import { space, spaceDocContent } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
+import { setMetaField } from '@/core/db/types';
+import { EffectiveSettings } from '@/domain/collection/collection-settings';
 import collectionService from '@/domain/collection/collection.service';
 import { annotsService } from '@/domain/collection/doc-annotations.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { ProjectionEngine } from '@/domain/collection/projection-engine';
+import { historyService } from '@/domain/history/history.service';
 import { storageService } from '@/domain/space-merging/storage.service';
 import localChangesService from '@/domain/synchronization/local-changes.service';
+import { CollectionSynchronizer } from '@/domain/synchronization/synchronizers/collection-synchronizer';
 import { UserPreferenceKey } from '@/domain/user-preferences/user-preferences';
 import { userPrefs } from '@/domain/user-preferences/user-preferences.service';
-import { oneDocument, oneFolder } from '@@/_setup/test.utils';
+import { InMemDriver } from '@@/_setup/inmem.driver';
+import {
+  oneDocument,
+  oneFolder,
+  setupTasksSheduleAndHistory,
+  teardownTasksScheduleAndHistory
+} from '@@/_setup/test.utils';
 import { describe, expect, it } from 'vitest';
 import {
+  baseData,
   derivedStatesScenarios,
-  getLocalSpaceDataForDerivedStateMatrix
+  getLocalSpaceDataForDerivedStateMatrix,
+  initData
 } from './derived-state.matrix';
 
 const shortContentPreview = 'This is a short content';
@@ -277,6 +289,278 @@ describe('derived state', () => {
             expect(actualData).toEqual(expectedData);
           });
         });
+    });
+
+    describe('should handle all derived states after restore json', () => {
+      beforeEach(() => {
+        vi.useFakeTimers();
+        userPrefs.set('historyIdleTime', 0);
+        userPrefs.set('statsEnabled', true);
+        setupTasksSheduleAndHistory();
+      });
+      afterEach(() => {
+        vi.useRealTimers();
+        teardownTasksScheduleAndHistory();
+        userPrefs.set('historyIdleTime', null);
+        userPrefs.set('statsEnabled', false);
+      });
+
+      derivedStatesScenarios
+        .filter(s => s.appliesToRestoreJson !== false)
+        .forEach(scenario => {
+          test(`${scenario.description}`, async () => {
+            // must get exported json format
+            const init = Date.now();
+            const { items, notes, prefs } = scenario.bulkOperation();
+            collectionService.saveItems(items);
+            annotsService.saveNotes(notes);
+            if (prefs) {
+              userPrefs.save(prefs);
+            }
+            const exportedContent = storageService.exportJson(true);
+            const exportedSettings = storageService.exportSpaceSettings();
+            storageService.nukeStorage();
+            vi.setSystemTime(init);
+
+            if (scenario.applyLocalData) scenario.applyLocalData();
+            localChangesService.clear();
+            vi.setSystemTime(init);
+            const before = Date.now();
+
+            storageService.restoreJson(exportedContent);
+            vi.advanceTimersByTime(100);
+            if (prefs) {
+              storageService.restoreSpaceSettings(exportedSettings);
+              vi.advanceTimersByTime(100);
+            }
+
+            const expectedData = scenario.expected(before);
+            const actualData = getLocalSpaceDataForDerivedStateMatrix();
+            expect(actualData).toEqual(expectedData);
+          });
+        });
+
+      it.todo('should define order after json merge', () => {}); // what if orders missing from json? and parent already had manual sort?
+    });
+
+    // TODO how does that interact with local changes?
+    // should i test with and without local changes?
+    describe('should handle all derived states after sync', () => {
+      const driver = new InMemDriver();
+      const synchronizer = new CollectionSynchronizer(
+        {
+          id: '9999',
+          name: 'test'
+        },
+        driver
+      );
+
+      beforeEach(async () => {
+        vi.useFakeTimers();
+        synchronizer.destroy();
+        synchronizer.configure({ names: ['collection.json'] });
+        await synchronizer.connect();
+        historyService['enabled'] = true;
+      });
+      afterEach(() => {
+        vi.useRealTimers();
+        historyService['enabled'] = false;
+      });
+
+      derivedStatesScenarios.forEach(scenario => {
+        test(`${scenario.description} (on remote)`, async () => {
+          const init = Date.now();
+          storageService.nukeStorage();
+          if (scenario.applyLocalData) scenario.applyLocalData();
+          localChangesService.clear();
+          vi.setSystemTime(init);
+          const before = Date.now();
+
+          const { items, notes, prefs, updatedAt } = scenario.bulkOperation();
+
+          await driver.setCollectionContentWithAnnotsAndPrefs(
+            items,
+            notes,
+            prefs || [],
+            updatedAt
+          );
+          await synchronizer.sync();
+          vi.advanceTimersByTime(100);
+
+          const expectedData = scenario.expected(before);
+          const actualData = getLocalSpaceDataForDerivedStateMatrix();
+          expect(actualData).toEqual(expectedData);
+        });
+      });
+
+      it('should define order on new local items after pull, and parent manual sort switched on from remote', async () => {
+        storageService.nukeStorage();
+        const before = Date.now();
+        const { items, notes } = initData();
+        // remove doc2
+        const idx = items.findIndex(i => i.id === 'doc2');
+        const [doc2] = items.splice(idx, 1);
+        // then save
+        collectionService.saveItems(items);
+        annotsService.saveNotes(notes);
+        await synchronizer.sync();
+        vi.advanceTimersByTime(100);
+
+        // new on local
+        collectionService.saveItem(doc2, 'doc2');
+        vi.advanceTimersByTime(100);
+
+        const lastUpdate = Date.now();
+        {
+          // switch manual sort on remote
+          const idx = items.findIndex(i => i.id === 'fol2');
+          const fol2 = items[idx];
+          fol2.settings = { sort: { by: 'order', descending: false } };
+          fol2.updatedAt = lastUpdate;
+          fol2.settings_meta = setMetaField(lastUpdate);
+
+          await driver.setCollectionContentWithAnnots(items, notes, lastUpdate);
+        }
+
+        vi.advanceTimersByTime(100);
+        await synchronizer.sync();
+        const lastSync = Date.now();
+
+        const effectiveSettings: EffectiveSettings = {
+          sort: { by: 'order', descending: false },
+          statsEnabled: false
+        };
+        const base = baseData(before) as any;
+        base['0'].lastActivityAt = lastUpdate;
+        base['N2'].lastActivityAt = lastUpdate;
+        base['fol2'].updatedAt = lastUpdate;
+        base['fol2'].lastActivityAt = lastUpdate;
+        base['fol2'].effectiveSettings = { ...effectiveSettings };
+        base['doc1'].effectiveSettings = { ...effectiveSettings };
+        base['doc2'].effectiveSettings = { ...effectiveSettings };
+        base['doc3'].effectiveSettings = { ...effectiveSettings };
+        base['doc1'].order = 1000;
+        base['doc1'].order_meta = setMetaField(lastSync);
+        base['doc2'].order = 2000;
+        base['doc2'].order_meta = setMetaField(lastSync);
+        base['doc3'].order = 3000;
+        base['doc3'].order_meta = setMetaField(lastSync);
+        const actualData = getLocalSpaceDataForDerivedStateMatrix();
+        expect(actualData).toEqual(base);
+      });
+
+      it('should redefine order after pull if deleted local items and parent manual sort switched on from remote', async () => {
+        storageService.nukeStorage();
+        const before = Date.now();
+        const { items, notes } = initData();
+        // then save
+        collectionService.saveItems(items);
+        annotsService.saveNotes(notes);
+        await synchronizer.sync();
+        vi.advanceTimersByTime(100);
+
+        // remove doc2 locally
+        collectionService.deleteItem('doc2');
+        vi.advanceTimersByTime(100);
+
+        const lastUpdate = Date.now();
+        {
+          // switch manual sort on remote
+          const idx = items.findIndex(i => i.id === 'fol2');
+          const fol2 = items[idx];
+          fol2.settings = { sort: { by: 'order', descending: false } };
+          fol2.updatedAt = lastUpdate;
+          fol2.settings_meta = setMetaField(lastUpdate);
+
+          await driver.setCollectionContentWithAnnots(items, notes, lastUpdate);
+        }
+
+        vi.advanceTimersByTime(100);
+        await synchronizer.sync();
+        const lastSync = Date.now();
+
+        const effectiveSettings: EffectiveSettings = {
+          sort: { by: 'order', descending: false },
+          statsEnabled: false
+        };
+        const base = baseData(before) as any;
+        base['0'].lastActivityAt = lastUpdate;
+        base['N2'].lastActivityAt = lastUpdate;
+        base['fol2'].updatedAt = lastUpdate;
+        base['fol2'].lastActivityAt = lastUpdate;
+        base['fol2'].effectiveSettings = { ...effectiveSettings };
+        delete base['doc2'];
+        base['doc1'].effectiveSettings = { ...effectiveSettings };
+        base['doc3'].effectiveSettings = { ...effectiveSettings };
+        base['doc1'].order = 1000;
+        base['doc1'].order_meta = setMetaField(lastSync);
+        base['doc3'].order = 2000;
+        base['doc3'].order_meta = setMetaField(lastSync);
+        const actualData = getLocalSpaceDataForDerivedStateMatrix();
+        expect(actualData).toEqual(base);
+      });
+
+      test('order changed both on local and remote: last write win policy', async () => {
+        const effectiveSettings: EffectiveSettings = {
+          sort: { by: 'order', descending: false },
+          statsEnabled: false
+        };
+        storageService.nukeStorage();
+        const before = Date.now();
+        const { items, notes } = initData();
+        {
+          const idx = items.findIndex(i => i.id === 'fol2');
+          const fol2 = items[idx];
+          fol2.settings = { sort: { by: 'order', descending: false } };
+          fol2.settings_meta = setMetaField(fol2.createdAt);
+        }
+        collectionService.saveItems(items);
+        annotsService.saveNotes(notes);
+        await synchronizer.sync();
+        vi.advanceTimersByTime(100);
+
+        // reorder on local
+        collectionService.reorderItems(
+          [{ id: 'doc1' }, { id: 'doc2' }, { id: 'doc3' }],
+          1,
+          2
+        );
+        vi.advanceTimersByTime(100);
+
+        const remoteUpdate = Date.now();
+        // reorder on remote
+        {
+          const idx = items.findIndex(i => i.id === 'doc1');
+          const doc1 = items[idx];
+          doc1.order = 2000;
+          doc1.order_meta = setMetaField(remoteUpdate);
+        }
+        {
+          const idx = items.findIndex(i => i.id === 'doc2');
+          const doc2 = items[idx];
+          doc2.order = 1000;
+          doc2.order_meta = setMetaField(remoteUpdate);
+        }
+        await driver.setCollectionContentWithAnnots(items, notes, remoteUpdate);
+
+        vi.advanceTimersByTime(100);
+        await synchronizer.sync();
+        const lastSync = Date.now();
+
+        const base = baseData(before) as any;
+        base['fol2'].effectiveSettings = { ...effectiveSettings };
+        base['doc1'].effectiveSettings = { ...effectiveSettings };
+        base['doc2'].effectiveSettings = { ...effectiveSettings };
+        base['doc3'].effectiveSettings = { ...effectiveSettings };
+        base['doc1'].order = 2000;
+        base['doc1'].order_meta = setMetaField(remoteUpdate);
+        base['doc2'].order = 1000;
+        base['doc2'].order_meta = setMetaField(remoteUpdate);
+        base['doc3'].order = 3000;
+        base['doc3'].order_meta = setMetaField(lastSync);
+        const actualData = getLocalSpaceDataForDerivedStateMatrix();
+        expect(actualData).toEqual(base);
+      });
     });
   });
 });

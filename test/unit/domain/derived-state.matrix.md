@@ -108,14 +108,14 @@ extended:
 ```
 N6
    fol5
-   fol4*
+   fol4* sort by lastActivityAt
       doc7
         annot3
         annot4
       fol6 // new
          doc8
             annot5
-         fol8*
+         fol8* sort by title
             fol9
                doc9
                doc10

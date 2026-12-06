@@ -41,6 +41,17 @@ class UserPreferenceService {
     });
   }
 
+  public setArray(
+    prefs: {
+      key: UserPreferenceKey;
+      value: string | number | boolean | null;
+    }[]
+  ) {
+    space.transaction(() => {
+      prefs.forEach(p => this.set(p.key, p.value));
+    });
+  }
+
   public del<P extends UserPreferenceKey>(pref: P) {
     space.delRow(UP, pref);
   }

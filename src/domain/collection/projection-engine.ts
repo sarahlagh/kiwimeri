@@ -159,8 +159,9 @@ export class ProjectionEngine {
     // TODO can optimize by sorting by depth
     // computing top levels first, then taking parent's fullPath + rowId in descendants
     rowIds.forEach(rowId => {
+      const oldSort = this._nextProjection[rowId]?.effectiveSettings?.sort;
       this.$setAncestryPathAndEffectiveSettings(rowId);
-      this.__recalcSiblingsOrder(rowId);
+      this.__recalcSiblingsOrder(rowId, oldSort);
     });
   }
 
@@ -296,8 +297,11 @@ export class ProjectionEngine {
       [this._nextCollection, this._nextProjection],
       ...sorts
     ).forEach((rowId, idx) => {
-      this.$setCollectionCell(rowId, 'order', (idx + 1) * 1000);
-      this.$setCollectionCell(rowId, 'order_meta', setMetaField(now));
+      const newOrder = (idx + 1) * 1000;
+      if (this.$getCollectionRow(rowId).order !== newOrder) {
+        this.$setCollectionCell(rowId, 'order', (idx + 1) * 1000);
+        this.$setCollectionCell(rowId, 'order_meta', setMetaField(now));
+      }
     });
   }
 

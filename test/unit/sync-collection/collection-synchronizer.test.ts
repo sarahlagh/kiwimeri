@@ -8,7 +8,6 @@ import { minimizeItemsForStorage } from '@/domain/collection/compress-collection
 import { annotsService } from '@/domain/collection/doc-annotations.service';
 import { historyService } from '@/domain/history/history.service';
 import { conflictsService } from '@/domain/space-merging/conflicts.service';
-import { storageService } from '@/domain/space-merging/storage.service';
 import { LocalChangeType } from '@/domain/synchronization/local-changes';
 import localChangesService from '@/domain/synchronization/local-changes.service';
 import { CollectionSynchronizer } from '@/domain/synchronization/synchronizers/collection-synchronizer';
@@ -35,10 +34,6 @@ import {
   wrappedRenderHook
 } from '@@/_setup/test.utils';
 import { describe, it } from 'vitest';
-import {
-  derivedStatesScenarios,
-  getLocalSpaceDataForDerivedStateMatrix
-} from '../domain/derived-state.matrix';
 
 const driver = new InMemDriver();
 
@@ -1390,33 +1385,5 @@ describe('collection synchronizer', () => {
     });
   });
 
-  // TODO how does that interact with local changes?
-  // should i test with and without local changes?
-  describe('should handle all derived states after sync', () => {
-    derivedStatesScenarios.forEach(scenario => {
-      test(`${scenario.description} (on remote)`, async () => {
-        const init = Date.now();
-        storageService.nukeStorage();
-        if (scenario.applyLocalData) scenario.applyLocalData();
-        localChangesService.clear();
-        vi.setSystemTime(init);
-        const before = Date.now();
-
-        const { items, notes, prefs, updatedAt } = scenario.bulkOperation();
-
-        await driver.setCollectionContentWithAnnotsAndPrefs(
-          items,
-          notes,
-          prefs || [],
-          updatedAt
-        );
-        await synchronizer.sync();
-        vi.advanceTimersByTime(100);
-
-        const expectedData = scenario.expected(before);
-        const actualData = getLocalSpaceDataForDerivedStateMatrix();
-        expect(actualData).toEqual(expectedData);
-      });
-    });
-  });
+  // derived states tests moved to derived-state.test.ts
 });

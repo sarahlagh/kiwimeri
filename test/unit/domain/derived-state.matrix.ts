@@ -31,6 +31,7 @@ import {
 type Scenario = {
   description: string;
   appliesToSaveItems?: boolean;
+  appliesToRestoreJson?: boolean;
   applyLocalData?: () => void;
   singleOperation?: () => void; // individual action, no bulk
   bulkOperation: () => {
@@ -60,6 +61,10 @@ export function getLocalSpaceDataForDerivedStateMatrix() {
       createdAt: collection[rowId].createdAt,
       updatedAt: collection[rowId].updatedAt
     };
+    if (collection[rowId].order !== undefined) {
+      result[rowId].order = collection[rowId].order;
+      result[rowId].order_meta = collection[rowId].order_meta;
+    }
   });
   Object.keys(annotations).forEach(rowId => {
     result[rowId] = {
@@ -105,7 +110,7 @@ const spaceDefaultSettings: SpaceSettings = {
   statsEnabled: false
 };
 
-function initData() {
+export function initData() {
   const items: CollectionItem[] = [];
   const notes: DocAnnotation[] = [];
   const N0 = oneNotebook(); // bulk + 1
@@ -179,7 +184,7 @@ function initData() {
  * annotation's view: previewText
  * see derived-state.matrix.md
  */
-const baseData = (bulk: number) => ({
+export const baseData = (bulk: number) => ({
   '0': {
     createdAt: ts(bulk, 1),
     updatedAt: ts(bulk, 1),
@@ -361,7 +366,7 @@ const baseData = (bulk: number) => ({
   }
 });
 
-export const documentScenarios: Scenario[] = [
+const documentScenarios: Scenario[] = [
   {
     description: 'add a document',
     applyLocalData() {
@@ -453,7 +458,12 @@ export const documentScenarios: Scenario[] = [
       doc2.order_meta = setMetaField(Date.now());
       return { items, notes, updatedAt };
     },
-    expected: baseData
+    expected(bulk) {
+      const base = baseData(bulk) as any;
+      base['doc2'].order = 325;
+      base['doc2'].order_meta = setMetaField(_ts(bulk, 1));
+      return base;
+    }
   },
   {
     description: "move document: wasn't the newest, is the newest",
@@ -619,7 +629,7 @@ export const documentScenarios: Scenario[] = [
   }
 ];
 
-export const folderScenarios: Scenario[] = [
+const folderScenarios: Scenario[] = [
   {
     description: 'add a folder',
     applyLocalData() {
@@ -702,7 +712,12 @@ export const folderScenarios: Scenario[] = [
       fol2.order_meta = setMetaField(Date.now());
       return { items, notes, updatedAt };
     },
-    expected: baseData
+    expected(bulk) {
+      const base = baseData(bulk) as any;
+      base['fol2'].order = 325;
+      base['fol2'].order_meta = setMetaField(_ts(bulk, 1));
+      return base;
+    }
   },
   {
     description: "move folder: wasn't the newest, is the newest",
@@ -969,7 +984,7 @@ export const folderScenarios: Scenario[] = [
   }
 ];
 
-export const notebookScenarios: Scenario[] = [
+const notebookScenarios: Scenario[] = [
   {
     description: 'add a notebook',
     applyLocalData() {
@@ -1052,7 +1067,12 @@ export const notebookScenarios: Scenario[] = [
       N3.order_meta = setMetaField(now);
       return { items, notes, updatedAt };
     },
-    expected: baseData
+    expected(bulk) {
+      const base = baseData(bulk) as any;
+      base['N3'].order = 325;
+      base['N3'].order_meta = setMetaField(_ts(bulk, 1));
+      return base;
+    }
   },
   {
     description: "move notebook: wasn't the newest, is the newest",
@@ -1309,7 +1329,7 @@ export const notebookScenarios: Scenario[] = [
   }
 ];
 
-export const annotsScenarios: Scenario[] = [
+const annotsScenarios: Scenario[] = [
   {
     description: 'add a note',
     applyLocalData() {
@@ -1518,7 +1538,7 @@ export const annotsScenarios: Scenario[] = [
   }
 ];
 
-function initExtendedData() {
+export function initExtendedData() {
   const { items, notes } = initData();
   const fol4 = items.find(d => d.id === 'fol4')!;
   vi.advanceTimersByTime(fakeTimersDelay);
@@ -1690,7 +1710,7 @@ function extendedData(bulk: number) {
   return { ...data, ...newData };
 }
 
-export const effectiveSettingsScenarios: Scenario[] = [
+const effectiveSettingsScenarios: Scenario[] = [
   {
     description:
       'changing space defaults before operation affects all children inheriting root',
@@ -2393,6 +2413,103 @@ export const effectiveSettingsScenarios: Scenario[] = [
   }
 ];
 
+const effectiveSettingsOrder: EffectiveSettings = {
+  sort: { by: 'order', descending: false },
+  statsEnabled: false
+};
+const manualSortOrderingScenarios: Scenario[] = [
+  {
+    description:
+      'should define order on sibling descendants when manual sort is set on parent',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.setFolderSort('fol5', { by: 'order', descending: false });
+    },
+    bulkOperation() {
+      const data = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const now = Date.now();
+      const idx = data.items.findIndex(i => i.id === 'fol5');
+      const fol5 = data.items[idx];
+      fol5.settings = { sort: { by: 'order', descending: false } };
+      fol5.updatedAt = now;
+      fol5.settings_meta = setMetaField(now);
+      return data;
+    },
+    expected(bulk) {
+      const effectiveSettings = {
+        ...effectiveSettingsOrder
+      };
+      const base = extendedData(bulk) as any;
+      base['N6'].lastActivityAt = _ts(bulk, 13);
+      base['fol5'].lastActivityAt = _ts(bulk, 13);
+      base['fol5'].updatedAt = _ts(bulk, 13);
+      base['fol5'].effectiveSettings = effectiveSettings;
+      base['doc6'].effectiveSettings = effectiveSettings;
+      base['doc6'].order = 2000;
+      base['doc6'].order_meta = setMetaField(_ts(bulk, 13));
+      base['doc5'].effectiveSettings = effectiveSettings;
+      base['doc5'].order = 1000;
+      base['doc5'].order_meta = setMetaField(_ts(bulk, 13));
+      return base;
+    }
+  },
+  {
+    description:
+      'should define order on sibling descendants when manual sort is set on parent (had an old sort)',
+    /** disable on restore due to how the test is constructed:
+     * orders are built during bulkOperation, but data doesn't exist yet, so engine never sees "title" as old sort
+     * and yields different results than the other tests */
+    appliesToRestoreJson: false,
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.setFolderSort('fol9', { by: 'order', descending: false });
+    },
+    bulkOperation() {
+      const data = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const now = Date.now();
+      const idx = data.items.findIndex(i => i.id === 'fol9');
+      const fol9 = data.items[idx];
+      fol9.settings = { sort: { by: 'order', descending: false } };
+      fol9.updatedAt = now;
+      fol9.settings_meta = setMetaField(now);
+      return data;
+    },
+    expected(bulk) {
+      const effectiveSettings = {
+        ...effectiveSettingsOrder,
+        statsEnabled: true
+      };
+      const base = extendedData(bulk) as any;
+      base['N6'].lastActivityAt = _ts(bulk, 13);
+      base['fol4'].lastActivityAt = _ts(bulk, 13);
+      base['fol6'].lastActivityAt = _ts(bulk, 13);
+      base['fol8'].lastActivityAt = _ts(bulk, 13);
+      base['fol9'].lastActivityAt = _ts(bulk, 13);
+      base['fol9'].updatedAt = _ts(bulk, 13);
+      base['fol9'].effectiveSettings = effectiveSettings;
+      base['doc9'].effectiveSettings = effectiveSettings;
+      base['doc10'].effectiveSettings = effectiveSettings;
+      base['doc9'].order = 2000;
+      base['doc9'].order_meta = setMetaField(_ts(bulk, 13));
+      base['doc10'].order = 1000;
+      base['doc10'].order_meta = setMetaField(_ts(bulk, 13));
+      return base;
+    }
+  }
+];
+
 export const derivedStatesScenarios: Scenario[] = [
   {
     description: 'new data in bulk from remote source',
@@ -2408,5 +2525,6 @@ export const derivedStatesScenarios: Scenario[] = [
     bulkOperation: initExtendedData,
     expected: extendedData
   },
-  ...effectiveSettingsScenarios
+  ...effectiveSettingsScenarios,
+  ...manualSortOrderingScenarios
 ];

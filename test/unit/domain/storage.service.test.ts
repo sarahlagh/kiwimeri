@@ -22,10 +22,6 @@ import {
   setupTasksSheduleAndHistory,
   teardownTasksScheduleAndHistory
 } from '@@/_setup/test.utils';
-import {
-  derivedStatesScenarios,
-  getLocalSpaceDataForDerivedStateMatrix
-} from './derived-state.matrix';
 
 function initData() {
   const docId = collectionService.addDocument(DEFAULT_NOTEBOOK_ID);
@@ -754,38 +750,5 @@ describe('storage service', () => {
     });
   });
 
-  describe('should handle all derived states after restore json', () => {
-    derivedStatesScenarios.forEach(scenario => {
-      test(`${scenario.description}`, async () => {
-        // must get exported json format
-        const init = Date.now();
-        const { items, notes, prefs } = scenario.bulkOperation();
-        collectionService.saveItems(items);
-        annotsService.saveNotes(notes);
-        if (prefs) {
-          userPrefs.save(prefs);
-        }
-        const exportedContent = storageService.exportJson(true);
-        const exportedSettings = storageService.exportSpaceSettings();
-        storageService.nukeStorage();
-        vi.setSystemTime(init);
-
-        if (scenario.applyLocalData) scenario.applyLocalData();
-        localChangesService.clear();
-        vi.setSystemTime(init);
-        const before = Date.now();
-
-        storageService.restoreJson(exportedContent);
-        vi.advanceTimersByTime(100);
-        if (prefs) {
-          storageService.restoreSpaceSettings(exportedSettings);
-          vi.advanceTimersByTime(100);
-        }
-
-        const expectedData = scenario.expected(before);
-        const actualData = getLocalSpaceDataForDerivedStateMatrix();
-        expect(actualData).toEqual(expectedData);
-      });
-    });
-  });
+  // derived states tests moved to derived-state.test.ts
 });

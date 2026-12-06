@@ -30,8 +30,7 @@ function recalcEffectiveSettingsForRow(rowId: Id, oldSort: CollectionItemSort) {
   projectionEngine.__recalcSiblingsOrder(rowId, oldSort);
 }
 
-function addSettingsListener() {
-  // problem: if effectiveSettings changed via listeners on default prefs, this one might not fire?
+function addEffectiveSettingsListener() {
   settingsListeners.push(
     space.addCellListener(
       SpaceTables.ProjectedState,
@@ -121,7 +120,7 @@ function addUserPrefDefaultSortListener() {
 }
 
 export function startCollectionSettingsListeners() {
-  addSettingsListener();
+  addEffectiveSettingsListener();
   addUserPrefDefaultSortListener();
 }
 
