@@ -265,7 +265,7 @@ export class ProjectionEngine {
     );
   }
 
-  public _setItemInitialOrder(rowId: string, row: CollectionItemRow) {
+  public __setItemInitialOrder(rowId: string, row: CollectionItemRow) {
     const parentSort = settingsService.getItemEffectiveSettings(
       row.parentId
     ).sort;

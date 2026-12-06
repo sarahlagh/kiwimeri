@@ -479,7 +479,7 @@ class CollectionService {
       projectionEngine.$setCollectionRow(rowId, row);
       projectionEngine.$setAncestryPathAndEffectiveSettings(rowId);
       projectionEngine.__updateAncestryLastActivityAt(item.updatedAt, rowId);
-      projectionEngine._setItemInitialOrder(rowId, row);
+      projectionEngine.__setItemInitialOrder(rowId, row);
     });
     if (content) {
       this.setRawContent(rowId, content, content_updated || 0);

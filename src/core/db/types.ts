@@ -93,7 +93,7 @@ export interface AnySerializableData {
 }
 
 // TODO move somewhere else
-export const metaSchemaDefault = { u: 0 };
+export const metaSchemaDefault = { _u: 0 };
 export interface MetaField extends AnyObject {
   _u: number;
 }
