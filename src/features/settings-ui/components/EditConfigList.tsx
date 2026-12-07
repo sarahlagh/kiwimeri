@@ -14,6 +14,7 @@ import {
   IonSelect,
   IonSelectOption
 } from '@ionic/react';
+import { useState } from 'react';
 
 export type ConfigRowType = {
   key: string;
@@ -105,19 +106,28 @@ const ConfigValue = ({
         const newValue = e.detail.value as string;
         onChange(row.key, newValue);
       }}
-    ></IonInput>
+    />
   );
 };
 
 const InfoBtn = ({ v }: { v: ConfigRowType }) => {
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
       {v.description && (
         <>
-          <IonButton id={`trigger-${v.key}`} fill="clear">
+          <IonButton
+            id={`trigger-${v.key}`}
+            fill="clear"
+            onClick={() => setIsOpen(true)}
+          >
             <IonIcon icon={APPICONS.info}></IonIcon>
           </IonButton>
-          <IonPopover trigger={`trigger-${v.key}`} triggerAction="click">
+          <IonPopover
+            isOpen={isOpen}
+            triggerAction="click"
+            onDidDismiss={() => setIsOpen(false)}
+          >
             <IonContent className="ion-padding">{v.description}</IonContent>
           </IonPopover>
         </>
@@ -155,7 +165,7 @@ export const EditConfigList = ({
               style={{ lineHeight: '30px', maxHeight: '30px', display: 'flex' }}
             >
               {v.label}
-              <InfoBtn v={v} />
+              <InfoBtn key={v.key} v={v} />
             </IonLabel>
             <ConfigValue
               key={v.key}

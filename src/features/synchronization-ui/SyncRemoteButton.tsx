@@ -6,6 +6,7 @@ import {
 } from '@/domain/synchronization/sync.service';
 import AreYouSureAlert from '@/shared/modals/AreYouSureAlert';
 import { IonButton, IonIcon } from '@ionic/react';
+import { useState } from 'react';
 import { Id } from 'tinybase/with-schemas';
 
 type SyncRemoteButtonProps = {
@@ -37,8 +38,9 @@ const SyncRemoteButton = ({
   onSyncStart,
   onSyncEnd
 }: SyncRemoteButtonProps) => {
+  const [isOpen, setIsOpen] = useState(false);
   const networkStatus = useNetworkStatus();
-  const trigger = `sync-${direction}-button-${remote}`;
+  // const trigger = `sync-${direction}-button-${remote}`;
   const onConfirm = async () => {
     if (onSyncStart) onSyncStart();
     const resp = await syncService.sync(direction, remote);
@@ -65,11 +67,16 @@ const SyncRemoteButton = ({
   return (
     <>
       <IonButton
-        id={trigger}
         disabled={disabled}
         color={color}
         fill={fill}
-        onClick={askConfirm ? undefined : onConfirm}
+        onClick={() => {
+          if (askConfirm) {
+            setIsOpen(true);
+          } else {
+            onConfirm(); // bypass alert
+          }
+        }}
       >
         <IonIcon icon={getIcon()}></IonIcon>
         {showConflictsWarning && (
@@ -79,11 +86,12 @@ const SyncRemoteButton = ({
 
       {askConfirm && (
         <AreYouSureAlert
-          trigger={trigger}
+          isOpen={isOpen}
           onClose={confirmed => {
             if (confirmed) {
               onConfirm();
             }
+            setIsOpen(false);
           }}
         />
       )}

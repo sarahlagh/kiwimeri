@@ -51,9 +51,6 @@ const RemoteGenericSettings = ({
   const onNameChange = (value: string) => {
     remotesService.setRemoteName(remote.id, value);
   };
-  const deleteRemote = async () => {
-    await remotesService.delRemote(remote.id);
-  };
 
   const onSyncEnd = (resp: { success: boolean }) => {
     if (resp.success) {
@@ -109,10 +106,12 @@ const RemoteGenericSettings = ({
               disabled={!remote.connected}
             />
             <DeleteButton
+              key={remote.id}
               color="light"
-              trigger={'delete-remote-' + remote.id}
-              onConfirm={deleteRemote}
-            ></DeleteButton>
+              onConfirm={async () => {
+                await remotesService.delRemote(remote.id);
+              }}
+            />
           </>
         )}
       </IonListHeader>

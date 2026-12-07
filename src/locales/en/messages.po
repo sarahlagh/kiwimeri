@@ -31,7 +31,7 @@ msgstr "{wordCount} words"
 msgid "a document"
 msgstr "a document"
 
-#: src/features/dev-tools/components/TasksCard.tsx:33
+#: src/features/dev-tools/components/TasksCard.tsx:34
 msgid "A document has pending changes"
 msgstr "A document has pending changes"
 
@@ -47,7 +47,7 @@ msgstr "a notebook"
 msgid "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 msgstr "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 
-#: src/features/notifications-ui/Notifications.tsx:92
+#: src/features/notifications-ui/Notifications.tsx:133
 msgid "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 msgstr "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 
@@ -83,7 +83,7 @@ msgstr "An error occurred during sync."
 msgid "An error occurred loading the file"
 msgstr "An error occurred loading the file"
 
-#: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:62
+#: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:59
 msgid "An error occurred! Please check the logs."
 msgstr "An error occurred! Please check the logs."
 
@@ -101,7 +101,7 @@ msgstr "Archive is empty"
 
 #: src/features/collection-browser/components/CollectionItemList.tsx:76
 #: src/features/collection-history-ui/components/ManageHistoryModal.tsx:153
-#: src/shared/modals/AreYouSureAlert.tsx:24
+#: src/shared/modals/AreYouSureAlert.tsx:27
 msgid "Are you sure?"
 msgstr "Are you sure?"
 
@@ -119,11 +119,11 @@ msgstr "cancel"
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:57
 #: src/features/import-export/modals/ConfirmFileImportModal.tsx:75
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:339
-#: src/shared/modals/AreYouSureAlert.tsx:28
+#: src/shared/modals/AreYouSureAlert.tsx:31
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/features/dev-tools/components/TasksCard.tsx:163
+#: src/features/dev-tools/components/TasksCard.tsx:90
 msgid "Cancel Task"
 msgstr "Cancel Task"
 
@@ -160,8 +160,8 @@ msgstr "Choose a session length"
 msgid "Choose where to save your work"
 msgstr "Choose where to save your work"
 
-#: src/features/dev-tools/components/TasksCard.tsx:123
-#: src/features/notifications-ui/Notifications.tsx:123
+#: src/features/dev-tools/components/TasksCard.tsx:164
+#: src/features/notifications-ui/Notifications.tsx:165
 msgid "close"
 msgstr "close"
 
@@ -169,7 +169,7 @@ msgstr "close"
 msgid "Close"
 msgstr "Close"
 
-#: src/constants.ts:154
+#: src/constants.ts:152
 msgid "collection"
 msgstr "collection"
 
@@ -192,16 +192,15 @@ msgstr "Configure where to synchronize your collection"
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:64
 #: src/features/import-export/modals/ConfirmFileImportModal.tsx:78
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:345
-#: src/shared/modals/AreYouSureAlert.tsx:36
+#: src/shared/modals/AreYouSureAlert.tsx:39
 msgid "Confirm"
 msgstr "Confirm"
 
-#: src/constants.ts:151
+#: src/constants.ts:149
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:152
 msgid "Conflicts"
 msgstr "Conflicts"
 
-#: src/features/collection-browser/components/SortFilter.tsx:38
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:49
 msgid "Content"
 msgstr "Content"
@@ -236,11 +235,11 @@ msgstr "Current Notebook Settings ({notebookTitle})"
 msgid "Current profile"
 msgstr "Current profile"
 
-#: src/constants.ts:150
+#: src/constants.ts:148
 msgid "Default"
 msgstr "Default"
 
-#: src/domain/user-preferences/user-preferences.ts:17
+#: src/domain/user-preferences/user-preferences.ts:16
 msgid "Default sort field"
 msgstr "Default sort field"
 
@@ -248,7 +247,7 @@ msgstr "Default sort field"
 msgid "Delete All"
 msgstr "Delete All"
 
-#: src/features/collection-notes-ui/components/NotesActions.tsx:54
+#: src/features/collection-notes-ui/components/NotesActions.tsx:55
 msgid "Delete note"
 msgstr "Delete note"
 
@@ -256,11 +255,11 @@ msgstr "Delete note"
 msgid "Delete profile"
 msgstr "Delete profile"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:167
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:172
 msgid "deleted comment"
 msgstr "deleted comment"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:162
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:167
 msgid "deleted item"
 msgstr "deleted item"
 
@@ -338,7 +337,7 @@ msgstr "Enter your search"
 msgid "Enter your username"
 msgstr "Enter your username"
 
-#: src/shared/buttons/DebugFastWriteButton.tsx:75
+#: src/shared/buttons/DebugFastWriteButton.tsx:78
 #: src/shared/buttons/GenericExportFileButton.tsx:50
 msgid "Error writing to file"
 msgstr "Error writing to file"
@@ -354,7 +353,7 @@ msgstr "EU"
 #: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:59
 #: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:73
 #: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:87
-#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:81
+#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:59
 msgid "Export"
 msgstr "Export"
 
@@ -386,19 +385,19 @@ msgstr "Header {level}"
 msgid "Hide Filters"
 msgstr "Hide Filters"
 
-#: src/domain/user-preferences/user-preferences.ts:27
+#: src/domain/user-preferences/user-preferences.ts:26
 msgid "History idle time (s)"
 msgstr "History idle time (s)"
 
-#: src/features/dev-tools/components/TasksCard.tsx:36
+#: src/features/dev-tools/components/TasksCard.tsx:37
 msgid "History Maintenance"
 msgstr "History Maintenance"
 
-#: src/domain/user-preferences/user-preferences.ts:32
+#: src/domain/user-preferences/user-preferences.ts:31
 msgid "History save time (min)"
 msgstr "History save time (min)"
 
-#: src/constants.ts:149
+#: src/constants.ts:147
 msgid "Home"
 msgstr "Home"
 
@@ -410,7 +409,7 @@ msgstr "Import {zipName}.zip in a new Notebook"
 msgid "Import {zipName}.zip in folder {parentName}"
 msgstr "Import {zipName}.zip in folder {parentName}"
 
-#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:62
+#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:40
 msgid "Import & export your app settings"
 msgstr "Import & export your app settings"
 
@@ -434,7 +433,7 @@ msgstr "Include metadata in zip"
 msgid "Incorrect Metadata"
 msgstr "Incorrect Metadata"
 
-#: src/features/dev-tools/components/TasksCard.tsx:120
+#: src/features/dev-tools/components/TasksCard.tsx:161
 msgid "Inputs: {inputsStr} </br> {errorMsg}"
 msgstr "Inputs: {inputsStr} </br> {errorMsg}"
 
@@ -491,19 +490,19 @@ msgstr "Less dangerous mode (session is still timed but you will not lose progre
 msgid "Link"
 msgstr "Link"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:74
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:79
 msgid "Local Changes ({nbOfChanges})"
 msgstr "Local Changes ({nbOfChanges})"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:83
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:88
 msgid "Local:  {lastLocalChange}"
 msgstr "Local:  {lastLocalChange}"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:90
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:95
 msgid "Local: <0>never</0>"
 msgstr "Local: <0>never</0>"
 
-#: src/features/dev-tools/components/TasksCard.tsx:35
+#: src/features/dev-tools/components/TasksCard.tsx:36
 msgid "Log Maintenance"
 msgstr "Log Maintenance"
 
@@ -515,7 +514,7 @@ msgstr "Logs"
 msgid "Manage your app profiles here."
 msgstr "Manage your app profiles here."
 
-#: src/features/collection-browser/components/SortFilter.tsx:39
+#: src/features/collection-browser/components/SortFilter.tsx:38
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:50
 msgid "Manual"
 msgstr "Manual"
@@ -524,7 +523,7 @@ msgstr "Manual"
 msgid "Manual Order"
 msgstr "Manual Order"
 
-#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:65
+#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:43
 msgid "Manually backup or restore your app settings"
 msgstr "Manually backup or restore your app settings"
 
@@ -532,11 +531,11 @@ msgstr "Manually backup or restore your app settings"
 msgid "Manually backup or restore your collection in the format of your choice"
 msgstr "Manually backup or restore your collection in the format of your choice"
 
-#: src/features/notifications-ui/Notifications.tsx:133
+#: src/features/notifications-ui/Notifications.tsx:106
 msgid "Mark read"
 msgstr "Mark read"
 
-#: src/features/notifications-ui/Notifications.tsx:143
+#: src/features/notifications-ui/Notifications.tsx:116
 msgid "Mark unread"
 msgstr "Mark unread"
 
@@ -560,8 +559,8 @@ msgstr "merged"
 msgid "Metadata found in the archive"
 msgstr "Metadata found in the archive"
 
-#: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:121
-#: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:124
+#: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:120
+#: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:123
 msgid "Name"
 msgstr "Name"
 
@@ -569,11 +568,11 @@ msgstr "Name"
 msgid "Name your new profile"
 msgstr "Name your new profile"
 
-#: src/features/dev-tools/components/TasksCard.tsx:31
+#: src/features/dev-tools/components/TasksCard.tsx:32
 msgid "Native Storage"
 msgstr "Native Storage"
 
-#: src/features/notifications-ui/Notifications.tsx:61
+#: src/features/notifications-ui/Notifications.tsx:63
 msgid "never"
 msgstr "never"
 
@@ -581,11 +580,11 @@ msgstr "never"
 msgid "new"
 msgstr "new"
 
-#: src/constants.ts:152
+#: src/constants.ts:150
 msgid "New document"
 msgstr "New document"
 
-#: src/constants.ts:153
+#: src/constants.ts:151
 msgid "New folder"
 msgstr "New folder"
 
@@ -605,7 +604,7 @@ msgstr "New tag"
 msgid "no"
 msgstr "no"
 
-#: src/features/dev-tools/components/TasksCard.tsx:59
+#: src/features/dev-tools/components/TasksCard.tsx:65
 msgid "No pending tasks"
 msgstr "No pending tasks"
 
@@ -613,8 +612,8 @@ msgstr "No pending tasks"
 msgid "No tag yet"
 msgstr "No tag yet"
 
-#: src/features/dev-tools/components/TasksCard.tsx:46
-#: src/features/notifications-ui/Notifications.tsx:62
+#: src/features/dev-tools/components/TasksCard.tsx:47
+#: src/features/notifications-ui/Notifications.tsx:64
 msgid "none"
 msgstr "none"
 
@@ -630,7 +629,7 @@ msgstr "Notebook Selection"
 msgid "Notebooks found in the archive, they will be converted to folders"
 msgstr "Notebooks found in the archive, they will be converted to folders"
 
-#: src/features/dev-tools/components/TasksCard.tsx:37
+#: src/features/dev-tools/components/TasksCard.tsx:38
 msgid "Notification Maintenance"
 msgstr "Notification Maintenance"
 
@@ -639,7 +638,7 @@ msgstr "Notification Maintenance"
 msgid "Notifications"
 msgstr "Notifications"
 
-#: src/domain/user-preferences/user-preferences.ts:37
+#: src/domain/user-preferences/user-preferences.ts:36
 msgid "Number of versions"
 msgstr "Number of versions"
 
@@ -647,7 +646,7 @@ msgstr "Number of versions"
 msgid "ok"
 msgstr "ok"
 
-#: src/features/notifications-ui/Notifications.tsx:97
+#: src/features/notifications-ui/Notifications.tsx:139
 msgid "Open document"
 msgstr "Open document"
 
@@ -677,15 +676,15 @@ msgstr "Path"
 msgid "PCloud Configuration"
 msgstr "PCloud Configuration"
 
-#: src/features/dev-tools/components/TasksCard.tsx:34
+#: src/features/dev-tools/components/TasksCard.tsx:35
 msgid "Pending Document Version"
 msgstr "Pending Document Version"
 
-#: src/features/dev-tools/components/TasksCard.tsx:32
+#: src/features/dev-tools/components/TasksCard.tsx:33
 msgid "Pending Edits"
 msgstr "Pending Edits"
 
-#: src/features/dev-tools/components/TasksCard.tsx:38
+#: src/features/dev-tools/components/TasksCard.tsx:39
 msgid "Profile Cleanup"
 msgstr "Profile Cleanup"
 
@@ -697,7 +696,7 @@ msgstr "profile name"
 msgid "Profile Settings"
 msgstr "Profile Settings"
 
-#: src/features/dev-tools/components/TasksCard.tsx:91
+#: src/features/dev-tools/components/TasksCard.tsx:125
 msgid "Ran at:  {relativeDate} with errors"
 msgstr "Ran at:  {relativeDate} with errors"
 
@@ -717,11 +716,11 @@ msgstr "Remember last route"
 msgid "Remote Configuration"
 msgstr "Remote Configuration"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:99
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:104
 msgid "Remote:  {lastRemoteChange}"
 msgstr "Remote:  {lastRemoteChange}"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:106
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:111
 msgid "Remote: <0>never</0>"
 msgstr "Remote: <0>never</0>"
 
@@ -733,11 +732,11 @@ msgstr "Remove format"
 msgid "Reorder"
 msgstr "Reorder"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:279
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:275
 msgid "Reset All"
 msgstr "Reset All"
 
-#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:91
+#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:69
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:84
 msgid "Restore"
 msgstr "Restore"
@@ -754,7 +753,7 @@ msgstr "Restore Version"
 msgid "Rich text editor"
 msgstr "Rich text editor"
 
-#: src/features/dev-tools/components/TasksCard.tsx:152
+#: src/features/dev-tools/components/TasksCard.tsx:76
 msgid "Run Now"
 msgstr "Run Now"
 
@@ -766,11 +765,11 @@ msgstr "Save"
 msgid "Save your work"
 msgstr "Save your work"
 
-#: src/features/dev-tools/components/TasksCard.tsx:84
+#: src/features/dev-tools/components/TasksCard.tsx:118
 msgid "Scheduled at:  "
 msgstr "Scheduled at:  "
 
-#: src/features/dev-tools/components/TasksCard.tsx:52
+#: src/features/dev-tools/components/TasksCard.tsx:58
 msgid "Scheduled Tasks"
 msgstr "Scheduled Tasks"
 
@@ -807,8 +806,8 @@ msgstr "Session Mode"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/features/dev-tools/components/TasksCard.tsx:111
-#: src/features/notifications-ui/Notifications.tsx:85
+#: src/features/dev-tools/components/TasksCard.tsx:145
+#: src/features/notifications-ui/Notifications.tsx:94
 msgid "Show details"
 msgstr "Show details"
 
@@ -820,12 +819,12 @@ msgstr "Show Filters"
 msgid "show search sort filters"
 msgstr "show search sort filters"
 
-#: src/features/collection-browser/components/SortFilter.tsx:63
+#: src/features/collection-browser/components/SortFilter.tsx:62
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:66
 msgid "Sort"
 msgstr "Sort"
 
-#: src/domain/user-preferences/user-preferences.ts:22
+#: src/domain/user-preferences/user-preferences.ts:21
 msgid "Sort descending by default"
 msgstr "Sort descending by default"
 
@@ -841,7 +840,7 @@ msgstr "Sort items by..."
 msgid "sort notes"
 msgstr "sort notes"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:221
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:226
 msgid "Space setting modified:  "
 msgstr "Space setting modified:  "
 
@@ -854,14 +853,14 @@ msgid "Start Writing"
 msgstr "Start Writing"
 
 #: src/features/collection-history-ui/components/ManageHistoryModal.tsx:167
-#: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:60
-#: src/shared/buttons/DebugFastWriteButton.tsx:70
+#: src/features/synchronization-ui/settings-ui/components/RemoteGenericSettings.tsx:57
+#: src/shared/buttons/DebugFastWriteButton.tsx:73
 #: src/shared/buttons/GenericExportFileButton.tsx:45
 #: src/shared/buttons/GenericImportFileButton.tsx:65
 msgid "Success!"
 msgstr "Success!"
 
-#: src/features/collection-notes-ui/components/NotesActions.tsx:67
+#: src/features/collection-notes-ui/components/NotesActions.tsx:71
 msgid "Switch info"
 msgstr "Switch info"
 
@@ -894,15 +893,15 @@ msgstr "The following file(s) with matching title(s) have been detected inside t
 msgid "The number of versions to keep per document. Set 0 for unlimited."
 msgstr "The number of versions to keep per document. Set 0 for unlimited."
 
-#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:69
+#: src/features/import-export/buttons/ImportExportStoreSettings.tsx:47
 msgid "This is different than the import / export of the collection. Your collection consists of your files and folders, and can be configured to synchronize with a cloud provider. The app settings consist of anything configured in this page and the Settings page."
 msgstr "This is different than the import / export of the collection. Your collection consists of your files and folders, and can be configured to synchronize with a cloud provider. The app settings consist of anything configured in this page and the Settings page."
 
-#: src/features/dev-tools/components/TasksCard.tsx:137
+#: src/features/dev-tools/components/TasksCard.tsx:181
 msgid "This will cancel the task"
 msgstr "This will cancel the task"
 
-#: src/features/collection-item-actions/buttons/QuickUngroupButton.tsx:35
+#: src/features/collection-item-actions/buttons/QuickUngroupButton.tsx:30
 msgid "This will delete this folder and move all its items to the current one."
 msgstr "This will delete this folder and move all its items to the current one."
 
@@ -910,15 +909,15 @@ msgstr "This will delete this folder and move all its items to the current one."
 msgid "This will delete your existing data. Are you sure?"
 msgstr "This will delete your existing data. Are you sure?"
 
-#: src/features/dev-tools/components/TasksCard.tsx:128
+#: src/features/dev-tools/components/TasksCard.tsx:171
 msgid "This will execute the task immediately"
 msgstr "This will execute the task immediately"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:271
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:267
 msgid "This will reset all values that can be reset."
 msgstr "This will reset all values that can be reset."
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:254
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:280
 msgid "This will reset this change"
 msgstr "This will reset this change"
 
@@ -955,7 +954,7 @@ msgstr "toggle browser mode"
 msgid "Toggle link"
 msgstr "Toggle link"
 
-#: src/domain/user-preferences/user-preferences.ts:42
+#: src/domain/user-preferences/user-preferences.ts:41
 msgid "Track text statistics"
 msgstr "Track text statistics"
 

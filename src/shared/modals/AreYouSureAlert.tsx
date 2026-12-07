@@ -3,7 +3,8 @@ import { useLingui } from '@lingui/react/macro';
 import { useRef } from 'react';
 
 type AreYouSureDialogProps = {
-  trigger: string;
+  trigger?: string;
+  isOpen?: boolean;
   onClose: (confirmed: boolean) => void;
   header?: string;
   message?: string;
@@ -11,6 +12,7 @@ type AreYouSureDialogProps = {
 
 const AreYouSureAlert = ({
   trigger,
+  isOpen,
   onClose,
   header,
   message
@@ -20,6 +22,7 @@ const AreYouSureAlert = ({
 
   return (
     <IonAlert
+      isOpen={isOpen}
       trigger={trigger}
       header={header || t`Are you sure?`}
       message={message}
@@ -41,8 +44,10 @@ const AreYouSureAlert = ({
           }
         }
       ]}
-      onDidDismiss={() => onClose(false)}
-    ></IonAlert>
+      onDidDismiss={() => {
+        onClose(false);
+      }}
+    />
   );
 };
 export default AreYouSureAlert;

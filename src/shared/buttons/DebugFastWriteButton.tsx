@@ -6,6 +6,7 @@ import { writer } from '@/domain/document-edits/document-edits.service';
 import formatConverter from '@/domain/format-conversion/format-converter.service';
 import { IonAlert, IonButton, IonIcon } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';
+import { useState } from 'react';
 import { Id } from 'tinybase/with-schemas';
 import { dateToStr } from '../misc/date-utils';
 
@@ -17,6 +18,7 @@ type DebugFastWriteButtonProps = {
 const DebugFastWriteButton = ({ id, on }: DebugFastWriteButtonProps) => {
   const { t } = useLingui();
   const { setToast } = useToastContext();
+  const [isOpen, setIsOpen] = useState(false);
 
   const edits = writer.getEdits(on, id);
   const content = writer.getContent(on, id);
@@ -37,11 +39,12 @@ const DebugFastWriteButton = ({ id, on }: DebugFastWriteButtonProps) => {
         expand="block"
         id="debug_btn"
         aria-label="Fast Write Debug Btn"
+        onClick={() => setIsOpen(true)}
       >
         <IonIcon icon={APPICONS.devToolsPage}></IonIcon>
       </IonButton>
       <IonAlert
-        trigger={`debug_btn`}
+        isOpen={isOpen}
         message={`nb of edits: ${edits.length}`}
         buttons={[
           {
@@ -87,6 +90,7 @@ const DebugFastWriteButton = ({ id, on }: DebugFastWriteButtonProps) => {
             text: `close`
           }
         ]}
+        onDidDismiss={() => setIsOpen(false)}
       />
     </>
   );

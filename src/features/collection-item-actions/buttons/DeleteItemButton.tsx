@@ -17,7 +17,6 @@ const DeleteItemButton = ({
   const navigate = useNavigate();
   return (
     <DeleteButton
-      trigger="open-modal-delete-item"
       onClose={onClose}
       onConfirm={() => {
         collectionService.deleteItem(id);
@@ -28,7 +27,7 @@ const DeleteItemButton = ({
           onClose('delete', fallbackRoute);
         }
       }}
-    ></DeleteButton>
+    />
   );
 };
 export default DeleteItemButton;

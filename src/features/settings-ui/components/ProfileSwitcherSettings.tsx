@@ -104,7 +104,7 @@ const ProfileSwitcherSettings = () => {
                   }
                 }
               ]}
-            ></IonAlert>
+            />
           </IonItem>
           {deletableProfiles.length > 0 && (
             <IonItem lines="none">

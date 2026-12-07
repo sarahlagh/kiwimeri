@@ -1,10 +1,9 @@
 import { APPICONS } from '@/constants';
 import AreYouSureAlert from '@/shared/modals/AreYouSureAlert';
 import { IonButton, IonIcon } from '@ionic/react';
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 
 type DeleteButtonProps = {
-  trigger: string;
   slot?: string | undefined;
   onConfirm: () => void;
   onClose?: (role?: string) => void;
@@ -17,7 +16,6 @@ type DeleteButtonProps = {
   };
 
 const DeleteButton = ({
-  trigger,
   slot = '',
   onConfirm,
   onClose,
@@ -27,27 +25,31 @@ const DeleteButton = ({
   message,
   children
 }: DeleteButtonProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <>
       <IonButton
-        id={trigger}
         slot={slot}
         expand="block"
         disabled={disabled}
         color={color}
         fill={fill}
+        onClick={() => setIsOpen(true)}
       >
         {children}
         <IonIcon icon={APPICONS.deleteAction}></IonIcon>
       </IonButton>
+
       <AreYouSureAlert
-        trigger={trigger}
+        isOpen={isOpen}
         message={message}
         onClose={confirmed => {
           if (confirmed) {
             onConfirm();
           }
           if (onClose) onClose(confirmed ? 'confirm' : 'cancel');
+          setIsOpen(false);
         }}
       />
     </>

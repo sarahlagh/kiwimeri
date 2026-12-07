@@ -15,9 +15,9 @@ type NoteActionsProps = { docId: string; noteId: string };
 
 const NoteActions = ({ docId, noteId }: NoteActionsProps) => {
   const { t } = useLingui();
+  const [isOpen, setIsOpen] = useState(false);
   const [expand, setExpand] = useState(false);
   const [showCreatedAt, setShowCreatedAt] = useState(true);
-  const delTrigger = `${noteId}-delete-btn`;
   const { createdAt, updatedAt } = annotsService.getAnnotInfo(noteId);
   return (
     <>
@@ -51,16 +51,20 @@ const NoteActions = ({ docId, noteId }: NoteActionsProps) => {
           </IonButton>
           {expand && (
             <>
-              <IonButton id={delTrigger} aria-label={t`Delete note`}>
+              <IonButton
+                aria-label={t`Delete note`}
+                onClick={() => setIsOpen(true)}
+              >
                 <IonIcon icon={APPICONS.deleteAction}></IonIcon>
               </IonButton>
               <AreYouSureAlert
-                trigger={delTrigger}
+                isOpen={isOpen}
                 onClose={confirmed => {
                   if (confirmed) {
                     annotsService.delete(noteId);
                     resumeService.setLastSelectedNote(docId, null);
                   }
+                  setIsOpen(false);
                 }}
               />
               <IonButton

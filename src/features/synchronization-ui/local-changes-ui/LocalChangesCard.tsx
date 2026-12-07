@@ -9,6 +9,7 @@ import {
 } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
 import { annotsService } from '@/domain/collection/doc-annotations.service';
+import { LocalChangeResult } from '@/domain/synchronization/local-changes';
 import localChangesService from '@/domain/synchronization/local-changes.service';
 import {
   UserPreferenceKey,
@@ -34,7 +35,7 @@ import {
 } from '@ionic/react';
 import { ph } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import useLatestUpdatedAt from '../hooks/useLatestUpdatedAt';
 import usePrimaryLastRemoteChange from '../hooks/usePrimaryLastRemoteChange';
@@ -59,6 +60,10 @@ const LocalChangesCard = () => {
   const lastRemoteChange = usePrimaryLastRemoteChange();
   const weightLocal = lastRemoteChange >= lastLocalChange ? 'normal' : 'bold';
   const weightRemote = lastRemoteChange < lastLocalChange ? 'normal' : 'bold';
+
+  const [activeAlert, setActiveAlert] = useState<{
+    lc: LocalChangeResult;
+  } | null>(null);
 
   useEffect(() => {
     onRouteEnter();
@@ -244,20 +249,12 @@ const LocalChangesCard = () => {
                         color="danger"
                         id={`lc-actions-${lc.id}`}
                         disabled={!localChangesService.canChangeBeReset(lc.id)}
+                        onClick={() => setActiveAlert({ lc })}
                       >
                         <IonIcon
                           slot="icon-only"
                           icon={APPICONS.deleteAction}
                         ></IonIcon>
-                        <AreYouSureAlert
-                          trigger={`lc-actions-${lc.id}`}
-                          message={t`This will reset this change`}
-                          onClose={confirmed => {
-                            if (confirmed) {
-                              localChangesService.reset(lc.id);
-                            }
-                          }}
-                        />
                       </IonItemOption>
                     </IonItemOptions>
                   </IonItemSliding>
@@ -267,7 +264,6 @@ const LocalChangesCard = () => {
             <IonItem lines="none">
               <DeleteButton
                 color="danger"
-                trigger={`del-clear`}
                 message={t`This will reset all values that can be reset.`}
                 disabled={localChanges.every(
                   lc => !localChangesService.canChangeBeReset(lc.id)
@@ -279,6 +275,16 @@ const LocalChangesCard = () => {
                 <Trans>Reset All</Trans>
               </DeleteButton>
             </IonItem>
+            <AreYouSureAlert
+              isOpen={!!activeAlert}
+              message={t`This will reset this change`}
+              onClose={confirmed => {
+                if (activeAlert && confirmed) {
+                  localChangesService.reset(activeAlert.lc.id);
+                }
+                setActiveAlert(null);
+              }}
+            />
           </>
         )}
       </IonCardContent>

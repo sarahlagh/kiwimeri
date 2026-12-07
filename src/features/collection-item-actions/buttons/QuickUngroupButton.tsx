@@ -7,37 +7,33 @@ import collectionService from '@/domain/collection/collection.service';
 import AreYouSureAlert from '@/shared/modals/AreYouSureAlert';
 import { IonButton, IonIcon } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';
+import { useState } from 'react';
 import { Id } from 'tinybase/with-schemas';
 
 type QuickUngroupButtonProps = {
   id: Id;
   type: CollectionItemTypeValues;
   onClose?: (role?: string, data?: string) => void;
-  trigger?: string;
 };
 
-const QuickUngroupButton = ({
-  id,
-  type,
-  onClose,
-  trigger
-}: QuickUngroupButtonProps) => {
+const QuickUngroupButton = ({ id, type, onClose }: QuickUngroupButtonProps) => {
   const { t } = useLingui();
+  const [isOpen, setIsOpen] = useState(false);
   if (type !== CollectionItemType.folder) return <></>;
-  if (!trigger) trigger = `${id}-ungroup-btn`;
   return (
     <>
-      <IonButton fill="clear" id={trigger}>
+      <IonButton fill="clear" onClick={() => setIsOpen(true)}>
         <IonIcon icon={APPICONS.ungroupAction}></IonIcon>
       </IonButton>
       <AreYouSureAlert
-        trigger={trigger}
+        isOpen={isOpen}
         message={t`This will delete this folder and move all its items to the current one.`}
         onClose={confirmed => {
           if (confirmed) {
             collectionService.deleteItem(id, { moveItemsUp: true });
           }
           if (onClose) onClose(confirmed ? 'ungroup' : 'cancel');
+          setIsOpen(false);
         }}
       />
     </>
