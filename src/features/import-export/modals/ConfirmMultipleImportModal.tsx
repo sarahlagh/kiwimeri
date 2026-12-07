@@ -10,6 +10,7 @@ import {
   InputCustomEvent,
   IonButton,
   IonButtons,
+  IonContent,
   IonFooter,
   IonHeader,
   IonIcon,
@@ -272,65 +273,63 @@ const ConfirmMultipleImportModal = ({
           </>
         )}
       </IonList>
+      <IonContent>
+        <IonList id="preview-list">
+          {!disableConfirm &&
+            newFirstLevel.map(item => {
+              const color =
+                'status' in item
+                  ? item.status === 'new'
+                    ? 'secondary'
+                    : 'warning'
+                  : '';
+              return (
+                <IonItem key={item.id}>
+                  <IonIcon
+                    slot="start"
+                    className="slim"
+                    color={color}
+                    aria-description={ariaDescLabels.get(i18n, item.type)}
+                    icon={APPICONS_PER_TYPE.get(item.type)}
+                  />
+                  <IonLabel color={color}>{item.title}</IonLabel>
+                  {'status' in item && (
+                    <IonLabel slot="end" color={color}>
+                      ({getStatusLabel(item.status)})
+                    </IonLabel>
+                  )}
+                </IonItem>
+              );
+            })}
 
-      <IonList
-        style={{ maxHeight: '400px', overflowY: 'auto' }}
-        id="preview-list"
-      >
-        {!disableConfirm &&
-          newFirstLevel.map(item => {
-            const color =
-              'status' in item
-                ? item.status === 'new'
-                  ? 'secondary'
-                  : 'warning'
-                : '';
-            return (
-              <IonItem key={item.id}>
-                <IonIcon
+          {disableConfirm &&
+            params.zipData.errors.map(e => (
+              <IonItem key={`${e.family}${e.path}`} lines={'none'}>
+                <IonItem
+                  className="inner-item-slim"
+                  style={{ minWidth: 120 }}
                   slot="start"
-                  className="slim"
-                  color={color}
-                  aria-description={ariaDescLabels.get(i18n, item.type)}
-                  icon={APPICONS_PER_TYPE.get(item.type)}
-                />
-                <IonLabel color={color}>{item.title}</IonLabel>
-                {'status' in item && (
-                  <IonLabel slot="end" color={color}>
-                    ({getStatusLabel(item.status)})
-                  </IonLabel>
-                )}
-              </IonItem>
-            );
-          })}
-
-        {disableConfirm &&
-          params.zipData.errors.map(e => (
-            <IonItem key={`${e.family}${e.path}`} lines={'none'}>
-              <IonItem
-                className="inner-item-slim"
-                style={{ minWidth: 120 }}
-                slot="start"
-                lines={'none'}
-              >
-                <IonIcon
-                  className="slim"
-                  icon={APPICONS.info}
-                  color="warning"
-                  slot="start"
-                ></IonIcon>
-                <IonLabel color="warning">{getErrorLabel(e)}</IonLabel>
-              </IonItem>
-              {/* <IonIcon
+                  lines={'none'}
+                >
+                  <IonIcon
+                    className="slim"
+                    icon={APPICONS.info}
+                    color="warning"
+                    slot="start"
+                  ></IonIcon>
+                  <IonLabel color="warning">{getErrorLabel(e)}</IonLabel>
+                </IonItem>
+                {/* <IonIcon
                 icon={APPICONS.info}
                 color="warning"
                 slot="start"
               ></IonIcon>
               <IonLabel color="warning">{getErrorLabel(e)}</IonLabel> */}
-              <IonLabel>{e.path}</IonLabel>
-            </IonItem>
-          ))}
-      </IonList>
+                <IonLabel>{e.path}</IonLabel>
+              </IonItem>
+            ))}
+        </IonList>
+      </IonContent>
 
       <IonFooter>
         <IonToolbar>

@@ -27,7 +27,7 @@ msgstr "{v} minutes"
 msgid "{wordCount} words"
 msgstr "{wordCount} words"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:32
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:33
 msgid "a document"
 msgstr "a document"
 
@@ -35,15 +35,15 @@ msgstr "a document"
 msgid "A document has pending changes"
 msgstr "A document has pending changes"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:33
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:34
 msgid "a folder"
 msgstr "a folder"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:34
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:35
 msgid "a notebook"
 msgstr "a notebook"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:239
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:240
 msgid "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 msgstr "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 
@@ -95,7 +95,7 @@ msgstr "AO3"
 msgid "AO3 Viewer"
 msgstr "AO3 Viewer"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:164
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:165
 msgid "Archive is empty"
 msgstr "Archive is empty"
 
@@ -118,7 +118,7 @@ msgstr "cancel"
 #: src/features/import-export/buttons/ExportItemsButton.tsx:103
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:57
 #: src/features/import-export/modals/ConfirmFileImportModal.tsx:75
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:339
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:338
 #: src/shared/modals/AreYouSureAlert.tsx:31
 msgid "Cancel"
 msgstr "Cancel"
@@ -191,7 +191,7 @@ msgstr "Configure where to synchronize your collection"
 #: src/features/import-export/buttons/ExportItemsButton.tsx:110
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:64
 #: src/features/import-export/modals/ConfirmFileImportModal.tsx:78
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:345
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:344
 #: src/shared/modals/AreYouSureAlert.tsx:39
 msgid "Confirm"
 msgstr "Confirm"
@@ -293,7 +293,7 @@ msgstr "Dismiss"
 msgid "Display options for the currently selected notebook. They can still be overriden per folder."
 msgstr "Display options for the currently selected notebook. They can still be overriden per folder."
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:182
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:183
 msgid "Do you want to import your content inside a new folder?"
 msgstr "Do you want to import your content inside a new folder?"
 
@@ -342,7 +342,7 @@ msgstr "Enter your username"
 msgid "Error writing to file"
 msgstr "Error writing to file"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:174
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:175
 msgid "Errors have been detected on the following files:"
 msgstr "Errors have been detected on the following files:"
 
@@ -401,11 +401,11 @@ msgstr "History save time (min)"
 msgid "Home"
 msgstr "Home"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:120
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:121
 msgid "Import {zipName}.zip in a new Notebook"
 msgstr "Import {zipName}.zip in a new Notebook"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:112
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:113
 msgid "Import {zipName}.zip in folder {parentName}"
 msgstr "Import {zipName}.zip in folder {parentName}"
 
@@ -429,7 +429,7 @@ msgstr "In descending order"
 msgid "Include metadata in zip"
 msgstr "Include metadata in zip"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:90
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:91
 msgid "Incorrect Metadata"
 msgstr "Incorrect Metadata"
 
@@ -551,11 +551,11 @@ msgstr "Max log history"
 msgid "Merge"
 msgstr "Merge"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:101
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:102
 msgid "merged"
 msgstr "merged"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:142
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:143
 msgid "Metadata found in the archive"
 msgstr "Metadata found in the archive"
 
@@ -576,7 +576,7 @@ msgstr "Native Storage"
 msgid "never"
 msgstr "never"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:101
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:102
 msgid "new"
 msgstr "new"
 
@@ -588,11 +588,11 @@ msgstr "New document"
 msgid "New folder"
 msgstr "New folder"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:207
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:208
 msgid "New folder name: "
 msgstr "New folder name: "
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:225
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:226
 msgid "New notebook name: "
 msgstr "New notebook name: "
 
@@ -625,7 +625,7 @@ msgstr "Not Found"
 msgid "Notebook Selection"
 msgstr "Notebook Selection"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:152
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:153
 msgid "Notebooks found in the archive, they will be converted to folders"
 msgstr "Notebooks found in the archive, they will be converted to folders"
 
@@ -658,7 +658,7 @@ msgstr "Options for the currently selected device. These options are local-only.
 msgid "Options for the currently selected space. Some can still be overriden per notebook and per folder."
 msgstr "Options for the currently selected space. Some can still be overriden per notebook and per folder."
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:93
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:94
 msgid "Parsing Error"
 msgstr "Parsing Error"
 
@@ -1013,7 +1013,7 @@ msgstr "Word Count (Max)"
 msgid "words"
 msgstr "words"
 
-#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:256
+#: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:257
 msgid "Would you like to merge the content of your archive with your existing collection? If yes, folders will be merged, and documents will be overwritten. If no, new items will be created."
 msgstr "Would you like to merge the content of your archive with your existing collection? If yes, folders will be merged, and documents will be overwritten. If no, new items will be created."
 
