@@ -1,10 +1,10 @@
 import { APPMSG } from '@/constants';
 import notebooksService from '@/domain/collection/notebooks.service';
+import useItemTitle from '@/shared/hooks/useItemTitle';
 import { onTitleChangeFn } from '@/shared/misc/onTitleChangeFn';
 import { useLingui } from '@lingui/react/macro';
 import { lazy, Suspense } from 'react';
 import { useCurrentFolder } from '../context/RouteContext';
-import useItemTitle from '../hooks/useItemTitle';
 import TemplateMainPage from './TemplateMainPage';
 
 const CollectionItemBrowserList = lazy(() =>

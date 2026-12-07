@@ -1,9 +1,9 @@
-import { useNetworkStatus } from '@/app/hooks/useNetworkStatus';
 import { APPICONS } from '@/constants';
 import {
   SyncDirection,
   syncService
 } from '@/domain/synchronization/sync.service';
+import { useNetworkStatus } from '@/shared/hooks/useNetworkStatus';
 import AreYouSureAlert from '@/shared/modals/AreYouSureAlert';
 import { IonButton, IonIcon } from '@ionic/react';
 import { useState } from 'react';
@@ -40,7 +40,6 @@ const SyncRemoteButton = ({
 }: SyncRemoteButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const networkStatus = useNetworkStatus();
-  // const trigger = `sync-${direction}-button-${remote}`;
   const onConfirm = async () => {
     if (onSyncStart) onSyncStart();
     const resp = await syncService.sync(direction, remote);

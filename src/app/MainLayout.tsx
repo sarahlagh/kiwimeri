@@ -1,8 +1,8 @@
+import useAppInfo from '@/app/hooks/useAppInfo';
 import { MAIN_CONTENT_ID } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { getNotificationColor } from '@/core/notifications/notifications';
 import { notifsSvc } from '@/core/notifications/notifications.service';
-import useAppInfo from '@/shared/hooks/useAppInfo';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import {

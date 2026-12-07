@@ -1,9 +1,9 @@
 import { GET_DOCUMENT_ROUTE, VERSION_ROUTE } from '@/app/routes';
 import { historyService } from '@/domain/history/history.service';
+import useItemTitle from '@/shared/hooks/useItemTitle';
 import { lazy, Suspense, useState } from 'react';
 import { Navigate } from 'react-router';
 import { useRouteContext } from '../context/RouteContext';
-import useItemTitle from '../hooks/useItemTitle';
 import NotFoundPage from './NotFoundPage';
 import TemplateCompactableSplitPage from './TemplateCompactableSplitPage';
 

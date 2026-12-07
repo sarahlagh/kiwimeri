@@ -1,4 +1,4 @@
-import Loading from '@/app/components/Loading';
+import Loading from '@/shared/components/Loading';
 import BottomSheet from '@/shared/containers/BottomSheet';
 import { lazy, Suspense } from 'react';
 

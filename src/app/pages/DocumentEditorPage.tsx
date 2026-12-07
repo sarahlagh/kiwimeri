@@ -1,10 +1,10 @@
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import { useCurrentNotebook } from '@/features/collection-notebooks-ui';
 import { DocumentEditorHandle } from '@/features/document-editor';
+import useItemTitle from '@/shared/hooks/useItemTitle';
 import { onTitleChangeFn } from '@/shared/misc/onTitleChangeFn';
 import { lazy, Suspense, useRef, useState } from 'react';
 import { useRouteContext } from '../context/RouteContext';
-import useItemTitle from '../hooks/useItemTitle';
 import TemplateCompactableSplitPage from './TemplateCompactableSplitPage';
 
 const DocumentEditor = lazy(() =>

@@ -37,7 +37,6 @@ import {
 import { useNavigate } from 'react-router';
 
 import { useSearchQuery } from '@/app/context/RouteContext';
-import useItemTitle from '@/app/hooks/useItemTitle';
 import {
   getChangedBlocks,
   OnChangePluginPayload,
@@ -45,6 +44,7 @@ import {
   RichTextEditorHandle,
   serializeSelection
 } from '@/features/rich-text-editor';
+import useItemTitle from '@/shared/hooks/useItemTitle';
 import { noop } from '@/shared/utils';
 import DocumentBottomSheet, { DocSheet } from './DocumentBottomSheet';
 import './DocumentEditor.scss';

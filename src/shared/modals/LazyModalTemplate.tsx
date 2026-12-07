@@ -1,4 +1,4 @@
-import Loading from '@/app/components/Loading';
+import Loading from '@/shared/components/Loading';
 import { ReactNode, Suspense } from 'react';
 
 export default function LazyModalTemplate({

@@ -1,6 +1,6 @@
 import { MAIN_CONTENT_ID } from '@/constants';
+import Loading from '@/shared/components/Loading';
 import { IonApp, IonPage } from '@ionic/react';
-import Loading from '../components/Loading';
 
 const LoadingApp = () => {
   return (
