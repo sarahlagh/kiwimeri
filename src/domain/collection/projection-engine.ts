@@ -2,6 +2,7 @@ import { ROOT_COLLECTION } from '@/constants';
 import { space, spaceDocContent } from '@/core/db/store';
 import { SpaceDocContentTables, SpaceTables } from '@/core/db/store-constants';
 import { setMetaField, TableOf } from '@/core/db/types';
+import { Sort } from '@/shared/misc/sort-filter/sort';
 import { getSortedRowIds } from '@/shared/misc/sort-filter/sort-utils';
 import { Id } from 'tinybase/with-schemas';
 import {
@@ -17,7 +18,6 @@ import {
 } from './collection';
 import {
   CollectionItemSettings,
-  CollectionItemSort,
   EffectiveSettings,
   SpaceSettings
 } from './collection-settings';
@@ -294,16 +294,16 @@ export class ProjectionEngine {
     );
   }
 
-  public __recalcSiblingsOrder(parentId: string, oldSort?: CollectionItemSort) {
-    const parentSort =
-      parentId === ROOT_COLLECTION
-        ? this.spaceDefaultSettings.sort
-        : this._nextProjection[parentId]?.effectiveSettings?.sort;
+  public __recalcSiblingsOrder<S extends string>(
+    parentId: string,
+    oldSort?: Sort<S>
+  ) {
+    const parentSort = this.getSort(parentId);
     if (parentSort?.by !== 'order') return;
     const siblings = this.$getDescendants(parentId);
     if (!siblings || siblings.size === 0) return;
     const now = Date.now();
-    const sorts = [parentSort];
+    const sorts: Sort<string>[] = [parentSort];
     if (oldSort) sorts.push(oldSort);
     getSortedRowIds(
       siblings,
@@ -318,6 +318,14 @@ export class ProjectionEngine {
         this.$setCell(tableId, rowId, 'order_meta', setMetaField(now));
       }
     });
+  }
+
+  private getSort(parentId: string) {
+    return parentId === ROOT_COLLECTION
+      ? this.spaceDefaultSettings.sort
+      : isDocument(this._nextCollection[parentId]?.type)
+        ? this._nextCollection[parentId]?.settings?.documentSort
+        : this._nextProjection[parentId]?.effectiveSettings?.sort;
   }
 
   public __setItemInitialOrder(rowId: string, row: CollectionItemRow) {

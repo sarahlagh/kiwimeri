@@ -1,12 +1,13 @@
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
+import { Sort } from '@/shared/misc/sort-filter/sort';
 import { AnyObject, Id } from 'tinybase/with-schemas';
 import {
   UserPreferenceRow,
   UserPreferenceValue
 } from '../user-preferences/user-preferences';
-import { isParent } from './collection';
-import { CollectionItemSort, EffectiveSettings } from './collection-settings';
+import { isDocument, isParent } from './collection';
+import { DocumentSettings, EffectiveSettings } from './collection-settings';
 import { ProjectionEngine, UserPrefTable } from './projection-engine';
 
 const settingsListeners: Id[] = [];
@@ -25,7 +26,7 @@ function recalcAllEffectiveSettings(rowId: Id, newCell: AnyObject) {
   projectionEngine.__backfillProjectedStates();
 }
 
-function recalcEffectiveSettingsForRow(rowId: Id, oldSort: CollectionItemSort) {
+function recalcSiblingsOrder(rowId: Id, oldSort?: Sort<string>) {
   const projectionEngine = new ProjectionEngine();
   projectionEngine.__recalcSiblingsOrder(rowId, oldSort);
 }
@@ -48,7 +49,37 @@ function addEffectiveSettingsListener() {
         }
         console.log('[settings] (sort:by) changed', type, rowId, sortBy);
         if (sortBy === 'order') {
-          recalcEffectiveSettingsForRow(rowId, oldSort);
+          recalcSiblingsOrder(rowId, oldSort);
+        }
+      },
+      true
+    )
+  );
+
+  // for documents only
+  settingsListeners.push(
+    space.addCellListener(
+      SpaceTables.Collection,
+      null,
+      'settings',
+      (_store, tableId, rowId, cellId, newCell, oldCell) => {
+        const type = space.getCell(C, rowId, 'type');
+        if (!isDocument({ type })) return;
+        if (!newCell) return;
+        const value = newCell as DocumentSettings;
+        const sortBy = value.documentSort?.by;
+        const oldSort = (oldCell as DocumentSettings)?.documentSort;
+        if (oldSort?.by === sortBy) {
+          return;
+        }
+        console.log(
+          '[settings] (documentSort:by) changed',
+          type,
+          rowId,
+          sortBy
+        );
+        if (sortBy === 'order') {
+          recalcSiblingsOrder(rowId, oldSort);
         }
       },
       true

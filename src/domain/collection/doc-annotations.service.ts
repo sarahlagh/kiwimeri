@@ -68,7 +68,7 @@ class DocumentAnnotationsService {
           content: note.content,
           content_meta: note.content_meta
         });
-        space.setRow(A, id, { ...note, parentId: docId });
+        projectionEngine.$setAnnotationRow(id, { ...note, parentId: docId });
       });
       if (projectionEngine.$hasAncetryPath(docId)) {
         // ^ why wouldn't it? in export / restoreJson, annots not yet deleted after a document soft delete
@@ -134,7 +134,7 @@ class DocumentAnnotationsService {
         // recacl for document must take into account annot index
         projectionEngine.__recalcDocumentLastActivityAt(docId);
         projectionEngine.__recalcAncestryLastActivityAt([parentId]);
-        projectionEngine.__recalcSiblingsOrder(parentId);
+        projectionEngine.__recalcSiblingsOrder(docId);
       }
     });
   }

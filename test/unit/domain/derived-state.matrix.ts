@@ -68,10 +68,13 @@ export function getLocalSpaceDataForDerivedStateMatrix() {
   });
   Object.keys(annotations).forEach(rowId => {
     result[rowId] = {
-      ...result[rowId],
       createdAt: annotations[rowId].createdAt,
       updatedAt: annotations[rowId].updatedAt
     };
+    if (annotations[rowId].order !== undefined) {
+      result[rowId].order = annotations[rowId].order;
+      result[rowId].order_meta = annotations[rowId].order_meta;
+    }
   });
   Object.keys(projectedState).forEach(rowId => {
     result[rowId] = {
@@ -1417,18 +1420,25 @@ const annotsScenarios: Scenario[] = [
       {
         const idx = notes.findIndex(d => d.id === 'annot3');
         const note = notes[idx];
-        note.order = 1;
+        note.order = 2000;
         note.order_meta = { _u: now };
       }
       {
         const idx = notes.findIndex(d => d.id === 'annot4');
         const note = notes[idx];
-        note.order = 0;
+        note.order = 1000;
         note.order_meta = { _u: now };
       }
       return { items, notes, updatedAt };
     },
-    expected: baseData
+    expected(bulk) {
+      const base = baseData(bulk) as any;
+      base['annot3'].order = 2000;
+      base['annot3'].order_meta = setMetaField(_ts(bulk, 1));
+      base['annot4'].order = 1000;
+      base['annot4'].order_meta = setMetaField(_ts(bulk, 1));
+      return base;
+    }
   },
   {
     description: 'delete note: was the newest in document',
@@ -2505,6 +2515,50 @@ const manualSortOrderingScenarios: Scenario[] = [
       base['doc9'].order_meta = setMetaField(_ts(bulk, 13));
       base['doc10'].order = 1000;
       base['doc10'].order_meta = setMetaField(_ts(bulk, 13));
+      return base;
+    }
+  },
+  {
+    description:
+      'should define order on sibling descendants when manual sort is set on document',
+    applyLocalData() {
+      const { items, notes } = initExtendedData();
+      collectionService.saveItems(items);
+      annotsService.saveNotes(notes);
+    },
+    singleOperation() {
+      vi.advanceTimersByTime(fakeTimersDelay);
+      settingsService.setDocumentSort('doc7', {
+        by: 'order',
+        descending: false
+      });
+    },
+    bulkOperation() {
+      const data = initExtendedData();
+      vi.advanceTimersByTime(fakeTimersDelay);
+      const now = Date.now();
+      const idx = data.items.findIndex(i => i.id === 'doc7');
+      const doc7 = data.items[idx];
+      doc7.settings = { documentSort: { by: 'order', descending: false } };
+      doc7.updatedAt = now;
+      doc7.settings_meta = setMetaField(now);
+      return data;
+    },
+    expected(bulk) {
+      const base = extendedData(bulk) as any;
+      base['N6'].lastActivityAt = _ts(bulk, 13);
+      base['fol4'].lastActivityAt = _ts(bulk, 13);
+      base['doc7'].updatedAt = _ts(bulk, 13);
+      base['doc7'].lastActivityAt = _ts(bulk, 13);
+      base['doc7'].effectiveSettings = {
+        sort: { by: 'lastActivityAt', descending: true },
+        statsEnabled: false,
+        documentSort: { by: 'order', descending: false }
+      };
+      base['annot3'].order = 1000;
+      base['annot3'].order_meta = setMetaField(_ts(bulk, 13));
+      base['annot4'].order = 2000;
+      base['annot4'].order_meta = setMetaField(_ts(bulk, 13));
       return base;
     }
   }
