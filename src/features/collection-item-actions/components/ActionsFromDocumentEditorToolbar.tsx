@@ -11,10 +11,10 @@ import { ExportItemsButton } from '@/features/import-export';
 import { SearchButton } from '@/features/search';
 import DebugFastWriteButton from '@/shared/buttons/DebugFastWriteButton';
 import { IonButton, IonButtons, IonIcon, IonToolbar } from '@ionic/react';
-import CloseDocumentButton from './buttons/CloseDocumentButton';
-import DeleteItemButton from './buttons/DeleteItemButton';
-import MoveFolderButton from './buttons/MoveFolderButton';
-import QuickGroupButton from './buttons/QuickGroupButton';
+import CloseDocumentButton from '../buttons/CloseDocumentButton';
+import DeleteItemButton from '../buttons/DeleteItemButton';
+import MoveFolderButton from '../buttons/MoveFolderButton';
+import QuickGroupButton from '../buttons/QuickGroupButton';
 
 export type ActionsFromDocumentEditorToolbarProps = {
   docId: string;
