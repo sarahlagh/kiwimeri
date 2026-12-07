@@ -23,19 +23,11 @@ async function migrateSpace(
   }
 
   if (between(runtimeCode, 400, 599)) {
-    console.log('[migration] 1 space migration to run: post-refacto migration');
-    const func1 = await import('./001-refacto-migrations');
-    func1.default(_store, _space);
-
-    console.log('[migration] 1 space migration to run: split content store');
-    const func2 = await import('./002-split-content-store');
-    func2.default(_space, _spaceDocContent, _spaceArchive);
-
     console.log(
-      '[migration] 1 space migration to run: backfill projected states'
+      '[migration] 1 space migration to run: post-refacto 0.5.0 migrations'
     );
-    const func = await import('./003-backfill-projected-states');
-    func.default(_space);
+    const func1 = await import('./001-all-050-migrations');
+    func1.default(_store, _space, _spaceDocContent, _spaceArchive);
   }
 }
 
