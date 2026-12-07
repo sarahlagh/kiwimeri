@@ -47,7 +47,7 @@ msgstr "a notebook"
 msgid "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 msgstr "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 
-#: src/features/notifications-ui/Notifications.tsx:133
+#: src/features/notifications-ui/components/Notifications.tsx:133
 msgid "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 msgstr "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 
@@ -161,7 +161,7 @@ msgid "Choose where to save your work"
 msgstr "Choose where to save your work"
 
 #: src/features/dev-tools/components/TasksCard.tsx:164
-#: src/features/notifications-ui/Notifications.tsx:165
+#: src/features/notifications-ui/components/Notifications.tsx:165
 msgid "close"
 msgstr "close"
 
@@ -243,7 +243,7 @@ msgstr "Default"
 msgid "Default sort field"
 msgstr "Default sort field"
 
-#: src/features/dev-tools/components/LogsCard.tsx:139
+#: src/features/dev-tools/components/LogsCard.tsx:134
 msgid "Delete All"
 msgstr "Delete All"
 
@@ -305,7 +305,7 @@ msgstr "Document grouped"
 msgid "Document History"
 msgstr "Document History"
 
-#: src/features/dev-tools/components/LogsCard.tsx:127
+#: src/features/dev-tools/components/LogsCard.tsx:122
 msgid "Download Logs"
 msgstr "Download Logs"
 
@@ -381,7 +381,7 @@ msgstr "go to current folder"
 msgid "Header {level}"
 msgstr "Header {level}"
 
-#: src/features/dev-tools/components/LogsCard.tsx:143
+#: src/features/dev-tools/components/LogsCard.tsx:138
 msgid "Hide Filters"
 msgstr "Hide Filters"
 
@@ -531,11 +531,11 @@ msgstr "Manually backup or restore your app settings"
 msgid "Manually backup or restore your collection in the format of your choice"
 msgstr "Manually backup or restore your collection in the format of your choice"
 
-#: src/features/notifications-ui/Notifications.tsx:106
+#: src/features/notifications-ui/components/Notifications.tsx:106
 msgid "Mark read"
 msgstr "Mark read"
 
-#: src/features/notifications-ui/Notifications.tsx:116
+#: src/features/notifications-ui/components/Notifications.tsx:116
 msgid "Mark unread"
 msgstr "Mark unread"
 
@@ -572,7 +572,7 @@ msgstr "Name your new profile"
 msgid "Native Storage"
 msgstr "Native Storage"
 
-#: src/features/notifications-ui/Notifications.tsx:63
+#: src/features/notifications-ui/components/Notifications.tsx:63
 msgid "never"
 msgstr "never"
 
@@ -613,7 +613,7 @@ msgid "No tag yet"
 msgstr "No tag yet"
 
 #: src/features/dev-tools/components/TasksCard.tsx:47
-#: src/features/notifications-ui/Notifications.tsx:64
+#: src/features/notifications-ui/components/Notifications.tsx:64
 msgid "none"
 msgstr "none"
 
@@ -646,7 +646,7 @@ msgstr "Number of versions"
 msgid "ok"
 msgstr "ok"
 
-#: src/features/notifications-ui/Notifications.tsx:139
+#: src/features/notifications-ui/components/Notifications.tsx:139
 msgid "Open document"
 msgstr "Open document"
 
@@ -807,11 +807,11 @@ msgid "Settings"
 msgstr "Settings"
 
 #: src/features/dev-tools/components/TasksCard.tsx:145
-#: src/features/notifications-ui/Notifications.tsx:94
+#: src/features/notifications-ui/components/Notifications.tsx:94
 msgid "Show details"
 msgstr "Show details"
 
-#: src/features/dev-tools/components/LogsCard.tsx:145
+#: src/features/dev-tools/components/LogsCard.tsx:140
 msgid "Show Filters"
 msgstr "Show Filters"
 

@@ -79,20 +79,15 @@ const LogsCard = () => {
         <IonList style={{ maxHeight: '400px', overflowY: 'auto' }}>
           {logs.map((log, i) => {
             const color = getColor(log.longLevelName);
-            if (i === logs.length - 1) {
-              return (
-                <IonText color={color} key={log.id} ref={lastLogRef}>
-                  <p>
-                    {dateToStr('time', log.ts)} &nbsp;
-                    {log.message}
-                  </p>
-                </IonText>
-              );
-            }
             return (
-              <IonText color={color} key={log.id}>
+              <IonText
+                style={{ textWrap: 'nowrap' }}
+                color={color}
+                key={log.id}
+                ref={i === logs.length - 1 ? lastLogRef : null}
+              >
                 <p>
-                  {dateToStr('time', log.ts)} &nbsp;
+                  {dateToStr('iso', log.ts)} &nbsp;
                   {log.message}
                 </p>
               </IonText>
