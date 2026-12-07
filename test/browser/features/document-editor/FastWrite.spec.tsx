@@ -2,7 +2,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 
-import fetchNotificationsQuery from '@/app/queries/fetchNotificationsQuery';
 import { appConfig } from '@/config';
 import { DEFAULT_NOTEBOOK_ID } from '@/constants';
 import { space } from '@/core/db/store';
@@ -19,6 +18,7 @@ import { ActionsFromDocumentEditorToolbar } from '@/features/collection-item-act
 import '@/features/collection-notes-ui/components/NotesBrowser.scss';
 import { DocumentEditor } from '@/features/document-editor';
 import { DocumentEditorHandle } from '@/features/document-editor/components/DocumentEditor';
+import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import { expectLexicalStatesToBeEqual } from '@@/_setup/test.utils';
 import { $createTextNode, $getEditor, $getRoot, ElementNode } from 'lexical';
 import React from 'react';

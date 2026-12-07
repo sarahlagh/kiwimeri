@@ -1,5 +1,5 @@
-import fetchNotificationsQuery from '@/app/queries/fetchNotificationsQuery';
 import { notifsSvc } from '@/core/notifications/notifications.service';
+import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 
 describe('app notifications', () => {
   beforeEach(() => {

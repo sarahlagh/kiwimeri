@@ -18,6 +18,7 @@ import { deviceSettings } from '@/domain/device-settings/device-settings.service
 import { NotebookSwitcher } from '@/features/collection-notebooks-ui';
 import CatchClickLabel from '@/shared/components/CatchClickLabel';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
+import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import {
   IonButton,
   IonButtons,
@@ -33,7 +34,6 @@ import {
 import { useLingui } from '@lingui/react/macro';
 import { useMemo } from 'react';
 import { useCurrentRoute } from '../context/RouteContext';
-import fetchNotificationsQuery from '../queries/fetchNotificationsQuery';
 
 interface AppPage {
   key: string;
@@ -49,7 +49,9 @@ const MainMenuList = () => {
   const route = useCurrentRoute();
   const theme = useDeviceSetting('theme');
   const showDevTools = useShowDevTools();
-  const notifications = useQueryResults(fetchNotificationsQuery);
+  const notifications = useQueryResults(fetchNotificationsQuery).filter(
+    n => n.ackAt === undefined
+  );
   const isCollectionRouteActive = isCollectionRoute(route);
 
   function isActive(appPage: AppPage) {

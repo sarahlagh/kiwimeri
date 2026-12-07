@@ -4,7 +4,7 @@ import { getNotificationColor } from '@/core/notifications/notifications';
 import { notifsSvc } from '@/core/notifications/notifications.service';
 import useAppInfo from '@/shared/hooks/useAppInfo';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
-import useGenericQueryInstance from '@/shared/hooks/useGenericQueryInstance';
+import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import {
   IonHeader,
   IonIcon,
@@ -13,21 +13,19 @@ import {
   IonToolbar
 } from '@ionic/react';
 import { useEffect } from 'react';
+import fetchNotificationsQuery from '../shared/queries/fetchNotificationsQuery';
 import AppRouterOutlet from './AppRouterOutlet';
 import MainMenuList from './components/MainMenuList';
 import { useToastContext } from './context/ToastContext';
-import fetchNotificationsQuery from './queries/fetchNotificationsQuery';
 
 const MainLayout = () => {
   const appName = useAppInfo();
   const theme = useDeviceSetting('theme');
   const { setPersistentToast } = useToastContext();
-  const notifQuery = useGenericQueryInstance(
-    'MainLayout',
-    fetchNotificationsQuery,
-    { all: false }
+  useLoadQuery(fetchNotificationsQuery, { all: true });
+  const notifications = useQueryResults(fetchNotificationsQuery).filter(
+    n => n.ackAt === undefined
   );
-  const notifications = useQueryResults(notifQuery);
 
   useEffect(() => {
     document.documentElement.classList.toggle(
@@ -35,10 +33,6 @@ const MainLayout = () => {
       theme === 'dark'
     );
   }, [theme]);
-
-  useEffect(() => {
-    fetchNotificationsQuery.initQuery({ all: true });
-  }, []);
 
   useEffect(() => {
     if (notifications.length > 0) {

@@ -1,4 +1,3 @@
-import fetchNotificationsQuery from '@/app/queries/fetchNotificationsQuery';
 import { DEFAULT_NOTEBOOK_ID } from '@/constants';
 import { store } from '@/core/db/store';
 import { SpaceTables, StoreTables } from '@/core/db/store-constants';
@@ -8,6 +7,7 @@ import collectionService from '@/domain/collection/collection.service';
 import { annotsService } from '@/domain/collection/doc-annotations.service';
 import { Notifications } from '@/features/notifications-ui';
 import { dateToStr } from '@/shared/misc/date-utils';
+import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { render, RenderResult } from 'vitest-browser-react';
 import { TestingProvider } from '../../TestingProvider';

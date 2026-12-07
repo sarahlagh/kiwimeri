@@ -1,4 +1,3 @@
-import fetchNotificationsQuery from '@/app/queries/fetchNotificationsQuery';
 import { GET_UNKNOWN_ITEM_ROUTE } from '@/app/routes';
 import { APPICONS } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
@@ -13,6 +12,7 @@ import { CollectionItemType } from '@/domain/collection/collection';
 import { annotsService } from '@/domain/collection/doc-annotations.service';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { dateToStr } from '@/shared/misc/date-utils';
+import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import {
   IonAlert,
   IonButton,

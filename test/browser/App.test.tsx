@@ -1,6 +1,6 @@
 import App from '@/App';
-import fetchNotificationsQuery from '@/app/queries/fetchNotificationsQuery';
 import { notifsSvc } from '@/core/notifications/notifications.service';
+import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 
