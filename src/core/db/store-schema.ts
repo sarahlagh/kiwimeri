@@ -24,6 +24,7 @@ import { NoValuesSchema, ValueSchema } from 'tinybase/with-schemas';
 import { logsSchema } from '../logs/logs';
 import { notificationsSchema } from '../notifications/notifications';
 import { tasksSchema } from '../tasks/tasks';
+import { migrationsSchema } from './migrations/migrations';
 import {
   SpaceArchiveTables,
   SpaceDocContentTables,
@@ -43,7 +44,8 @@ export const storeTablesSchema = {
     createdAt: { type: 'number', required: true }
   },
   logs: logsSchema,
-  notifications: notificationsSchema
+  notifications: notificationsSchema,
+  migrations: migrationsSchema
 } as const satisfies Record<StoreTables, SingleTableSchema>;
 
 export const spaceTablesSchema = {

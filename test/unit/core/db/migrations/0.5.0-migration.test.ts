@@ -100,6 +100,7 @@ describe('0.5.0 migration', () => {
       spaceArchiveMigrationFilename(toVersion),
       spaceArchiveContent
     );
+    delete storeContent[0].migrations;
     await generateExpectedFile(storeMigrationFilename(toVersion), storeContent);
     await generateExpectedFile(
       spaceDocContentMigrationFilename(toVersion),
@@ -132,6 +133,7 @@ describe('0.5.0 migration', () => {
     const expectedStoreContent = await getFileContent(
       storeMigrationFilename(toVersion)
     );
+    delete storeContent[0].migrations;
     expect(storeContent).toEqual(expectedStoreContent);
 
     const expectedSpaceArchiveContent = await getFileContent(
@@ -157,6 +159,7 @@ describe('0.5.0 migration', () => {
       spaceDocContent,
       fromVersion
     );
+    delete storeContent2[0].migrations;
     expect(spaceContent2).toEqual(expectedSpaceContent);
     expect(storeContent2).toEqual(expectedStoreContent);
     expect(spaceDocContent2).toEqual(expectedSpaceDocContentContent);
@@ -191,6 +194,7 @@ describe('0.5.0 migration', () => {
     const expectedStoreContent = await getFileContent(
       storeMigrationFilename(toVersion)
     );
+    delete storeContent[0].migrations;
     expect(storeContent).toEqual(expectedStoreContent);
 
     const expectedSpaceArchiveContent = await getFileContent(
@@ -216,6 +220,7 @@ describe('0.5.0 migration', () => {
       spaceDocContent,
       fromVersion
     );
+    delete storeContent2[0].migrations;
     expect(spaceContent2).toEqual(expectedSpaceContent);
     expect(storeContent2).toEqual(expectedStoreContent);
     expect(spaceDocContent2).toEqual(expectedSpaceDocContentContent);

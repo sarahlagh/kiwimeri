@@ -1,7 +1,8 @@
 export enum StoreTables {
   Profiles = 'profiles',
   Logs = 'logs',
-  Notifications = 'notifications'
+  Notifications = 'notifications',
+  Migrations = 'migrations'
 }
 export const NATIVE_STORE_EXCLUDE = [StoreTables.Logs];
 
