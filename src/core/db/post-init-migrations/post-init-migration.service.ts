@@ -1,6 +1,7 @@
 import { appConfig } from '@/config';
 import { SpaceType, StoreType } from '@/core/db/store-schema';
 import { callDerivedTablesListeners } from '@/domain/collection/derived-tables-listeners';
+import { ProjectionEngine } from '@/domain/collection/projection-engine';
 import { Store } from 'tinybase/with-schemas';
 import { between, getVersionCode } from '../migrations/migration-utils';
 import { spaceDocContent } from '../store';
@@ -53,6 +54,14 @@ class PostInitMigrationService {
       if (space.getValue('globalZoom') < 50) {
         space.delValue('globalZoom');
       }
+    }
+
+    if (between(to, 400, 599)) {
+      console.log('[space] 1 migration to run: recalc orders');
+      const projectionEngine = new ProjectionEngine();
+      space.transaction(() => {
+        projectionEngine.__backfillProjectedStates();
+      });
     }
   }
 }
