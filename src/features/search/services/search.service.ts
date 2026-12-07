@@ -18,7 +18,7 @@ const PREVIEW_AFTER = 50;
 class CollectionContentSearchService {
   private buildRegex(searchText: string, searchOptions: SearchOptions) {
     const regexFlags = searchOptions.caseSensitive === true ? 'g' : 'gi';
-    return new RegExp(searchText, regexFlags);
+    return new RegExp(RegExp.escape(searchText), regexFlags);
   }
 
   public acceptsSearchText(searchText?: string | null) {

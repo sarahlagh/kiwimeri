@@ -8,7 +8,7 @@ const LB = ' '; // replace line breaks by space for searching
 class CollectionLexicalSearchService {
   private buildRegex(searchText: string, searchOptions: SearchOptions) {
     const regexFlags = searchOptions.caseSensitive === true ? 'g' : 'gi';
-    return new RegExp(searchText, regexFlags);
+    return new RegExp(RegExp.escape(searchText), regexFlags);
   }
 
   public searchEditorState(
