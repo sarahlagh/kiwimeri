@@ -1,3 +1,4 @@
+import { appConfig } from '@/config';
 import { SID } from '@/core/db/store-constants';
 import { SpaceValue } from '@/core/db/store-schema';
 import { AnySerializableData, SerializableData } from '@/core/db/types';
@@ -50,6 +51,13 @@ const ConfigCard = () => {
       type: 'number',
       label: t`Max log history`,
       min: 0
+    });
+  }
+  if (appConfig.DEV_ENABLE_LEXICAL_DEBUG_TREE) {
+    rows.push({
+      key: 'enableLexicalDebugTree',
+      type: 'boolean',
+      label: t`Enable lexical debug tree`
     });
   }
 

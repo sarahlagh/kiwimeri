@@ -98,7 +98,8 @@ export const spaceValuesSchema = {
   rememberLastRoute: { type: 'boolean', default: true },
   resumeLastSelection: { type: 'boolean', default: true },
   enableFastWrite: { type: 'boolean', default: false },
-  fastWriteMode: { enum: fastWriteModeValues, default: 'watch' }
+  fastWriteMode: { enum: fastWriteModeValues, default: 'watch' },
+  enableLexicalDebugTree: { type: 'boolean', default: false }
 } as const satisfies Record<string, ValueSchema>;
 
 // types

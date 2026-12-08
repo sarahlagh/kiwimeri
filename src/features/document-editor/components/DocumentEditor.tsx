@@ -1,5 +1,4 @@
 import { GET_DOCUMENT_ROUTE } from '@/app/routes';
-import { appConfig } from '@/config';
 import { APPICONS } from '@/constants';
 import { SpaceTables } from '@/core/db/store-constants';
 import { schedule } from '@/core/tasks/scheduler.service';
@@ -141,7 +140,8 @@ const DocumentEditor = (props: DocumentEditorProps) => {
       initialState: collectionService.getDocumentContent(docId),
       resumeState: resumeService.getDocumentResumeState(docId),
       resumeLastSelection: deviceSettings.get('resumeLastSelection'),
-      initialZoom: deviceSettings.get('globalZoom')
+      initialZoom: deviceSettings.get('globalZoom'),
+      enableLexicalDebugTree: deviceSettings.get('enableLexicalDebugTree')
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [docId, key]
@@ -227,7 +227,7 @@ const DocumentEditor = (props: DocumentEditorProps) => {
           initialSelection={initialValueBag.resumeState?.lastSelection || null}
           enableHistory={true}
           enableToolbar={!showActions && !toggleSearch}
-          enableDebugTree={appConfig.DEV_ENABLE_LEXICAL_DEBUG_TREE}
+          enableDebugTree={initialValueBag.enableLexicalDebugTree}
           searchText={toggleSearch ? searchText : undefined}
           ignoreSelectionChange={false}
           resumeLastSelection={initialValueBag.resumeLastSelection}
