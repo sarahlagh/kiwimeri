@@ -8,7 +8,7 @@
     "typescript 7 blocked by eslint, cf https://github.com/typescript-eslint/typescript-eslint/issues/10940"
   ],
   "scripts": {
-    "dev": "concurrently \"docker compose up nginx -d\" \"lingui extract --watch\" \"ionic serve\"",
+    "dev": "concurrently \"docker compose up nginx -d\" \"lingui extract --watch\" \"ionic serve --no-open\"",
     "start-dev-proxy": "docker compose up nginx -d",
     "typecheck": "tsc --noEmit",
     "build": "tsc && vite build",
