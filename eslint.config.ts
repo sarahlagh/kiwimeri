@@ -20,7 +20,7 @@ export default defineConfig([
       tseslint.configs.recommended,
       eslintReact.configs['recommended-typescript'],
       pluginLingui.configs['flat/recommended'],
-      reactHooks.configs.flat['recommended']
+      reactHooks.configs.flat['recommended-latest']
     ],
 
     languageOptions: {

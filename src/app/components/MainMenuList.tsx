@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import useShowDevTools from '@/app/hooks/useShowDevTools';
 import {
   DEV_TOOLS_ROUTE,
-  GET_ITEM_ROUTE,
+  INIT_ROUTE,
   isCollectionRoute,
   NOTIFICATIONS_ROUTE,
   SETTINGS_ROUTE,
@@ -13,7 +13,6 @@ import {
 import { appConfig } from '@/config';
 import { APPICONS } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
-import { resumeService } from '@/domain/collection/resume-state.service';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import { NotebookSwitcher } from '@/features/collection-notebooks-ui';
 import CatchClickLabel from '@/shared/components/CatchClickLabel';
@@ -69,10 +68,7 @@ const MainMenuList = () => {
       {
         key: 'collection',
         title: t`Collection`,
-        url: GET_ITEM_ROUTE(
-          `${resumeService.getNotebookResumeState()?.lastFolder}`,
-          `${resumeService.getNotebookResumeState()?.lastDocument}`
-        ),
+        url: INIT_ROUTE,
         icon: APPICONS.collectionPage,
         isActive: () => isCollectionRouteActive
       },

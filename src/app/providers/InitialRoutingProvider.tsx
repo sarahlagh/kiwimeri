@@ -18,7 +18,12 @@ type InitialRoutingProviderProps = {
   readonly children?: ReactNode;
 };
 
+// disables react-compiler here
+// component relies on calling tinybase without hooks (resumeService.getNotebookResumeState(), itemExists...)
+// seems like it messes up the navigation
 const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
+  'use no memo';
+
   const location = useLocation();
   const notebook = useCurrentNotebook();
   const rememberLastRoute = useDeviceSetting('rememberLastRoute');
@@ -47,34 +52,35 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   }, [route, folder, document]);
 
   if (route === INIT_ROUTE) {
+    let target = GET_FOLDER_ROUTE(notebook);
     if (rememberLastRoute) {
       const state = resumeService.getNotebookResumeState(notebook);
       const document = state?.lastDocument;
       const folder = state?.lastFolder || notebook;
 
       if (document && collectionService.itemExists(document)) {
-        return <Navigate to={GET_DOCUMENT_ROUTE(folder, document)} />;
+        target = GET_DOCUMENT_ROUTE(folder, document);
+      } else if (folder && collectionService.itemExists(folder)) {
+        target = GET_FOLDER_ROUTE(folder);
       }
-      if (folder && collectionService.itemExists(folder)) {
-        return <Navigate to={GET_FOLDER_ROUTE(folder)} />;
-      }
+      console.debug('[IRP] restoring last route', target);
     }
-    return <Navigate to={GET_FOLDER_ROUTE(notebook)} />;
+    return <Navigate to={target} replace />;
   }
   if (isCollectionRoute(route)) {
     // if no folder, or if folder but doesn't exist
     if (!folder || !collectionService.itemExists(folder)) {
       if (collectionService.itemExists(notebook)) {
-        return <Navigate to={GET_FOLDER_ROUTE(notebook)} />;
+        return <Navigate to={GET_FOLDER_ROUTE(notebook)} replace />;
       }
       // current notebook doesn't exist, fallback to first
       const notebookId =
         notebooksService.getNotebooks()[0]?.id || ROOT_COLLECTION;
-      return <Navigate to={GET_FOLDER_ROUTE(notebookId)} />;
+      return <Navigate to={GET_FOLDER_ROUTE(notebookId)} replace />;
     }
     // if document but doesn't exist
     if (document && !collectionService.itemExists(document)) {
-      return <Navigate to={GET_FOLDER_ROUTE(folder)} />;
+      return <Navigate to={GET_FOLDER_ROUTE(folder)} replace />;
     }
   }
   return <RouteContext value={routeContext}>{children}</RouteContext>;
