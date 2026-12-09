@@ -89,21 +89,17 @@ export default function ReloadPlugin(data: ReloadPluginProps) {
       if (!data.resumeLastSelection) return;
       requestAnimationFrame(() => {
         if (cancelled) return;
-        try {
-          editor.update(
-            () => {
-              const selection = $deserializeSelection(data.initialSelection);
-              if (!selection) return;
-              $setSelection(selection);
-            },
-            {
-              tag: [SELECTION_CHANGE_TAG, RELOAD_TAG],
-              discrete: true
-            }
-          );
-        } catch (e) {
-          console.warn('unable to set selection', e);
-        }
+        editor.update(
+          () => {
+            const selection = $deserializeSelection(data.initialSelection);
+            if (!selection) return;
+            $setSelection(selection);
+          },
+          {
+            tag: [SELECTION_CHANGE_TAG, RELOAD_TAG],
+            discrete: true
+          }
+        );
       });
     });
 

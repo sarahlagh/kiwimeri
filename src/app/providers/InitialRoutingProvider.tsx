@@ -63,7 +63,6 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
       } else if (folder && collectionService.itemExists(folder)) {
         target = GET_FOLDER_ROUTE(folder);
       }
-      console.debug('[IRP] restoring last route', target);
     }
     return <Navigate to={target} replace />;
   }

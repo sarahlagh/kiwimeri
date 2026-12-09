@@ -48,5 +48,11 @@ export const appExtension = defineExtension({
   ],
   name: '@kiwimeri/rich-text',
   namespace: 'react-rich',
-  theme: Theme
+  theme: Theme,
+  onError(error) {
+    console.error('[lexical] caught error', error);
+  },
+  onWarn(error) {
+    console.warn('[lexical] caught warning', error);
+  }
 });
