@@ -295,6 +295,7 @@
     "showDevTools": false,
     "internalProxy": "http://localhost:8888",
     "enableFastWrite": false,
-    "fastWriteMode": "watch"
+    "fastWriteMode": "watch",
+    "enableLexicalDebugTree": false
   }
 ]
