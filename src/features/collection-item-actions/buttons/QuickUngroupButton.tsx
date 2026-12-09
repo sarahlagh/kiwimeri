@@ -30,6 +30,7 @@ const QuickUngroupButton = ({ id, type, onClose }: QuickUngroupButtonProps) => {
         message={t`This will delete this folder and move all its items to the current one.`}
         onClose={confirmed => {
           if (confirmed) {
+            console.log('will ungroup folder', id);
             collectionService.deleteItem(id, { moveItemsUp: true });
           }
           if (onClose) onClose(confirmed ? 'ungroup' : 'cancel');

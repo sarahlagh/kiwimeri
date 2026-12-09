@@ -143,7 +143,7 @@ class ImportService {
       const content = strFromU8(unzipped[itemKey]);
       const { doc, errors: parseErrors } = this.parseNonLexicalContent(content);
       if (parseErrors?.length || 0 > 0) {
-        console.error(parseErrors);
+        console.error('[import]', parseErrors);
         errors.push({
           family: 'parse_error',
           path: itemKey
@@ -152,7 +152,7 @@ class ImportService {
       }
       collectionService.setUnsavedItemLexicalContent(item, doc!);
     } catch (e) {
-      console.error(e);
+      console.error('[import]', e);
       errors.push({
         family: 'parse_error',
         path: itemKey
@@ -209,7 +209,7 @@ class ImportService {
         });
       }
     } catch (e) {
-      console.error(e);
+      console.error('[import]', e);
       errors.push({
         family: 'parse_error',
         path: itemKey
@@ -332,7 +332,7 @@ class ImportService {
       const parentPath = names.join('/') + (names.length > 0 ? '/' : '');
 
       const closestParent = items.get(parentPath)?.id || this.zipRoot;
-      console.debug(itemKey);
+      console.debug('[import]', itemKey);
 
       const item = this.createObj(
         isDirectoryInZip,
@@ -410,7 +410,7 @@ class ImportService {
       finalItems.find(i => i.type === CollectionItemType.notebook) !==
       undefined;
 
-    console.debug('errors', errors);
+    console.debug('[import] errors', errors);
     return {
       zipName: finalZipName,
       items: finalItems,

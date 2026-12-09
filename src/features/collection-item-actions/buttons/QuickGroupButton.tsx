@@ -25,6 +25,7 @@ const QuickGroupButton = ({ id, type, onClose }: QuickGroupButtonProps) => {
     <IonButton
       fill="clear"
       onClick={() => {
+        console.log('will group document', id);
         // create folder and put current doc in it
         const folder = resumeService.getCurrentFolder();
         const title = collectionService.getItemTitle(id);

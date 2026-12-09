@@ -84,13 +84,15 @@ const GenericImportFileButton = ({
         return promise
           .then(resp => {
             if (resp.confirm === true) {
+              console.log('[import] selected file imported', file.name);
               setToast(successMessage, 'success');
             } else if (resp.reason === ImportFileRejectReason.NotSupported) {
+              console.log('[import] selected file is unsupported', file.name);
               setToast(notSupportedMessage, 'warning');
             }
           })
           .catch(async e => {
-            console.error(e);
+            console.error('[import] unable to read selected file', e);
             if (onError) {
               await onError(e);
             }
@@ -99,6 +101,7 @@ const GenericImportFileButton = ({
       };
 
       readFileBlob(file).then(async content => {
+        console.log('[import] reading selected file...', file.name);
         if (onContentRead) {
           await readContent(onContentRead(content, file));
         } else if (onContentReadAsString) {
