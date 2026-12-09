@@ -49,7 +49,6 @@ export class StatsSynchronizer extends CloudStorageSynchronizer {
     config?: AnyData | null;
   }> {
     const resp = await this.cloudFS.connect();
-    console.debug('[stats][connect]', resp);
     if (resp.replicaState.connected) {
       this.storeReplicaStateInfo(this.remoteId, resp.replicaState, COL);
     }

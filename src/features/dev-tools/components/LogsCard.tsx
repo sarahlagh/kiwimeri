@@ -87,7 +87,7 @@ const LogsCard = () => {
                 ref={i === logs.length - 1 ? lastLogRef : null}
               >
                 <p>
-                  {dateToStr('iso', log.ts)} &nbsp;
+                  {dateToStr('datetime-ms', log.ts)} &nbsp;
                   {log.message}
                 </p>
               </IonText>

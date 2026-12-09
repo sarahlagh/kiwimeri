@@ -174,7 +174,7 @@ class AppLogService {
 
   public printLogs(logs: AppLogResult[]) {
     return logs
-      .map(l => `${l.level} ${dateToStr('datetime', l.ts)} ${l.message}`)
+      .map(l => `${l.level} ${dateToStr('datetime-ms', l.ts)} ${l.message}`)
       .join('\n');
   }
 }

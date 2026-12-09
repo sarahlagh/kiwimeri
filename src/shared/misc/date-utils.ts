@@ -49,7 +49,14 @@ const formatDatetimePrintable = (date: Date, timeZone = 'Europe/Paris') => {
 
 export const dateLocale = 'fr-FR'; // TODO config
 export const dateToStr = (
-  format: 'time' | 'date' | 'date-printable' | 'datetime' | 'iso' | 'relative',
+  format:
+    | 'time'
+    | 'date'
+    | 'date-printable'
+    | 'datetime'
+    | 'datetime-ms'
+    | 'iso'
+    | 'relative',
   ts?: number,
   locale = dateLocale
 ) => {
@@ -65,6 +72,8 @@ export const dateToStr = (
       return date.toLocaleString(locale);
     case 'iso':
       return formatDatetimePrintable(date);
+    case 'datetime-ms':
+      return `${date.toLocaleString(locale)}:${date.getMilliseconds()}`;
     case 'relative':
       return date.toLocaleString(locale) + formatRelative(date);
   }
