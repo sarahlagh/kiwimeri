@@ -52,7 +52,7 @@ if (process.env.ANALYZE) {
 const vitestConfig = vitestDefineConfig({
   test: {
     reporters: process.env.GITHUB_ACTIONS
-      ? ['dot', 'github-actions']
+      ? ['github-actions']
       : ['default', 'html'],
     coverage: {
       enabled: true,

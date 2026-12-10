@@ -66,6 +66,13 @@ jobs:
           cp .env.ci .env
           yarn playwright install
           yarn test:browser
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: failure-screenshots
+          path: .vitest/attachments/failure-screenshots
+          retention-days: 1
+          if-no-files-found: 'ignore'
 
   lint:
     name: Lint
