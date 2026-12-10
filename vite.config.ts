@@ -56,10 +56,11 @@ const vitestConfig = vitestDefineConfig({
       : ['default', 'html'],
     coverage: {
       enabled: true,
+      reporter: ['json', 'lcov'],
       exclude: [
         'test/**',
-        'src/capacitor/**',
-        'src/polyfills/**',
+        'src/core/infra/capacitor/**',
+        'src/core/infra/polyfills/**',
         'src/locales/**'
       ]
     },

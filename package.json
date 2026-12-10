@@ -16,7 +16,7 @@
     "preview": "vite preview",
     "all-checks": "yarn typecheck && yarn lint && yarn test",
     "test": "vitest",
-    "coverage": "vitest unit --coverage",
+    "coverage": "vitest run --project unit --project native --project browser --browser.headless --coverage",
     "test:unit": "vitest --project unit",
     "test:native": "vitest --project native",
     "test:e2e": "concurrently \"docker compose up nginx -d\" \"vitest --project e2e\"",
