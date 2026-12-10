@@ -43,8 +43,13 @@ jobs:
       - name: Unit Tests
         run: |
           cp .env.ci .env
-          yarn test:unit
-          yarn test:native
+          yarn test:unit --coverage --coverage.reportsDirectory=coverage/unit
+          yarn test:native --coverage --coverage.reportsDirectory=coverage/native
+      - uses: actions/upload-artifact@v7
+        with:
+          name: unit-coverage
+          path: coverage/
+          retention-days: 1
 
   browser-tests:
     name: Browser Tests
@@ -65,12 +70,58 @@ jobs:
         run: |
           cp .env.ci .env
           yarn playwright install
-          yarn test:browser
+          yarn test:browser --coverage --coverage.reportsDirectory=coverage/browser
+      - uses: actions/upload-artifact@v7
+        with:
+          name: browser-coverage
+          path: coverage/browser
+          retention-days: 1
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: failure-screenshots
           path: .vitest/attachments/failure-screenshots
+          retention-days: 1
+          if-no-files-found: 'ignore'
+
+  merge-reports:
+    name: Coverage Reports
+    runs-on: ubuntu-latest
+    needs: ['unit-tests', 'browser-tests']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'yarn'
+          cache-dependency-path: '**/yarn.lock'
+      - name: Install dependencies
+        run: |
+          yarn install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: unit-coverage
+          path: coverage-input
+      - uses: actions/download-artifact@v7
+        with:
+          name: browser-coverage
+          path: coverage-input/browser
+      - name: Merge reports
+        run: |
+          yarn vitest-coverage-merge \
+          coverage-input/unit \
+          coverage-input/native \
+          coverage-input/browser \
+          -o coverage/
+      - name: Print summary
+        run: |
+          ./scripts/print-coverage-summary.sh >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: final-coverage-report
+          path: coverage/
           retention-days: 1
           if-no-files-found: 'ignore'
 

@@ -61,6 +61,8 @@ const vitestConfig = vitestDefineConfig({
         'test/**',
         'src/core/infra/capacitor/**',
         'src/core/infra/polyfills/**',
+        'src/core/logs/**',
+        'src/dev/**',
         'src/locales/**'
       ]
     },
