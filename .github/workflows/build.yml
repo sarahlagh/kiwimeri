@@ -25,6 +25,50 @@ jobs:
           yarn typecheck
           yarn build:prod
 
+  test-tests-1:
+    name: Two Tests 1
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'yarn'
+          cache-dependency-path: '**/yarn.lock'
+      - name: Install dependencies
+        run: |
+          yarn install --frozen-lockfile
+          yarn playwright install --with-deps chromium
+      - name: Browser Tests
+        run: |
+          cp .env.ci .env
+          npx vitest run Notifications.spec.tsx
+          npx vitest run TasksCard.spec.tsx
+
+  test-tests-2:
+    name: Two Tests 2
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'yarn'
+          cache-dependency-path: '**/yarn.lock'
+      - name: Install dependencies
+        run: |
+          yarn install --frozen-lockfile
+          yarn playwright install --with-deps chromium
+      - name: Browser Tests
+        run: |
+          cp .env.ci .env
+          npx vitest run TasksCard.spec.tsx
+          npx vitest run Notifications.spec.tsx
+
   unit-tests:
     name: Unit Tests
     runs-on: ubuntu-latest
@@ -53,7 +97,7 @@ jobs:
 
   browser-tests:
     name: Browser Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -66,10 +110,10 @@ jobs:
       - name: Install dependencies
         run: |
           yarn install --frozen-lockfile
+          yarn playwright install --with-deps chromium
       - name: Browser Tests
         run: |
           cp .env.ci .env
-          yarn playwright install
           yarn test:browser --coverage --coverage.reportsDirectory=coverage/browser
       - uses: actions/upload-artifact@v7
         with:

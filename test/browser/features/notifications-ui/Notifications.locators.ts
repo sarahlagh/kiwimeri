@@ -28,8 +28,11 @@ export async function slideOpen(screen: RenderResult, key: string) {
   const slidingItem = screen.locator
     .getByTestId(`notif-${key}`)
     .element() as HTMLIonItemSlidingElement;
+
   await slidingItem.open('end');
-  return slidingItem;
+  await new Promise<void>(resolve => {
+    requestAnimationFrame(() => resolve());
+  });
 }
 
 export function getAckBtn(screen: RenderResult, key: string) {

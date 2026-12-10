@@ -127,45 +127,47 @@ const Notifications = () => {
           </IonItemSliding>
         ))}
       </IonList>
-      <IonAlert
-        isOpen={!!activeAlert}
-        header={activeAlert?.notif.message || ''}
-        message={t`Acknowledged at: ${ph({ ackAt: activeAlert?.notif.ackAt !== undefined ? dateToStr('datetime', activeAlert?.notif.ackAt) : neverLabel })} </br> Context: ${ph({ contextStr: activeAlert?.notif.context ? JSON.stringify(activeAlert.notif.context) : noneLabel })}`}
-        onDidDismiss={() => setActiveAlert(null)}
-        buttons={[
-          ...(canOpenDocument(activeAlert?.notif)
-            ? [
-                {
-                  text: t`Open document`,
-                  handler: function () {
-                    const rowId = activeAlert!.notif.context!.rowId!;
-                    const on = activeAlert!.notif.context!.on!;
-                    if (on === SpaceTables.Collection) {
-                      navigate(
-                        GET_UNKNOWN_ITEM_ROUTE(
-                          rowId,
-                          CollectionItemType.document
-                        )
-                      );
-                    } else {
-                      const document =
-                        annotsService.getAnnotInfo(rowId).parentId;
-                      navigate(
-                        GET_UNKNOWN_ITEM_ROUTE(
-                          document,
-                          CollectionItemType.document
-                        )
-                      );
+      {activeAlert !== null && (
+        <IonAlert
+          isOpen={true}
+          header={activeAlert?.notif.message || ''}
+          message={t`Acknowledged at: ${ph({ ackAt: activeAlert?.notif.ackAt !== undefined ? dateToStr('datetime', activeAlert?.notif.ackAt) : neverLabel })} </br> Context: ${ph({ contextStr: activeAlert?.notif.context ? JSON.stringify(activeAlert.notif.context) : noneLabel })}`}
+          onDidDismiss={() => setActiveAlert(null)}
+          buttons={[
+            ...(canOpenDocument(activeAlert?.notif)
+              ? [
+                  {
+                    text: t`Open document`,
+                    handler: function () {
+                      const rowId = activeAlert!.notif.context!.rowId!;
+                      const on = activeAlert!.notif.context!.on!;
+                      if (on === SpaceTables.Collection) {
+                        navigate(
+                          GET_UNKNOWN_ITEM_ROUTE(
+                            rowId,
+                            CollectionItemType.document
+                          )
+                        );
+                      } else {
+                        const document =
+                          annotsService.getAnnotInfo(rowId).parentId;
+                        navigate(
+                          GET_UNKNOWN_ITEM_ROUTE(
+                            document,
+                            CollectionItemType.document
+                          )
+                        );
+                      }
                     }
                   }
-                }
-              ]
-            : []),
-          {
-            text: t`close`
-          }
-        ]}
-      />
+                ]
+              : []),
+            {
+              text: t`close`
+            }
+          ]}
+        />
+      )}
     </>
   );
 };

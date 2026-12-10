@@ -65,8 +65,8 @@ async function expectItemHasErrors(screen: RenderResult, task: TaskResult) {
 }
 
 describe('TasksCard', () => {
-  beforeEach(() => {
-    page.viewport(1112, 834);
+  beforeEach(async () => {
+    await page.viewport(1112, 834);
   });
 
   test('renders an empty card', async () => {
@@ -186,7 +186,7 @@ describe('TasksCard', () => {
       await slideOpen(screen, tasks[i].id);
 
       const cancelTaskBtn = getCancelTaskButton(screen, tasks[i].id);
-      await expect.element(cancelTaskBtn).toBeVisible();
+      await expect.element(cancelTaskBtn).toBeVisible(); // fail in ci
     }
   });
 

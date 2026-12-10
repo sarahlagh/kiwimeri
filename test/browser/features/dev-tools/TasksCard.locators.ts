@@ -39,4 +39,7 @@ export async function slideOpen(screen: RenderResult, taskId: string) {
     .getByTestId(`task-${taskId}`)
     .element() as HTMLIonItemSlidingElement;
   await slidingItem.open('end');
+  await new Promise<void>(resolve => {
+    requestAnimationFrame(() => resolve());
+  });
 }

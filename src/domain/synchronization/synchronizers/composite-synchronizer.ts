@@ -34,6 +34,8 @@ export class CompositeSynchronizer extends CloudStorageSynchronizer {
     connected: boolean;
   }> {
     if (this.statsEnabled) {
+      // sends a separate ping, needed to actually get the stats.json
+      // could try to optimize by sending a single request with driver
       setTimeout(async () => await this.statsSynchronizer.connect());
     }
     return this.collectionSynchronizer.connect();

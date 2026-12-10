@@ -33,8 +33,8 @@ const QuickUngroupButton = ({ id, type, onClose }: QuickUngroupButtonProps) => {
             console.log('will ungroup folder', id);
             collectionService.deleteItem(id, { moveItemsUp: true });
           }
-          if (onClose) onClose(confirmed ? 'ungroup' : 'cancel');
           setIsOpen(false);
+          if (onClose) onClose(confirmed ? 'ungroup' : 'cancel');
         }}
       />
     </>

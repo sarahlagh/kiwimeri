@@ -67,34 +67,6 @@ const TasksCard = () => {
           )}
           {tasks.map(task => (
             <IonItemSliding key={task.id} data-testid={`task-${task.id}`}>
-              <IonItemOptions>
-                {!task.error && (
-                  <IonItemOption color="success">
-                    <IonButtons>
-                      <IonButton
-                        id={`flush_${task.id}`}
-                        aria-label={t`Run Now`}
-                        onClick={() =>
-                          setActiveAlert({ task, action: 'flush' })
-                        }
-                      >
-                        <IonIcon icon={APPICONS.runNow} />
-                      </IonButton>
-                    </IonButtons>
-                  </IonItemOption>
-                )}
-                <IonItemOption color="danger">
-                  <IonButtons>
-                    <IonButton
-                      id={`del_${task.id}`}
-                      aria-label={t`Cancel Task`}
-                      onClick={() => setActiveAlert({ task, action: 'delete' })}
-                    >
-                      <IonIcon icon={APPICONS.deleteAction} />
-                    </IonButton>
-                  </IonButtons>
-                </IonItemOption>
-              </IonItemOptions>
               <IonItem color={task.error ? 'warning' : undefined}>
                 {task.error && isWideEnough && (
                   <IonIcon icon={APPICONS.warning} />
@@ -150,42 +122,76 @@ const TasksCard = () => {
                   )}
                 </IonButtons>
               </IonItem>
+              <IonItemOptions>
+                {!task.error && (
+                  <IonItemOption color="success">
+                    <IonButtons>
+                      <IonButton
+                        id={`flush_${task.id}`}
+                        aria-label={t`Run Now`}
+                        onClick={() =>
+                          setActiveAlert({ task, action: 'flush' })
+                        }
+                      >
+                        <IonIcon icon={APPICONS.runNow} />
+                      </IonButton>
+                    </IonButtons>
+                  </IonItemOption>
+                )}
+                <IonItemOption color="danger">
+                  <IonButtons>
+                    <IonButton
+                      id={`del_${task.id}`}
+                      aria-label={t`Cancel Task`}
+                      onClick={() => setActiveAlert({ task, action: 'delete' })}
+                    >
+                      <IonIcon icon={APPICONS.deleteAction} />
+                    </IonButton>
+                  </IonButtons>
+                </IonItemOption>
+              </IonItemOptions>
             </IonItemSliding>
           ))}
         </IonList>
-        <IonAlert
-          isOpen={activeAlert !== null && activeAlert.action === 'info'}
-          header={
-            activeAlert ? tasksLabels.get(i18n, activeAlert?.task.name) : ''
-          }
-          message={t`Inputs: ${ph({ inputsStr: activeAlert?.task.inputs ? JSON.stringify(activeAlert?.task.inputs) : noneLabel })} </br> ${ph({ errorMsg: activeAlert?.task.error ? activeAlert?.task.error : '' })}`}
-          buttons={[
-            {
-              text: t`close`
+        {activeAlert !== null && activeAlert.action === 'info' && (
+          <IonAlert
+            isOpen={activeAlert !== null && activeAlert.action === 'info'}
+            header={
+              activeAlert ? tasksLabels.get(i18n, activeAlert?.task.name) : ''
             }
-          ]}
-          onDidDismiss={() => setActiveAlert(null)}
-        />
-        <AreYouSureAlert
-          isOpen={activeAlert !== null && activeAlert.action === 'flush'}
-          message={t`This will execute the task immediately`}
-          onClose={(confirmed: boolean) => {
-            if (activeAlert && confirmed) {
-              schedule.flushTask(activeAlert?.task.id);
-            }
-            setActiveAlert(null);
-          }}
-        />
-        <AreYouSureAlert
-          isOpen={activeAlert !== null && activeAlert.action === 'delete'}
-          message={t`This will cancel the task`}
-          onClose={(confirmed: boolean) => {
-            if (activeAlert && confirmed) {
-              schedule.cancel(activeAlert.task.id);
-            }
-            setActiveAlert(null);
-          }}
-        />
+            message={t`Inputs: ${ph({ inputsStr: activeAlert?.task.inputs ? JSON.stringify(activeAlert?.task.inputs) : noneLabel })} </br> ${ph({ errorMsg: activeAlert?.task.error ? activeAlert?.task.error : '' })}`}
+            buttons={[
+              {
+                text: t`close`
+              }
+            ]}
+            onDidDismiss={() => setActiveAlert(null)}
+          />
+        )}
+        {activeAlert !== null && activeAlert.action === 'flush' && (
+          <AreYouSureAlert
+            isOpen={activeAlert !== null && activeAlert.action === 'flush'}
+            message={t`This will execute the task immediately`}
+            onClose={(confirmed: boolean) => {
+              if (activeAlert && confirmed) {
+                schedule.flushTask(activeAlert?.task.id);
+              }
+              setActiveAlert(null);
+            }}
+          />
+        )}
+        {activeAlert !== null && activeAlert.action === 'delete' && (
+          <AreYouSureAlert
+            isOpen={activeAlert !== null && activeAlert.action === 'delete'}
+            message={t`This will cancel the task`}
+            onClose={(confirmed: boolean) => {
+              if (activeAlert && confirmed) {
+                schedule.cancel(activeAlert.task.id);
+              }
+              setActiveAlert(null);
+            }}
+          />
+        )}
       </IonCardContent>
     </IonCard>
   );

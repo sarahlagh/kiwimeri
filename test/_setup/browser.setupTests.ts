@@ -60,6 +60,14 @@ afterEach(async () => {
   nukeStorage();
   historyStore.clear();
   syncService.stop();
+
+  const opened = document.querySelector(
+    'ion-item-sliding'
+  ) as HTMLIonItemSlidingElement | null;
+  if (opened) {
+    await opened.close();
+  }
+
   await cleanup();
   vi.restoreAllMocks();
 });
