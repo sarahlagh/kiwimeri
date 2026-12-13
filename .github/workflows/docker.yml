@@ -2,11 +2,6 @@ name: Build Docker
 
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        type: string
-        description: the release tag
-        required: true
   push:
     tags:
       - 'v*'
