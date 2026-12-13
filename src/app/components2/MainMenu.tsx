@@ -1,4 +1,4 @@
-import { APPICONS, DEFAULT_NOTEBOOK_ID, MAIN_CONTENT_ID } from '@/constants';
+import { APPICONS, MAIN_CONTENT_ID } from '@/constants';
 import {
   IonButton,
   IonButtons,
@@ -14,6 +14,7 @@ import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
 import { useLocation, useNavigate } from 'react-router';
+import { useCurrentRoute } from '../context/RouteContext';
 import './MainMenu.scss';
 import { useMenuNavItems } from './useMenuNavItems';
 
@@ -58,8 +59,7 @@ const MenuHeaderExpanded = ({ setIsMinified }: MenuHeaderProps) => {
   const isWideEnough = useIsWideEnough();
   const navItems = useMenuNavItems();
   const navigate = useNavigate();
-  const location = useLocation();
-  const route = location.pathname; // TODO use useCurrentRoute
+  const route = useCurrentRoute();
   return (
     <IonHeader>
       <IonToolbar className="tab-toolbar" style={{ paddingLeft: '16px' }}>
@@ -111,9 +111,7 @@ const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
       {isMinified && <MenuHeaderMinified setIsMinified={setIsMinified} />}
       {!isMinified && <MenuHeaderExpanded setIsMinified={setIsMinified} />}
 
-      {!isMinified && (
-        <CollectionItemBrowserList parentId={DEFAULT_NOTEBOOK_ID} />
-      )}
+      {!isMinified && <CollectionItemBrowserList />}
     </IonMenu>
   );
 };

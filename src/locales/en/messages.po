@@ -63,11 +63,11 @@ msgstr "add a note"
 msgid "Add config"
 msgstr "Add config"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:137
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:136
 msgid "Add document"
 msgstr "Add document"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:129
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:128
 msgid "Add folder"
 msgstr "Add folder"
 
@@ -214,7 +214,7 @@ msgid "Confirm"
 msgstr "Confirm"
 
 #: src/constants.ts:154
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:154
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:153
 msgid "Conflicts"
 msgstr "Conflicts"
 
@@ -281,7 +281,7 @@ msgid "deleted item"
 msgstr "deleted item"
 
 #: src/app/components/MainMenuList.tsx:105
-#: src/app/components2/pages/DevToolsPage.tsx:19
+#: src/app/components2/pages/DevToolsPage.tsx:21
 #: src/app/components2/useMenuNavItems.ts:58
 #: src/app/components2/useMenuNavItems.ts:59
 #: src/app/pages/DevToolsPage.tsx:21
@@ -397,7 +397,7 @@ msgstr "File not supported"
 msgid "Format {formatType}"
 msgstr "Format {formatType}"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:92
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:91
 msgid "go to current folder"
 msgstr "go to current folder"
 
@@ -494,7 +494,7 @@ msgstr "Kiwimeri format (content only)"
 msgid "Kiwimeri format (with history & stats)"
 msgstr "Kiwimeri format (with history & stats)"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:153
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:152
 msgid "Last consulted documents"
 msgstr "Last consulted documents"
 
@@ -503,7 +503,7 @@ msgstr "Last consulted documents"
 msgid "Last Updated"
 msgstr "Last Updated"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:152
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:151
 msgid "Last updated documents"
 msgstr "Last updated documents"
 
@@ -633,6 +633,10 @@ msgstr "New tag"
 msgid "no"
 msgstr "no"
 
+#: src/app/components2/pages/CollectionPage.tsx:36
+msgid "No document selected"
+msgstr "No document selected"
+
 #: src/features/dev-tools/components/TasksCard.tsx:65
 msgid "No pending tasks"
 msgstr "No pending tasks"
@@ -646,7 +650,7 @@ msgstr "No tag yet"
 msgid "none"
 msgstr "none"
 
-#: src/app/components/NotFound.tsx:4
+#: src/app/components/NotFound.tsx:7
 msgid "Not Found"
 msgstr "Not Found"
 
@@ -848,7 +852,7 @@ msgstr "Show details"
 msgid "Show Filters"
 msgstr "Show Filters"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:105
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:104
 msgid "show search sort filters"
 msgstr "show search sort filters"
 
@@ -989,7 +993,7 @@ msgstr "Toggle"
 msgid "Toggle actions"
 msgstr "Toggle actions"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:113
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:112
 msgid "toggle browser mode"
 msgstr "toggle browser mode"
 

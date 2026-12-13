@@ -17,7 +17,11 @@ import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
 import { settingsService } from '@/domain/collection/collection-settings.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 
-import { useSearchQuery } from '@/app/context/RouteContext';
+import {
+  useCurrentDocument,
+  useCurrentFolder,
+  useSearchQuery
+} from '@/app/context/RouteContext';
 import type { ActionsFromBrowserToolbarProps } from '@/features/collection-item-actions';
 import { useHasLocalConflicts } from '@/features/synchronization-ui';
 import { defineI18nMap } from '@/shared/misc/i18n-utils';
@@ -50,11 +54,6 @@ function ActionsFromBrowserToolbarWrapped(
     </Suspense>
   );
 }
-interface CollectionItemBrowserListProps {
-  parentId: string;
-  documentId?: string;
-}
-
 const CollectionItemBrowserListToolbar = ({
   folderId,
   openedDocument,
@@ -154,13 +153,16 @@ const modeLabels = defineI18nMap<BrowserQueryMode>([
   ['conflicts', msg`Conflicts`]
 ]);
 
+type CollectionItemBrowserListProps = {
+  parentId: string;
+};
 const PrivateCollectionItemBrowserList = ({
-  parentId: folderId,
-  documentId: openedDocument
+  parentId: folderId
 }: CollectionItemBrowserListProps) => {
   const navigate = useNavigate();
   const { i18n } = useLingui();
   const hasConflicts = useHasLocalConflicts();
+  const openedDocument = useCurrentDocument();
 
   const sort = useFolderEffectiveSort(folderId);
   const modeIdx = useNotebookLastBrowserMode();
@@ -264,9 +266,10 @@ const PrivateCollectionItemBrowserList = ({
   );
 };
 
-export const CollectionItemBrowserList = (
-  props: CollectionItemBrowserListProps
-) => {
-  return <PrivateCollectionItemBrowserList key={props.parentId} {...props} />;
+export const CollectionItemBrowserList = () => {
+  const parentId = useCurrentFolder();
+  return (
+    <PrivateCollectionItemBrowserList key={parentId} parentId={parentId} />
+  );
 };
 export default CollectionItemBrowserList;

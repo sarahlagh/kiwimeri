@@ -3,8 +3,8 @@ import { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import useShowDevTools from '../hooks/useShowDevTools';
 import {
-  COLLECTION_ROUTE,
   DEV_TOOLS_ROUTE,
+  INIT_ROUTE,
   SETTINGS_ROUTE,
   SYNCHRONIZATION_ROUTE,
   WRITING_SESSION_ROUTE
@@ -23,7 +23,7 @@ const pages: AppPage[] = [
     key: 'collection',
     title: msg`Collection`,
     shortTitle: msg`Home`,
-    url: COLLECTION_ROUTE,
+    url: INIT_ROUTE,
     icon: APPICONS.collectionPage
   },
   {

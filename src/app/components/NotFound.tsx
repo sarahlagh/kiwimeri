@@ -1,6 +1,11 @@
+import { IonNote } from '@ionic/react';
 import { Trans } from '@lingui/react/macro';
 
 const NotFound = () => {
-  return <Trans>Not Found</Trans>;
+  return (
+    <IonNote>
+      <Trans>Not Found</Trans>
+    </IonNote>
+  );
 };
 export default NotFound;

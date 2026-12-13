@@ -49,10 +49,7 @@ const DocumentEditorPage = () => {
       }}
       menu={
         <Suspense>
-          <CollectionItemBrowserList
-            parentId={parent}
-            documentId={docId}
-          ></CollectionItemBrowserList>
+          <CollectionItemBrowserList />
         </Suspense>
       }
       onMenuClose={() => {

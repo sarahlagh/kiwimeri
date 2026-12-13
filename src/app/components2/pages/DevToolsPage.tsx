@@ -1,7 +1,9 @@
+import useShowDevTools from '@/app/hooks/useShowDevTools';
 import { IonContent } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';
 import { lazy, Suspense } from 'react';
 import PageTemplate from '../PageTemplate';
+import NotFoundPage from './NotFoundPage';
 
 const DevTools = lazy(() =>
   import('@/features/dev-tools').then(m => ({
@@ -11,10 +13,10 @@ const DevTools = lazy(() =>
 
 const DevToolsPage = () => {
   const { t } = useLingui();
-  // const showDevTools = useShowDevTools();
-  // if (!showDevTools) {
-  //   return <NotFoundPage />;
-  // }
+  const showDevTools = useShowDevTools();
+  if (!showDevTools) {
+    return <NotFoundPage />;
+  }
   return (
     <PageTemplate title={t`Dev Tools`}>
       <IonContent>

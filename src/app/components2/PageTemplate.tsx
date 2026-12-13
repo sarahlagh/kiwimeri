@@ -1,11 +1,14 @@
 import { APPICONS } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
+import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import {
+  InputCustomEvent,
   IonButton,
   IonButtons,
   IonHeader,
   IonIcon,
+  IonInput,
   IonMenuButton,
   IonTitle,
   IonToolbar
@@ -16,11 +19,19 @@ import { NOTIFICATIONS_ROUTE } from '../routes';
 
 type PageTemplateProps = {
   title: string;
+  titleEditable?: boolean;
+  onTitleEdited?: (textEdited: string) => void;
 } & {
   readonly children?: ReactNode;
 };
 
-const PageTemplate = ({ title, children }: PageTemplateProps) => {
+const PageTemplate = ({
+  title,
+  titleEditable,
+  onTitleEdited,
+  children
+}: PageTemplateProps) => {
+  const isWideEnough = useIsWideEnough();
   const navigate = useNavigate();
   const notifications = useQueryResults(fetchNotificationsQuery).filter(
     n => n.ackAt === undefined
@@ -33,7 +44,21 @@ const PageTemplate = ({ title, children }: PageTemplateProps) => {
           <IonButtons slot="start">
             <IonMenuButton />
           </IonButtons>
-          <IonTitle>{title}</IonTitle>
+
+          {!titleEditable && <IonTitle>{title}</IonTitle>}
+          {titleEditable && (
+            <IonInput
+              className="invisible"
+              style={{ marginLeft: isWideEnough ? '20px' : '0' }}
+              value={title}
+              onIonChange={(e: InputCustomEvent) => {
+                if (onTitleEdited && typeof e.detail.value === 'string') {
+                  onTitleEdited(e.detail.value || '');
+                }
+              }}
+            ></IonInput>
+          )}
+
           <IonButtons slot="end">
             {notifications.length > 0 && (
               <IonButton
