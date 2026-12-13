@@ -10,7 +10,7 @@ import { dateToStr } from '@/shared/misc/date-utils';
 import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { render, RenderResult } from 'vitest-browser-react';
-import { TestingProvider } from '../../TestingProvider';
+import { TestingProvider } from '../../test.utils';
 import {
   getAckBtn,
   getInfoAlert,

@@ -12,7 +12,7 @@ import {
   fromSimpleHTML,
   getNewParsedContent
 } from '@@/_setup/test.utils';
-import { TestingProvider } from '@@/browser/TestingProvider';
+import { TestingProvider } from '@@/browser/test.utils';
 import * as reactRouter from 'react-router';
 import { NavigateOptions } from 'react-router';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';

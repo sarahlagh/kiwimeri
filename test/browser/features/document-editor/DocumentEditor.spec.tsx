@@ -10,7 +10,7 @@ import { DocumentEditor } from '@/features/document-editor';
 import { DocumentEditorHandle } from '@/features/document-editor/components/DocumentEditor';
 import { amount, getNewParsedContent } from '@@/_setup/test.utils';
 import React, { createRef, RefObject, useState } from 'react';
-import { TestingProvider } from '../../TestingProvider';
+import { TestingProvider } from '../../test.utils';
 import {
   getContentEditor,
   getEditorElementTextContent,

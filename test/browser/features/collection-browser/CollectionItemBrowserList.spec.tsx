@@ -14,7 +14,7 @@ import { CollectionItemBrowserList } from '@/features/collection-browser';
 import { browserModes } from '@/features/collection-browser/hooks/useCollectionItemBrowserListResults';
 import '@/features/collection-notes-ui/components/NotesBrowser.scss';
 import { Id, Ids } from 'tinybase/with-schemas';
-import { TestingProvider } from '../../TestingProvider';
+import { TestingProvider } from '../../test.utils';
 import {
   getFooter,
   getHeader,

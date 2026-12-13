@@ -21,7 +21,7 @@ import { i18n } from '@lingui/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { server } from 'vitest/browser';
-import { TestingProvider } from '../../TestingProvider';
+import { TestingProvider } from '../../test.utils';
 import {
   expectShowCreateNewFolderQuestion,
   expectShowEmptyZipWarning,

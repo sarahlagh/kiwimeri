@@ -22,7 +22,7 @@ import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import { expectLexicalStatesToBeEqual } from '@@/_setup/test.utils';
 import { $createTextNode, $getEditor, $getRoot, ElementNode } from 'lexical';
 import React from 'react';
-import { TestingProvider } from '../../TestingProvider';
+import { TestingProvider } from '../../test.utils';
 import { getContentEditor } from '../rich-text-editor/RichTextEditor.locators';
 import { fastWriteScenarios } from './FastWrite.scenarios';
 

@@ -3,7 +3,7 @@ import { CONTENT_SEARCH_RESULTS_HIGHLIGHT_KEY } from '@/features/rich-text-edito
 import RichTextEditor from '@/features/rich-text-editor/RichTextEditor';
 import { RichTextEditorHandle } from '@/features/rich-text-editor/RichTextEditorHandle';
 import { fromSimpleHTML } from '@@/_setup/test.utils';
-import { TestingProvider } from '@@/browser/TestingProvider';
+import { TestingProvider } from '@@/browser/test.utils';
 import { createRef, RefObject, useState } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';

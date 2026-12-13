@@ -3,7 +3,7 @@ import RichTextEditor, {
   RichTextEditorProps
 } from '@/features/rich-text-editor/RichTextEditor';
 import { RichTextEditorHandle } from '@/features/rich-text-editor/RichTextEditorHandle';
-import { TestingProvider } from '@@/browser/TestingProvider';
+import { TestingProvider } from '@@/browser/test.utils';
 import { $getExtensionOutput } from '@lexical/extension';
 import { LexicalEditor } from 'lexical';
 import { createRef } from 'react';

@@ -9,7 +9,7 @@ import {
 import RichTextEditor from '@/features/rich-text-editor/RichTextEditor';
 import { RichTextEditorHandle } from '@/features/rich-text-editor/RichTextEditorHandle';
 import { getNewContent, getNewParsedContent } from '@@/_setup/test.utils';
-import { TestingProvider } from '@@/browser/TestingProvider';
+import { TestingProvider } from '@@/browser/test.utils';
 import { $getSelection } from 'lexical';
 import { createRef, RefObject, useState } from 'react';
 import { render } from 'vitest-browser-react';

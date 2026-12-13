@@ -1,4 +1,4 @@
-import { _slideOpen } from '@@/browser/TestingProvider';
+import { slideOpenByTestId } from '@@/browser/test.utils';
 import { RenderResult } from 'vitest-browser-react';
 
 export function getListItem(screen: RenderResult, key: string) {
@@ -26,7 +26,7 @@ export function getInfoAlertOpenDocumentBtn(screen: RenderResult) {
 }
 
 export async function slideOpen(screen: RenderResult, key: string) {
-  await _slideOpen(screen, `notif-${key}`);
+  await slideOpenByTestId(screen, `notif-${key}`);
 }
 
 export function getAckBtn(screen: RenderResult, key: string) {

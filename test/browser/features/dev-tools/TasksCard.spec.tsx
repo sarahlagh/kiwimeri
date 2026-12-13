@@ -10,7 +10,7 @@ import { dateToStr } from '@/shared/misc/date-utils';
 import { beforeEach, describe, expect, test } from 'vitest';
 import { render, RenderResult } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
-import { TestingProvider } from '../../TestingProvider';
+import { TestingProvider } from '../../test.utils';
 import {
   getCancelTaskButton,
   getCardTitle,

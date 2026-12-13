@@ -11,7 +11,7 @@ import { dateToStr } from '@/shared/misc/date-utils';
 import { getNewContent } from '@@/_setup/test.utils';
 import { describe, expect, test, vi } from 'vitest';
 import { render, RenderResult } from 'vitest-browser-react';
-import { TestingProvider } from '../../TestingProvider';
+import { TestingProvider } from '../../test.utils';
 import {
   getCardLocalDate,
   getCardLocalRemote,

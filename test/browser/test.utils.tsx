@@ -22,7 +22,7 @@ async function nextFrame() {
   await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
 }
 
-export async function _slideOpen(screen: RenderResult, testId: string) {
+export async function slideOpenByTestId(screen: RenderResult, testId: string) {
   const slidingItem = screen.locator
     .getByTestId(testId)
     .element() as HTMLIonItemSlidingElement;

@@ -28,7 +28,7 @@ import { deviceSettings } from '@/domain/device-settings/device-settings.service
 import NoteActions from '@/features/collection-notes-ui/components/NotesActions';
 import '@/features/collection-notes-ui/components/NotesBrowser.scss';
 import BottomSheet from '@/shared/containers/BottomSheet';
-import { TestingProvider } from '../../TestingProvider';
+import { TestingProvider } from '../../test.utils';
 
 describe('NotesBrowser', () => {
   test('renders an empty notes browser', async () => {

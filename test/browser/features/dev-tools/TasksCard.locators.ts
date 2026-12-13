@@ -1,4 +1,4 @@
-import { _slideOpen } from '@@/browser/TestingProvider';
+import { slideOpenByTestId } from '@@/browser/test.utils';
 import { RenderResult } from 'vitest-browser-react';
 
 export function getCardTitle(screen: RenderResult) {
@@ -36,5 +36,5 @@ export function getConfirmAlertBtn(screen: RenderResult) {
 }
 
 export async function slideOpen(screen: RenderResult, key: string) {
-  await _slideOpen(screen, `task-${key}`);
+  await slideOpenByTestId(screen, `task-${key}`);
 }
