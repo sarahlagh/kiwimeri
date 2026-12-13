@@ -47,7 +47,7 @@ import {
   moonOutline,
   moonSharp,
   moveOutline,
-  notificationsOutline,
+  notifications,
   optionsOutline,
   pricetagsOutline,
   pushOutline,
@@ -142,7 +142,7 @@ export const APPICONS = {
   expandRight: chevronForwardOutline,
   collapseLeft: chevronBackOutline,
   runNow: caretForwardCircleOutline,
-  notificationsPage: notificationsOutline,
+  notificationsPage: notifications,
   checkAction: checkmarkDoneOutline,
   uncheckAction: checkmarkDoneCircleOutline
 };
