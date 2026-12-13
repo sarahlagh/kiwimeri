@@ -65,8 +65,8 @@ async function expectItemHasErrors(screen: RenderResult, task: TaskResult) {
 }
 
 describe('TasksCard', () => {
-  beforeEach(() => {
-    page.viewport(1112, 834);
+  beforeEach(async () => {
+    await page.viewport(1112, 834);
   });
 
   test('renders an empty card', async () => {
@@ -163,10 +163,12 @@ describe('TasksCard', () => {
     // button is not visible for errors
     expect(tasks[0].error).toBeDefined();
     await slideOpen(screen, tasks[0].id);
+
     const flushTaskBtn0 = getFlushTaskButton(screen, tasks[0].id);
     await expect.element(flushTaskBtn0).not.toBeInTheDocument();
     // but it is for the others
     await slideOpen(screen, tasks[1].id);
+
     const flushTaskBtn = getFlushTaskButton(screen, tasks[1].id);
     await expect.element(flushTaskBtn).toBeVisible();
   });

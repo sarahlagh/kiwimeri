@@ -53,7 +53,7 @@ jobs:
 
   browser-tests:
     name: Browser Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -66,10 +66,10 @@ jobs:
       - name: Install dependencies
         run: |
           yarn install --frozen-lockfile
+          yarn playwright install --with-deps chromium
       - name: Browser Tests
         run: |
           cp .env.ci .env
-          yarn playwright install
           yarn test:browser --coverage --coverage.reportsDirectory=coverage/browser
       - uses: actions/upload-artifact@v7
         with:

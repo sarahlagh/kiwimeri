@@ -67,34 +67,6 @@ const TasksCard = () => {
           )}
           {tasks.map(task => (
             <IonItemSliding key={task.id} data-testid={`task-${task.id}`}>
-              <IonItemOptions>
-                {!task.error && (
-                  <IonItemOption color="success">
-                    <IonButtons>
-                      <IonButton
-                        id={`flush_${task.id}`}
-                        aria-label={t`Run Now`}
-                        onClick={() =>
-                          setActiveAlert({ task, action: 'flush' })
-                        }
-                      >
-                        <IonIcon icon={APPICONS.runNow} />
-                      </IonButton>
-                    </IonButtons>
-                  </IonItemOption>
-                )}
-                <IonItemOption color="danger">
-                  <IonButtons>
-                    <IonButton
-                      id={`del_${task.id}`}
-                      aria-label={t`Cancel Task`}
-                      onClick={() => setActiveAlert({ task, action: 'delete' })}
-                    >
-                      <IonIcon icon={APPICONS.deleteAction} />
-                    </IonButton>
-                  </IonButtons>
-                </IonItemOption>
-              </IonItemOptions>
               <IonItem color={task.error ? 'warning' : undefined}>
                 {task.error && isWideEnough && (
                   <IonIcon icon={APPICONS.warning} />
@@ -150,6 +122,34 @@ const TasksCard = () => {
                   )}
                 </IonButtons>
               </IonItem>
+              <IonItemOptions side="end">
+                {!task.error && (
+                  <IonItemOption color="success">
+                    <IonButtons>
+                      <IonButton
+                        id={`flush_${task.id}`}
+                        aria-label={t`Run Now`}
+                        onClick={() =>
+                          setActiveAlert({ task, action: 'flush' })
+                        }
+                      >
+                        <IonIcon icon={APPICONS.runNow} />
+                      </IonButton>
+                    </IonButtons>
+                  </IonItemOption>
+                )}
+                <IonItemOption color="danger">
+                  <IonButtons>
+                    <IonButton
+                      id={`del_${task.id}`}
+                      aria-label={t`Cancel Task`}
+                      onClick={() => setActiveAlert({ task, action: 'delete' })}
+                    >
+                      <IonIcon icon={APPICONS.deleteAction} />
+                    </IonButton>
+                  </IonButtons>
+                </IonItemOption>
+              </IonItemOptions>
             </IonItemSliding>
           ))}
         </IonList>

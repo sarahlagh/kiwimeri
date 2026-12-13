@@ -1,3 +1,4 @@
+import { _slideOpen } from '@@/browser/TestingProvider';
 import { RenderResult } from 'vitest-browser-react';
 
 export function getCardTitle(screen: RenderResult) {
@@ -34,9 +35,6 @@ export function getConfirmAlertBtn(screen: RenderResult) {
   return screen.locator.getByRole('button', { name: 'Confirm' });
 }
 
-export async function slideOpen(screen: RenderResult, taskId: string) {
-  const slidingItem = screen.locator
-    .getByTestId(`task-${taskId}`)
-    .element() as HTMLIonItemSlidingElement;
-  await slidingItem.open('end');
+export async function slideOpen(screen: RenderResult, key: string) {
+  await _slideOpen(screen, `task-${key}`);
 }

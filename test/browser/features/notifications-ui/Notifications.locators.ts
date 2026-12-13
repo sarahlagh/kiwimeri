@@ -1,3 +1,4 @@
+import { _slideOpen } from '@@/browser/TestingProvider';
 import { RenderResult } from 'vitest-browser-react';
 
 export function getListItem(screen: RenderResult, key: string) {
@@ -25,11 +26,7 @@ export function getInfoAlertOpenDocumentBtn(screen: RenderResult) {
 }
 
 export async function slideOpen(screen: RenderResult, key: string) {
-  const slidingItem = screen.locator
-    .getByTestId(`notif-${key}`)
-    .element() as HTMLIonItemSlidingElement;
-  await slidingItem.open('end');
-  return slidingItem;
+  await _slideOpen(screen, `notif-${key}`);
 }
 
 export function getAckBtn(screen: RenderResult, key: string) {

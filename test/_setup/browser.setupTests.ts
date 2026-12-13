@@ -1,5 +1,3 @@
-import '@/core/infra/polyfills/log-polyfill';
-
 import '@ionic/react/css/core.css';
 /* Basic CSS for apps built with Ionic */
 import '@ionic/react/css/normalize.css';
@@ -24,7 +22,6 @@ import { i18n } from '@lingui/core';
 // allow the log level to be applied to tests
 import { postInitMigrationService } from '@/core/db/post-init-migrations/post-init-migration.service';
 import { startDbListeners, stopDbListeners } from '@/core/db/store-listeners';
-import '@/core/infra/polyfills/log-polyfill';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import { historyService } from '@/domain/history/history.service';
 import { syncService } from '@/domain/synchronization/sync.service';

@@ -118,27 +118,21 @@ const MainMenuList = () => {
             <NotebookSwitcher />
           </IonItem>
           <IonMenuToggle autoHide={true}>
-            {appPages.map(appPage => {
-              return (
-                <IonItem
-                  key={appPage.key}
-                  color={isActive(appPage) ? 'primary' : ''}
-                  lines="none"
-                  detail={false}
-                  onClick={() => {
-                    navigate(appPage.url);
-                  }}
-                  button
-                >
-                  <IonIcon
-                    aria-hidden="true"
-                    slot="start"
-                    icon={appPage.icon}
-                  />
-                  <IonLabel>{appPage.title}</IonLabel>
-                </IonItem>
-              );
-            })}
+            {appPages.map(appPage => (
+              <IonItem
+                key={appPage.key}
+                color={isActive(appPage) ? 'primary' : ''}
+                lines="none"
+                detail={false}
+                onClick={() => {
+                  navigate(appPage.url);
+                }}
+                button
+              >
+                <IonIcon aria-hidden="true" slot="start" icon={appPage.icon} />
+                <IonLabel>{appPage.title}</IonLabel>
+              </IonItem>
+            ))}
           </IonMenuToggle>
         </IonList>
       </IonContent>

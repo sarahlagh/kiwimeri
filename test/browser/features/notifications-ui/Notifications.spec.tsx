@@ -325,9 +325,9 @@ describe('Notifications', () => {
 
       await slideOpen(screen, notifId);
 
-      await expect.element(getAckBtn(screen, notifId)).not.toBeInTheDocument();
       const unAckBtn = getUnAckBtn(screen, notifId);
       await expect.element(unAckBtn).toBeInTheDocument();
+      await expect.element(getAckBtn(screen, notifId)).not.toBeInTheDocument();
 
       await unAckBtn.click();
       await expect.element(getAckBtn(screen, notifId)).toBeInTheDocument();
