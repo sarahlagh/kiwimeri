@@ -1,16 +1,22 @@
-import { IonButton, IonIcon, IonLabel } from '@ionic/react';
+import { IonIcon, IonLabel } from '@ionic/react';
+import './TabButton.scss';
 
 type TabButtonProps = {
-  label?: string;
-  icon?: string;
-} & React.HTMLAttributes<HTMLIonButtonElement>;
+  label: string;
+  icon: string;
+  disabled?: boolean;
+} & React.HTMLAttributes<HTMLButtonElement>;
 
 const TabButton = (props: TabButtonProps) => {
   return (
-    <IonButton fill="clear" {...props}>
-      {props.icon && <IonIcon icon={props.icon} />}
-      {props.label && <IonLabel>{props.label}</IonLabel>}
-    </IonButton>
+    <button
+      {...props}
+      disabled={props.disabled}
+      className={`tab-button ${props.className}`}
+    >
+      <IonIcon icon={props.icon} />
+      <IonLabel>{props.label}</IonLabel>
+    </button>
   );
 };
 

@@ -11,13 +11,13 @@ import {
   IonHeader,
   IonIcon,
   IonItem,
-  IonLabel,
   IonList,
   IonMenu,
   IonToolbar
 } from '@ionic/react';
 import { Dispatch, SetStateAction } from 'react';
 
+import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
 import { useLocation, useNavigate } from 'react-router';
@@ -33,22 +33,32 @@ const AppIcon = () => (
 );
 
 const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
+  const { i18n } = useLingui();
   const navigate = useNavigate();
   const navItems = useMenuNavItems();
+  const location = useLocation();
+  const route = location.pathname; // TODO use useCurrentRoute
   return (
     <IonToolbar>
-      <IonButton onClick={() => setIsMinified(false)} fill={'clear'}>
+      <IonButton
+        color={'medium'}
+        onClick={() => setIsMinified(false)}
+        fill={'clear'}
+      >
         <IonIcon icon={APPICONS.expandRight} />
       </IonButton>
       {navItems.map(appPage => (
-        <IonButton
+        <TabButton
+          label={i18n._(appPage.shortTitle)}
+          icon={appPage.icon}
+          className={`tab-button ${route === appPage.url ? 'active' : ''}`}
+          disabled={route === appPage.url}
           key={appPage.key}
+          style={{ margin: '8px 4px' }}
           onClick={() => {
             navigate(appPage.url);
           }}
-        >
-          <IonIcon icon={appPage.icon} />
-        </IonButton>
+        />
       ))}
     </IonToolbar>
   );
@@ -61,23 +71,21 @@ const MenuHeaderExpanded = ({ setIsMinified }: MenuHeaderProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const route = location.pathname; // TODO use useCurrentRoute
-  // TODO extract generic button
-  // hover on web
   return (
     <IonHeader>
       <IonToolbar className="tab-toolbar" style={{ paddingLeft: '16px' }}>
         {navItems.map(appPage => (
-          <button
+          <TabButton
+            label={i18n._(appPage.shortTitle)}
+            icon={appPage.icon}
             className={`tab-button ${route === appPage.url ? 'active' : ''}`}
             disabled={route === appPage.url}
             key={appPage.key}
+            style={{ margin: '0 4px' }}
             onClick={() => {
               navigate(appPage.url);
             }}
-          >
-            <IonIcon icon={appPage.icon} />
-            <IonLabel>{i18n._(appPage.shortTitle)}</IonLabel>
-          </button>
+          />
         ))}
 
         {isWideEnough && (
@@ -157,7 +165,7 @@ const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
       )}
       {isMinified && (
         <IonFooter>
-          <IonToolbar style={{ paddingLeft: '10px' }}>
+          <IonToolbar style={{ paddingLeft: '14px' }}>
             <AppIcon />
           </IonToolbar>
         </IonFooter>
