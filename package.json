@@ -2,7 +2,7 @@
   "name": "kiwimeri-app",
   "description": "A Pleasant Writing App",
   "private": true,
-  "version": "0.4.8",
+  "version": "0.5.0",
   "type": "module",
   "//": [
     "typescript 7 blocked by eslint, cf https://github.com/typescript-eslint/typescript-eslint/issues/10940"
