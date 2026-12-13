@@ -1,23 +1,17 @@
-import { APPICONS } from '@/constants';
-import { useQueryResults } from '@/core/db/queries-helper';
 import { DeepSearchButton } from '@/features/search';
 import { MainSyncButton } from '@/features/synchronization-ui';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
-import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import {
   InputCustomEvent,
-  IonButton,
   IonButtons,
   IonHeader,
-  IonIcon,
   IonInput,
   IonMenuButton,
   IonTitle,
   IonToolbar
 } from '@ionic/react';
 import { ReactNode } from 'react';
-import { useNavigate } from 'react-router';
-import { NOTIFICATIONS_ROUTE } from '../routes';
+import NotificationsAlertButton from './NotificationsAlertButton';
 
 type PageTemplateProps = {
   title: string;
@@ -38,10 +32,6 @@ const PageTemplate = ({
   children
 }: PageTemplateProps) => {
   const isWideEnough = useIsWideEnough();
-  const navigate = useNavigate();
-  const notifications = useQueryResults(fetchNotificationsQuery).filter(
-    n => n.ackAt === undefined
-  );
 
   return (
     <>
@@ -68,16 +58,8 @@ const PageTemplate = ({
           <IonButtons slot="end">
             <DeepSearchButton />
             <MainSyncButton onSyncEnd={onSyncEnd} />
+            <NotificationsAlertButton />
             {headerEnd}
-
-            {notifications.length > 0 && (
-              <IonButton
-                color="danger"
-                onClick={() => navigate(NOTIFICATIONS_ROUTE)}
-              >
-                <IonIcon icon={APPICONS.notificationsPage} />
-              </IonButton>
-            )}
           </IonButtons>
         </IonToolbar>
       </IonHeader>
