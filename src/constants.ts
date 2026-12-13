@@ -16,9 +16,11 @@ import {
   checkmarkDoneCircleOutline,
   checkmarkDoneOutline,
   checkmarkOutline,
+  chevronBackOutline,
   chevronCollapseOutline,
   chevronDownOutline,
   chevronExpandOutline,
+  chevronForwardOutline,
   chevronUpOutline,
   close,
   cloudDownloadOutline,
@@ -61,6 +63,7 @@ import {
   warningOutline
 } from 'ionicons/icons';
 
+export const MENU_ID = 'main-menu';
 export const MAIN_CONTENT_ID = 'main-content';
 
 export const DEFAULT_NOTEBOOK_ID = '0';
@@ -136,6 +139,8 @@ export const APPICONS = {
   collapse: chevronCollapseOutline,
   expandCard: chevronUpOutline,
   collapseCard: chevronDownOutline,
+  expandRight: chevronForwardOutline,
+  collapseLeft: chevronBackOutline,
   runNow: caretForwardCircleOutline,
   notificationsPage: notificationsOutline,
   checkAction: checkmarkDoneOutline,

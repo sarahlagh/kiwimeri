@@ -20,12 +20,11 @@ import './theme/global.scss';
 import { IonApp } from '@ionic/react';
 import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
-import MainLayout from './app/MainLayout';
-import InitialRoutingProvider from './app/providers/InitialRoutingProvider';
 import TinybaseProvider from './app/providers/TinybaseProvider';
 import { ToastProvider } from './app/providers/ToastProvider';
 
 import { BrowserRouter } from 'react-router';
+import MainLayout2 from './app/components2/MainLayout';
 import { plt } from './core/infra/platform.service';
 import './core/infra/polyfills/capacitor-http-fetch-polyfill';
 import './core/infra/polyfills/log-polyfill';
@@ -46,9 +45,9 @@ const App = () => {
           <ToastProvider>
             <BrowserRouter>
               <IonApp className={plt.getPlatform()}>
-                <InitialRoutingProvider>
-                  <MainLayout />
-                </InitialRoutingProvider>
+                {/* <InitialRoutingProvider> */}
+                <MainLayout2 />
+                {/* </InitialRoutingProvider> */}
               </IonApp>
             </BrowserRouter>
           </ToastProvider>
