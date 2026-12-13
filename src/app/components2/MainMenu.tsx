@@ -22,6 +22,14 @@ type MenuHeaderProps = {
   setIsMinified: (isMinified: boolean) => void;
 };
 
+function getUrl(url: string | (() => string)) {
+  return typeof url === 'string' ? url : url();
+}
+
+function isRoute(route: string, url: string) {
+  return route === url.replace(/(.*)\?.*/, '$1');
+}
+
 const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
   const { i18n } = useLingui();
   const navigate = useNavigate();
@@ -37,19 +45,22 @@ const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
       >
         <IonIcon icon={APPICONS.expandRight} />
       </IonButton>
-      {navItems.map(appPage => (
-        <TabButton
-          label={i18n._(appPage.shortTitle)}
-          icon={appPage.icon}
-          className={`tab-button ${route === appPage.url ? 'active' : ''}`}
-          disabled={route === appPage.url}
-          key={appPage.key}
-          style={{ margin: '12px 4px' }}
-          onClick={() => {
-            navigate(appPage.url);
-          }}
-        />
-      ))}
+      {navItems.map(appPage => {
+        const url = getUrl(appPage.url);
+        return (
+          <TabButton
+            label={i18n._(appPage.shortTitle)}
+            icon={appPage.icon}
+            className={`tab-button ${isRoute(route, url) ? 'active' : ''}`}
+            disabled={isRoute(route, url)}
+            key={appPage.key}
+            style={{ margin: '12px 4px' }}
+            onClick={() => {
+              navigate(url);
+            }}
+          />
+        );
+      })}
     </IonToolbar>
   );
 };
@@ -63,19 +74,22 @@ const MenuHeaderExpanded = ({ setIsMinified }: MenuHeaderProps) => {
   return (
     <IonHeader>
       <IonToolbar className="tab-toolbar" style={{ paddingLeft: '16px' }}>
-        {navItems.map(appPage => (
-          <TabButton
-            label={i18n._(appPage.shortTitle)}
-            icon={appPage.icon}
-            className={`tab-button ${route === appPage.url ? 'active' : ''}`}
-            disabled={route === appPage.url}
-            key={appPage.key}
-            style={{ margin: '0 4px' }}
-            onClick={() => {
-              navigate(appPage.url);
-            }}
-          />
-        ))}
+        {navItems.map(appPage => {
+          const url = getUrl(appPage.url);
+          return (
+            <TabButton
+              label={i18n._(appPage.shortTitle)}
+              icon={appPage.icon}
+              className={`tab-button ${isRoute(route, url) ? 'active' : ''}`}
+              disabled={isRoute(route, url)}
+              key={appPage.key}
+              style={{ margin: '0 4px' }}
+              onClick={() => {
+                navigate(url);
+              }}
+            />
+          );
+        })}
 
         {isWideEnough && (
           <IonButtons slot="end">

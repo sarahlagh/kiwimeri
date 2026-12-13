@@ -1,10 +1,12 @@
 import { APPICONS } from '@/constants';
+import notebooksService from '@/domain/collection/notebooks.service';
+import { resumeService } from '@/domain/collection/resume-state.service';
 import { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import useShowDevTools from '../hooks/useShowDevTools';
 import {
   DEV_TOOLS_ROUTE,
-  INIT_ROUTE,
+  GET_ITEM_ROUTE,
   SETTINGS_ROUTE,
   SYNCHRONIZATION_ROUTE,
   WRITING_SESSION_ROUTE
@@ -12,7 +14,7 @@ import {
 
 interface AppPage {
   key: string;
-  url: string;
+  url: string | (() => string);
   icon: string;
   title: MessageDescriptor;
   shortTitle: MessageDescriptor;
@@ -23,7 +25,14 @@ const pages: AppPage[] = [
     key: 'collection',
     title: msg`Collection`,
     shortTitle: msg`Home`,
-    url: INIT_ROUTE,
+    url: () => {
+      const notebookId = notebooksService.getCurrentNotebook();
+      const resumeState = resumeService.getNotebookResumeState();
+      return GET_ITEM_ROUTE(
+        resumeState?.lastFolder || notebookId,
+        resumeState?.lastDocument
+      );
+    },
     icon: APPICONS.collectionPage
   },
   {
