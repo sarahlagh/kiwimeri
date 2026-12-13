@@ -22,6 +22,11 @@ button.tab-button.active {
     text-decoration: underline;
   }
 }
+
 button.tab-button:hover {
   background: var(--ion-color-light-tint);
+}
+
+.android button.tab-button:hover {
+  background: unset;
 }
