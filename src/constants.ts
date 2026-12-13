@@ -81,7 +81,7 @@ export const DOC_PREVIEW_SIZE = 200;
 
 // icons
 export const APPICONS = {
-  collectionPage: folderSharp,
+  collectionPage: home,
   settingsPage: settingsSharp,
   synchronizationPage: gitNetworkSharp,
   devToolsPage: constructSharp,

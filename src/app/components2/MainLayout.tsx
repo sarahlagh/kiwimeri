@@ -1,8 +1,9 @@
 import { MAIN_CONTENT_ID } from '@/constants';
 import { IonPage, IonSplitPane } from '@ionic/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import MainMenu from './MainMenu';
 
+import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import AppRouterOutlet from '../AppRouterOutlet';
@@ -11,6 +12,14 @@ import './MainLayout.scss';
 const MainLayout2 = () => {
   const [isMinified, setIsMinified] = useState(false);
   useLoadQuery(fetchNotificationsQuery, { all: true });
+
+  const theme = useDeviceSetting('theme');
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      'ion-palette-dark',
+      theme === 'dark'
+    );
+  }, [theme]);
 
   return (
     <IonSplitPane

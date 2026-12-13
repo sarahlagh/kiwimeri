@@ -1,5 +1,5 @@
 // global content & modals
-#root > ion-app > .ion-page,
+#root > ion-app > ion-split-pane > .ion-page,
 #root > ion-app > ion-modal {
   padding-top: var(--safe-area-inset-top, 0px);
   padding-bottom: var(--safe-area-inset-bottom, 0px);
@@ -8,7 +8,7 @@
 }
 
 // main menu
-#root > ion-app > ion-menu::part(container) {
+#root > ion-app > ion-split-pane > ion-menu::part(container) {
   top: var(--safe-area-inset-top, 0px);
   bottom: var(--safe-area-inset-bottom, 0px);
   height: unset;
