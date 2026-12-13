@@ -6,6 +6,7 @@ import collectionService from '@/domain/collection/collection.service';
 
 export const INIT_ROUTE = '/';
 
+export const COLLECTION_ROUTE = '/';
 export const SETTINGS_ROUTE = '/settings';
 export const SYNCHRONIZATION_ROUTE = '/synchronization';
 export const NOTIFICATIONS_ROUTE = '/notifications';

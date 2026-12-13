@@ -1,5 +1,41 @@
+ion-menu.minified-menu {
+  ion-footer {
+    box-shadow: unset;
+  }
+}
+
 ion-menu {
-  //   --max-width: 50px;
-  //   --width: 50px;
-  //   max-width: 50px;
+  ion-toolbar.tab-toolbar::part(content) {
+    display: flex;
+  }
+  ion-toolbar.tab-toolbar {
+    button.tab-button {
+      background: var(--background);
+      color: var(--color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 0 4px;
+      min-width: 46px;
+
+      ion-icon {
+        font-size: 22px;
+      }
+      ion-label {
+        text-transform: none;
+        font-size: 12px;
+      }
+    }
+    button.tab-button.active {
+      color: var(--ion-color-primary);
+      ion-label {
+        text-transform: none;
+        text-decoration: underline;
+      }
+    }
+    button.tab-button:hover {
+      background: var(--ion-color-light-tint);
+    }
+  }
 }

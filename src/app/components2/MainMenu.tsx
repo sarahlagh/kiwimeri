@@ -11,6 +11,7 @@ import {
   IonHeader,
   IonIcon,
   IonItem,
+  IonLabel,
   IonList,
   IonMenu,
   IonToolbar
@@ -18,34 +19,74 @@ import {
 import { Dispatch, SetStateAction } from 'react';
 
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
+import { useLingui } from '@lingui/react/macro';
+import { useLocation, useNavigate } from 'react-router';
 import './MainMenu.scss';
+import { useMenuNavItems } from './useMenuNavItems';
 
 type MenuHeaderProps = {
   setIsMinified: (isMinified: boolean) => void;
 };
 
+const AppIcon = () => (
+  <IonIcon slot="start" src="icon.svg" style={{ fontSize: '26px' }} />
+);
+
 const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
+  const navigate = useNavigate();
+  const navItems = useMenuNavItems();
   return (
-    <IonButton onClick={() => setIsMinified(false)}>
-      <IonIcon icon={APPICONS.expandRight} />
-    </IonButton>
+    <IonToolbar>
+      <IonButton onClick={() => setIsMinified(false)} fill={'clear'}>
+        <IonIcon icon={APPICONS.expandRight} />
+      </IonButton>
+      {navItems.map(appPage => (
+        <IonButton
+          key={appPage.key}
+          onClick={() => {
+            navigate(appPage.url);
+          }}
+        >
+          <IonIcon icon={appPage.icon} />
+        </IonButton>
+      ))}
+    </IonToolbar>
   );
 };
 
 const MenuHeaderExpanded = ({ setIsMinified }: MenuHeaderProps) => {
+  const { i18n } = useLingui();
   const isWideEnough = useIsWideEnough();
+  const navItems = useMenuNavItems();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const route = location.pathname; // TODO use useCurrentRoute
+  // TODO extract generic button
+  // hover on web
   return (
     <IonHeader>
-      <IonToolbar style={{ paddingLeft: '16px' }}>
-        <IonIcon slot="start" src="icon.svg" style={{ fontSize: '26px' }} />
-        main toolbar
-        <IonButtons slot="end">
-          {isWideEnough && (
+      <IonToolbar className="tab-toolbar" style={{ paddingLeft: '16px' }}>
+        {navItems.map(appPage => (
+          <button
+            className={`tab-button ${route === appPage.url ? 'active' : ''}`}
+            disabled={route === appPage.url}
+            key={appPage.key}
+            onClick={() => {
+              navigate(appPage.url);
+            }}
+          >
+            <IonIcon icon={appPage.icon} />
+            <IonLabel>{i18n._(appPage.shortTitle)}</IonLabel>
+          </button>
+        ))}
+
+        {isWideEnough && (
+          <IonButtons slot="end">
             <IonButton onClick={() => setIsMinified(true)}>
               <IonIcon icon={APPICONS.collapseLeft} />
             </IonButton>
-          )}
-        </IonButtons>
+          </IonButtons>
+        )}
       </IonToolbar>
     </IonHeader>
   );
@@ -65,7 +106,12 @@ const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
   const [isMinified, setIsMinified] = minified;
 
   return (
-    <IonMenu contentId={MAIN_CONTENT_ID} type="push">
+    <IonMenu
+      id="main-menu"
+      className={isMinified ? 'minified-menu' : ''}
+      contentId={MAIN_CONTENT_ID}
+      type="push"
+    >
       {isMinified && <MenuHeaderMinified setIsMinified={setIsMinified} />}
       {!isMinified && <MenuHeaderExpanded setIsMinified={setIsMinified} />}
 
@@ -73,7 +119,7 @@ const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
         <>
           <IonContent>
             <IonList>
-              <IonItem>item 1</IonItem>
+              <IonItem>TODO</IonItem>
             </IonList>
           </IonContent>
 
@@ -108,6 +154,13 @@ const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
             </IonToolbar>
           </IonFooter>
         </>
+      )}
+      {isMinified && (
+        <IonFooter>
+          <IonToolbar style={{ paddingLeft: '10px' }}>
+            <AppIcon />
+          </IonToolbar>
+        </IonFooter>
       )}
     </IonMenu>
   );

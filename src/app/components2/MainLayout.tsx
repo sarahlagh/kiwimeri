@@ -1,16 +1,20 @@
 import { MAIN_CONTENT_ID } from '@/constants';
-import { IonSplitPane } from '@ionic/react';
+import { IonPage, IonSplitPane } from '@ionic/react';
 import { useState } from 'react';
-import AppRouterOutlet from '../AppRouterOutlet';
 import MainMenu from './MainMenu';
 
+import useLoadQuery from '@/shared/hooks/useLoadQuery';
+import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
+import AppRouterOutlet from '../AppRouterOutlet';
 import './MainLayout.scss';
 
 const MainLayout2 = () => {
   const [isMinified, setIsMinified] = useState(false);
+  useLoadQuery(fetchNotificationsQuery, { all: true });
 
   return (
     <IonSplitPane
+      id="main-split-pane"
       className={isMinified ? 'minified-menu' : ''}
       when={'md'}
       contentId={MAIN_CONTENT_ID}
@@ -19,7 +23,9 @@ const MainLayout2 = () => {
       }}
     >
       <MainMenu minifiedState={[isMinified, setIsMinified]} />
-      <AppRouterOutlet />
+      <IonPage id={MAIN_CONTENT_ID}>
+        <AppRouterOutlet />
+      </IonPage>
     </IonSplitPane>
   );
 };

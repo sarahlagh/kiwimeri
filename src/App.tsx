@@ -45,9 +45,10 @@ const App = () => {
           <ToastProvider>
             <BrowserRouter>
               <IonApp className={plt.getPlatform()}>
-                {/* <InitialRoutingProvider> */}
+                {/* <InitialRoutingProvider>
+                  <MainLayout />
+                </InitialRoutingProvider> */}
                 <MainLayout2 />
-                {/* </InitialRoutingProvider> */}
               </IonApp>
             </BrowserRouter>
           </ToastProvider>

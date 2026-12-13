@@ -47,7 +47,7 @@ msgstr "a notebook"
 msgid "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 msgstr "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 
-#: src/features/notifications-ui/components/Notifications.tsx:133
+#: src/features/notifications-ui/components/Notifications.tsx:134
 msgid "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 msgstr "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 
@@ -123,7 +123,7 @@ msgstr "cancel"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/features/dev-tools/components/TasksCard.tsx:90
+#: src/features/dev-tools/components/TasksCard.tsx:145
 msgid "Cancel Task"
 msgstr "Cancel Task"
 
@@ -161,7 +161,7 @@ msgid "Choose where to save your work"
 msgstr "Choose where to save your work"
 
 #: src/features/dev-tools/components/TasksCard.tsx:164
-#: src/features/notifications-ui/components/Notifications.tsx:165
+#: src/features/notifications-ui/components/Notifications.tsx:166
 msgid "close"
 msgstr "close"
 
@@ -169,11 +169,12 @@ msgstr "close"
 msgid "Close"
 msgstr "Close"
 
-#: src/constants.ts:152
+#: src/constants.ts:157
 msgid "collection"
 msgstr "collection"
 
 #: src/app/components/MainMenuList.tsx:70
+#: src/app/components2/useMenuNavItems.ts:24
 msgid "Collection"
 msgstr "Collection"
 
@@ -196,7 +197,7 @@ msgstr "Configure where to synchronize your collection"
 msgid "Confirm"
 msgstr "Confirm"
 
-#: src/constants.ts:149
+#: src/constants.ts:154
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:152
 msgid "Conflicts"
 msgstr "Conflicts"
@@ -235,7 +236,7 @@ msgstr "Current Notebook Settings ({notebookTitle})"
 msgid "Current profile"
 msgstr "Current profile"
 
-#: src/constants.ts:148
+#: src/constants.ts:153
 msgid "Default"
 msgstr "Default"
 
@@ -264,6 +265,8 @@ msgid "deleted item"
 msgstr "deleted item"
 
 #: src/app/components/MainMenuList.tsx:105
+#: src/app/components2/useMenuNavItems.ts:58
+#: src/app/components2/useMenuNavItems.ts:59
 #: src/app/pages/DevToolsPage.tsx:21
 msgid "Dev Tools"
 msgstr "Dev Tools"
@@ -401,7 +404,8 @@ msgstr "History Maintenance"
 msgid "History save time (min)"
 msgstr "History save time (min)"
 
-#: src/constants.ts:147
+#: src/app/components2/useMenuNavItems.ts:25
+#: src/constants.ts:152
 msgid "Home"
 msgstr "Home"
 
@@ -584,11 +588,11 @@ msgstr "never"
 msgid "new"
 msgstr "new"
 
-#: src/constants.ts:150
+#: src/constants.ts:155
 msgid "New document"
 msgstr "New document"
 
-#: src/constants.ts:151
+#: src/constants.ts:156
 msgid "New folder"
 msgstr "New folder"
 
@@ -650,7 +654,7 @@ msgstr "Number of versions"
 msgid "ok"
 msgstr "ok"
 
-#: src/features/notifications-ui/components/Notifications.tsx:139
+#: src/features/notifications-ui/components/Notifications.tsx:140
 msgid "Open document"
 msgstr "Open document"
 
@@ -700,7 +704,7 @@ msgstr "profile name"
 msgid "Profile Settings"
 msgstr "Profile Settings"
 
-#: src/features/dev-tools/components/TasksCard.tsx:125
+#: src/features/dev-tools/components/TasksCard.tsx:97
 msgid "Ran at:  {relativeDate} with errors"
 msgstr "Ran at:  {relativeDate} with errors"
 
@@ -757,7 +761,7 @@ msgstr "Restore Version"
 msgid "Rich text editor"
 msgstr "Rich text editor"
 
-#: src/features/dev-tools/components/TasksCard.tsx:76
+#: src/features/dev-tools/components/TasksCard.tsx:131
 msgid "Run Now"
 msgstr "Run Now"
 
@@ -769,7 +773,7 @@ msgstr "Save"
 msgid "Save your work"
 msgstr "Save your work"
 
-#: src/features/dev-tools/components/TasksCard.tsx:118
+#: src/features/dev-tools/components/TasksCard.tsx:90
 msgid "Scheduled at:  "
 msgstr "Scheduled at:  "
 
@@ -806,11 +810,13 @@ msgid "Session Mode"
 msgstr "Session Mode"
 
 #: src/app/components/MainMenuList.tsx:83
+#: src/app/components2/useMenuNavItems.ts:45
+#: src/app/components2/useMenuNavItems.ts:46
 #: src/app/pages/SettingsPage.tsx:15
 msgid "Settings"
 msgstr "Settings"
 
-#: src/features/dev-tools/components/TasksCard.tsx:145
+#: src/features/dev-tools/components/TasksCard.tsx:117
 #: src/features/notifications-ui/components/Notifications.tsx:94
 msgid "Show details"
 msgstr "Show details"
@@ -868,7 +874,12 @@ msgstr "Success!"
 msgid "Switch info"
 msgstr "Switch info"
 
+#: src/app/components2/useMenuNavItems.ts:39
+msgid "Sync"
+msgstr "Sync"
+
 #: src/app/components/MainMenuList.tsx:89
+#: src/app/components2/useMenuNavItems.ts:38
 #: src/app/pages/SynchronizationPage.tsx:15
 msgid "Synchronization & Backup"
 msgstr "Synchronization & Backup"
@@ -930,12 +941,17 @@ msgid "timed session "
 msgstr "timed session "
 
 #: src/app/components/MainMenuList.tsx:77
+#: src/app/components2/useMenuNavItems.ts:31
 msgid "Timed Writing"
 msgstr "Timed Writing"
 
 #: src/app/pages/WritingSessionPage.tsx:26
 msgid "Timed Writing Session"
 msgstr "Timed Writing Session"
+
+#: src/app/components2/useMenuNavItems.ts:32
+msgid "Timer"
+msgstr "Timer"
 
 #: src/features/collection-browser/components/SortFilter.tsx:37
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:48

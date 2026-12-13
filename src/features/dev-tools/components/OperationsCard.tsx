@@ -1,4 +1,5 @@
 import { getNativePersisters, space, store } from '@/core/db/store';
+import { notifsSvc } from '@/core/notifications/notifications.service';
 import { storageService } from '@/domain/space-merging/storage.service';
 import GenericExportFileButton from '@/shared/buttons/GenericExportFileButton';
 import GenericImportFileButton from '@/shared/buttons/GenericImportFileButton';
@@ -99,6 +100,9 @@ const OperationsCard = () => {
           }}
         >
           LOAD NATIVE
+        </IonButton>
+        <IonButton onClick={() => notifsSvc.send('info', 'test notif')}>
+          send notif
         </IonButton>
       </IonButtons>
     </IonCard>
