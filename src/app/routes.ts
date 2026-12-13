@@ -6,29 +6,25 @@ import collectionService from '@/domain/collection/collection.service';
 
 export const INIT_ROUTE = '/';
 
-export const COLLECTION_ROUTE = '/';
+export const COLLECTION_ROUTE = '/collection';
 export const SETTINGS_ROUTE = '/settings';
 export const SYNCHRONIZATION_ROUTE = '/synchronization';
-export const NOTIFICATIONS_ROUTE = '/notifications';
-export const ABOUT_ROUTE = '/about';
+export const WRITING_SESSION_ROUTE = '/write';
 export const DEV_TOOLS_ROUTE = '/devtools';
 
-export const FOLDER_ROUTE = '/collection';
-export const DOCUMENT_ROUTE = '/document';
 export const VERSION_ROUTE = '/version';
-
-export const WRITING_SESSION_ROUTE = '/write';
+export const NOTIFICATIONS_ROUTE = '/notifications';
 
 // TODO use URLSearchParams
 
 export const GET_FOLDER_ROUTE = (parent: string, query?: string | null) =>
-  `${FOLDER_ROUTE}?folder=${parent}${query ? '&query=' + encodeURI(query) : ''}`;
+  `${COLLECTION_ROUTE}?folder=${parent}${query ? '&query=' + encodeURI(query) : ''}`;
 export const GET_DOCUMENT_ROUTE = (
   parent: string,
   id: string,
   query?: string | null
 ) =>
-  `${DOCUMENT_ROUTE}?folder=${parent}&document=${id}${query ? '&query=' + encodeURI(query) : ''}`;
+  `${COLLECTION_ROUTE}?folder=${parent}&document=${id}${query ? '&query=' + encodeURI(query) : ''}`;
 
 export const GET_ITEM_ROUTE = (
   parent: string,
@@ -40,7 +36,7 @@ export const GET_ITEM_ROUTE = (
     : GET_FOLDER_ROUTE(parent, query);
 
 export const isCollectionRoute = (pathname: string) => {
-  return pathname === FOLDER_ROUTE || pathname === DOCUMENT_ROUTE;
+  return pathname === COLLECTION_ROUTE;
 };
 
 export const GET_UNKNOWN_ITEM_ROUTE = (

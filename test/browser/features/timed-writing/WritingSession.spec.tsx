@@ -1,4 +1,4 @@
-import { DOCUMENT_ROUTE } from '@/app/routes';
+import { COLLECTION_ROUTE } from '@/app/routes';
 import { DEFAULT_NOTEBOOK_ID } from '@/constants';
 import { store } from '@/core/db/store';
 import collectionService from '@/domain/collection/collection.service';
@@ -506,7 +506,7 @@ describe('WritingSession', () => {
 
       expect(navigateToList).toHaveLength(1);
       expect(navigateToList[0]).toBe(
-        `${DOCUMENT_ROUTE}?folder=${folId}&document=${docs[0].id}`
+        `${COLLECTION_ROUTE}?folder=${folId}&document=${docs[0].id}`
       );
     });
 
@@ -562,7 +562,7 @@ describe('WritingSession', () => {
 
       expect(navigateToList).toHaveLength(1);
       expect(navigateToList[0]).toBe(
-        `${DOCUMENT_ROUTE}?folder=${folId}&document=${docs[0].id}`
+        `${COLLECTION_ROUTE}?folder=${folId}&document=${docs[0].id}`
       );
     });
 
@@ -627,7 +627,7 @@ describe('WritingSession', () => {
 
       expect(navigateToList).toHaveLength(1);
       expect(navigateToList[0]).toBe(
-        `${DOCUMENT_ROUTE}?folder=${folId}&document=${docs[0].id}`
+        `${COLLECTION_ROUTE}?folder=${folId}&document=${docs[0].id}`
       );
     });
 

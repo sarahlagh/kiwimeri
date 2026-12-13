@@ -1,7 +1,7 @@
 import { DEFAULT_NOTEBOOK_ID } from '@/constants';
 import { createContext, use } from 'react';
 import { useSearchParams } from 'react-router';
-import { FOLDER_ROUTE } from '../routes';
+import { COLLECTION_ROUTE } from '../routes';
 
 type RouteContextSpec = {
   route: string; // without search params
@@ -11,7 +11,7 @@ type RouteContextSpec = {
 };
 
 export const RouteContext = createContext<RouteContextSpec | undefined>({
-  route: FOLDER_ROUTE,
+  route: COLLECTION_ROUTE,
   folder: DEFAULT_NOTEBOOK_ID
 });
 
