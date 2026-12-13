@@ -1,5 +1,7 @@
 import { APPICONS } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
+import { DeepSearchButton } from '@/features/search';
+import { MainSyncButton } from '@/features/synchronization-ui';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import {
@@ -21,6 +23,8 @@ type PageTemplateProps = {
   title: string;
   titleEditable?: boolean;
   onTitleEdited?: (textEdited: string) => void;
+  onSyncEnd?: (resp: { success: boolean }) => void;
+  headerEnd?: ReactNode;
 } & {
   readonly children?: ReactNode;
 };
@@ -29,6 +33,8 @@ const PageTemplate = ({
   title,
   titleEditable,
   onTitleEdited,
+  onSyncEnd,
+  headerEnd,
   children
 }: PageTemplateProps) => {
   const isWideEnough = useIsWideEnough();
@@ -56,10 +62,14 @@ const PageTemplate = ({
                   onTitleEdited(e.detail.value || '');
                 }
               }}
-            ></IonInput>
+            />
           )}
 
           <IonButtons slot="end">
+            <DeepSearchButton />
+            <MainSyncButton onSyncEnd={onSyncEnd} />
+            {headerEnd}
+
             {notifications.length > 0 && (
               <IonButton
                 color="danger"

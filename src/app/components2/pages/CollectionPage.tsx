@@ -1,11 +1,11 @@
 import { useRouteContext } from '@/app/context/RouteContext';
-import { APPMSG } from '@/constants';
+import { APPICONS, APPMSG } from '@/constants';
 import { useCurrentNotebook } from '@/features/collection-notebooks-ui';
 import { DocumentEditorHandle } from '@/features/document-editor';
 import Loading from '@/shared/components/Loading';
 import useItemTitle from '@/shared/hooks/useItemTitle';
 import { onTitleChangeFn } from '@/shared/misc/onTitleChangeFn';
-import { IonContent, IonNote } from '@ionic/react';
+import { IonButton, IonContent, IonIcon, IonNote } from '@ionic/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { lazy, Suspense, useRef, useState } from 'react';
 import PageTemplate from '../PageTemplate';
@@ -17,7 +17,7 @@ const DocumentEditor = lazy(() =>
 );
 
 const CollectionPage = () => {
-  const { i18n } = useLingui();
+  const { t, i18n } = useLingui();
   const editorRef = useRef<DocumentEditorHandle | null>(null);
   const routeCtx = useRouteContext();
   const notebook = useCurrentNotebook();
@@ -44,6 +44,16 @@ const CollectionPage = () => {
       title={title}
       titleEditable={true}
       onTitleEdited={onTitleChange}
+      headerEnd={
+        <IonButton
+          aria-label={t`show actions`}
+          onClick={() => {
+            setShowDocumentActions(!showDocumentActions);
+          }}
+        >
+          <IonIcon icon={APPICONS.itemActions}></IonIcon>
+        </IonButton>
+      }
     >
       <Suspense fallback={<Loading top="50%" />}>
         <DocumentEditor

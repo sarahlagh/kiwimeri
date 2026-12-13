@@ -16,7 +16,7 @@ import {
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ReactNode } from 'react';
 // eslint-disable-next-line no-restricted-imports
-import SyncRemoteButton from '../../SyncRemoteButton';
+import SyncRemoteButton from '../../components/SyncRemoteButton';
 
 export type RemoteGenericSettingsChildProps = {
   isPrimary: boolean;

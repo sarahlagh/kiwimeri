@@ -88,6 +88,7 @@ msgid "Align right"
 msgstr "Align right"
 
 #: src/app/components/MainHeader.tsx:79
+#: src/app/components2/MainSyncButton.tsx:44
 msgid "An error occurred during sync."
 msgstr "An error occurred during sync."
 
@@ -842,6 +843,10 @@ msgstr "Session Mode"
 #: src/app/pages/SettingsPage.tsx:15
 msgid "Settings"
 msgstr "Settings"
+
+#: src/app/components2/pages/CollectionPage.tsx:49
+msgid "show actions"
+msgstr "show actions"
 
 #: src/features/dev-tools/components/TasksCard.tsx:117
 #: src/features/notifications-ui/components/Notifications.tsx:95

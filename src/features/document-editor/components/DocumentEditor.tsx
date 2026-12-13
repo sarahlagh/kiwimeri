@@ -1,3 +1,4 @@
+import { GET_DOCUMENT_ROUTE } from '@/app/routes';
 import { APPICONS } from '@/constants';
 import { SpaceTables } from '@/core/db/store-constants';
 import { schedule } from '@/core/tasks/scheduler.service';
@@ -6,10 +7,20 @@ import collectionService from '@/domain/collection/collection.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import { writer } from '@/domain/document-edits/document-edits.service';
+import { SearchActionsToolbar } from '@/features/search';
 import { useHasLocalConflicts } from '@/features/synchronization-ui';
-import { IonContent, IonFab, IonFabButton, IonIcon } from '@ionic/react';
 import {
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonHeader,
+  IonIcon,
+  IonToolbar
+} from '@ionic/react';
+import {
+  lazy,
   RefObject,
+  Suspense,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -17,6 +28,7 @@ import {
   useRef,
   useState
 } from 'react';
+import { useNavigate } from 'react-router';
 
 import { useSearchQuery } from '@/app/context/RouteContext';
 import {
@@ -26,8 +38,15 @@ import {
   RichTextEditorHandle,
   serializeSelection
 } from '@/features/rich-text-editor';
+import { noop } from '@/shared/utils';
 import DocumentBottomSheet, { DocSheet } from './DocumentBottomSheet';
 import './DocumentEditor.scss';
+
+const ActionsFromDocumentEditorToolbar = lazy(() =>
+  import('@/features/collection-item-actions').then(m => ({
+    default: m.ActionsFromDocumentEditorToolbar
+  }))
+);
 
 export type DocumentEditorHandle = {
   refreshContent: () => void;
@@ -48,7 +67,7 @@ const DocumentEditor = (props: DocumentEditorProps) => {
   const editorRef = useRef<RichTextEditorHandle | null>(null);
   const [key, setKey] = useState(0);
 
-  const { docId, showActions = false, ref } = props;
+  const { docId, showActions = false, setShowActions = noop, ref } = props;
 
   const refreshContent = useCallback(() => {
     setKey(key + 1);
@@ -71,11 +90,14 @@ const DocumentEditor = (props: DocumentEditorProps) => {
     [editorRef, refreshContent]
   );
 
+  const parentId = collectionService.getItemParent(docId);
   const searchText = useSearchQuery() || '';
 
+  const navigate = useNavigate();
   const [showBottomSheet, setShowBottomSheet] = useState(showActions);
   const [bottomSheet, setBottomSheet] = useState<DocSheet>('info');
   const [toggleSearch, setToggleSearch] = useState(false);
+  const [toggleSearchAutoFocus, setToggleSearchAutoFocus] = useState(true);
   const hasConflicts = useHasLocalConflicts();
 
   useEffect(() => {
@@ -118,6 +140,48 @@ const DocumentEditor = (props: DocumentEditorProps) => {
 
   return (
     <>
+      <IonHeader>
+        {showActions && (
+          <Suspense
+            fallback={
+              <IonToolbar color="medium" style={{ height: 56 + 'px' }} />
+            }
+          >
+            <ActionsFromDocumentEditorToolbar
+              docId={docId}
+              onClose={(role, data) => {
+                if (role === 'info' || role === 'stats') {
+                  setBottomSheet(role);
+                  setShowBottomSheet(true);
+                  setShowActions(false);
+                } else if (role === 'restore') {
+                  refreshContent();
+                } else if (role === 'group') {
+                  navigate(data!);
+                } else {
+                  setShowActions(false);
+                }
+              }}
+              onSearch={() => {
+                setShowActions(false);
+                setToggleSearch(true);
+                setToggleSearchAutoFocus(true);
+              }}
+            />
+          </Suspense>
+        )}
+        {toggleSearch && (
+          <SearchActionsToolbar
+            searchText={searchText}
+            setToggleSearch={setToggleSearch}
+            toggleSearchAutoFocus={toggleSearchAutoFocus}
+            onValue={val => {
+              navigate(GET_DOCUMENT_ROUTE(parentId, docId, val));
+            }}
+          />
+        )}
+      </IonHeader>
+
       <IonContent>
         <RichTextEditor
           ref={editorRef}
