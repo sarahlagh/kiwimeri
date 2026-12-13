@@ -1,4 +1,4 @@
-import { IonContent } from '@ionic/react';
+import Loading from '@/shared/components/Loading';
 import { useLingui } from '@lingui/react/macro';
 import { lazy, Suspense } from 'react';
 import PageTemplate from '../PageTemplate';
@@ -13,11 +13,9 @@ const NotificationsPage = () => {
   const { t } = useLingui();
   return (
     <PageTemplate title={t`Notifications`}>
-      <IonContent>
-        <Suspense>
-          <Notifications />
-        </Suspense>
-      </IonContent>
+      <Suspense fallback={<Loading top="50%" />}>
+        <Notifications />
+      </Suspense>
     </PageTemplate>
   );
 };

@@ -1,4 +1,4 @@
-import { IonContent } from '@ionic/react';
+import Loading from '@/shared/components/Loading';
 import { useLingui } from '@lingui/react/macro';
 import { lazy, Suspense } from 'react';
 import PageTemplate from '../PageTemplate';
@@ -13,11 +13,9 @@ const SettingsPage = () => {
   const { t } = useLingui();
   return (
     <PageTemplate title={t`Settings`}>
-      <IonContent>
-        <Suspense>
-          <Settings />
-        </Suspense>
-      </IonContent>
+      <Suspense fallback={<Loading top="50%" />}>
+        <Settings />
+      </Suspense>
     </PageTemplate>
   );
 };

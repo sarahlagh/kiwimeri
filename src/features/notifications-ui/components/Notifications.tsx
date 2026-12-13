@@ -17,6 +17,7 @@ import {
   IonAlert,
   IonButton,
   IonButtons,
+  IonContent,
   IonIcon,
   IonItem,
   IonItemOption,
@@ -67,7 +68,7 @@ const Notifications = () => {
   } | null>(null);
 
   return (
-    <>
+    <IonContent>
       <IonList>
         {notifications.map(notif => (
           <IonItemSliding key={notif.id} data-testid={`notif-${notif.id}`}>
@@ -168,7 +169,7 @@ const Notifications = () => {
           ]}
         />
       )}
-    </>
+    </IonContent>
   );
 };
 export default Notifications;

@@ -1,5 +1,5 @@
 import useShowDevTools from '@/app/hooks/useShowDevTools';
-import { IonContent } from '@ionic/react';
+import Loading from '@/shared/components/Loading';
 import { useLingui } from '@lingui/react/macro';
 import { lazy, Suspense } from 'react';
 import PageTemplate from '../PageTemplate';
@@ -19,11 +19,9 @@ const DevToolsPage = () => {
   }
   return (
     <PageTemplate title={t`Dev Tools`}>
-      <IonContent>
-        <Suspense>
-          <DevTools />
-        </Suspense>
-      </IonContent>
+      <Suspense fallback={<Loading top="50%" />}>
+        <DevTools />
+      </Suspense>
     </PageTemplate>
   );
 };

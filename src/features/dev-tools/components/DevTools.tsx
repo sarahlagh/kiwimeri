@@ -10,6 +10,7 @@ import {
   IonCardContent,
   IonCardHeader,
   IonCardTitle,
+  IonContent,
   IonToggle
 } from '@ionic/react';
 import { Trans } from '@lingui/react/macro';
@@ -25,7 +26,7 @@ const DevTools = () => {
   const isWideEnough = useIsWideEnough();
 
   return (
-    <>
+    <IonContent>
       <IonCard>
         <IonCardContent>
           <IonToggle
@@ -72,7 +73,7 @@ const DevTools = () => {
       {!plt.isDev() && <LogsCard />}
 
       {!plt.isRelease() && <OperationsCard />}
-    </>
+    </IonContent>
   );
 };
 export default DevTools;

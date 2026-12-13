@@ -51,7 +51,7 @@ msgstr "A single folder has been detected inside your archive, would you like to
 msgid "About"
 msgstr "About"
 
-#: src/features/notifications-ui/components/Notifications.tsx:134
+#: src/features/notifications-ui/components/Notifications.tsx:135
 msgid "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 msgstr "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 
@@ -177,7 +177,7 @@ msgid "Choose where to save your work"
 msgstr "Choose where to save your work"
 
 #: src/features/dev-tools/components/TasksCard.tsx:164
-#: src/features/notifications-ui/components/Notifications.tsx:166
+#: src/features/notifications-ui/components/Notifications.tsx:167
 msgid "close"
 msgstr "close"
 
@@ -288,7 +288,7 @@ msgstr "deleted item"
 msgid "Dev Tools"
 msgstr "Dev Tools"
 
-#: src/features/dev-tools/components/DevTools.tsx:39
+#: src/features/dev-tools/components/DevTools.tsx:40
 msgid "Dev Tools Enabled"
 msgstr "Dev Tools Enabled"
 
@@ -560,11 +560,11 @@ msgstr "Manually backup or restore your app settings"
 msgid "Manually backup or restore your collection in the format of your choice"
 msgstr "Manually backup or restore your collection in the format of your choice"
 
-#: src/features/notifications-ui/components/Notifications.tsx:106
+#: src/features/notifications-ui/components/Notifications.tsx:107
 msgid "Mark read"
 msgstr "Mark read"
 
-#: src/features/notifications-ui/components/Notifications.tsx:116
+#: src/features/notifications-ui/components/Notifications.tsx:117
 msgid "Mark unread"
 msgstr "Mark unread"
 
@@ -601,7 +601,7 @@ msgstr "Name your new profile"
 msgid "Native Storage"
 msgstr "Native Storage"
 
-#: src/features/notifications-ui/components/Notifications.tsx:63
+#: src/features/notifications-ui/components/Notifications.tsx:64
 msgid "never"
 msgstr "never"
 
@@ -646,7 +646,7 @@ msgid "No tag yet"
 msgstr "No tag yet"
 
 #: src/features/dev-tools/components/TasksCard.tsx:47
-#: src/features/notifications-ui/components/Notifications.tsx:64
+#: src/features/notifications-ui/components/Notifications.tsx:65
 msgid "none"
 msgstr "none"
 
@@ -680,7 +680,7 @@ msgstr "Number of versions"
 msgid "ok"
 msgstr "ok"
 
-#: src/features/notifications-ui/components/Notifications.tsx:140
+#: src/features/notifications-ui/components/Notifications.tsx:141
 msgid "Open document"
 msgstr "Open document"
 
@@ -844,7 +844,7 @@ msgid "Settings"
 msgstr "Settings"
 
 #: src/features/dev-tools/components/TasksCard.tsx:117
-#: src/features/notifications-ui/components/Notifications.tsx:94
+#: src/features/notifications-ui/components/Notifications.tsx:95
 msgid "Show details"
 msgstr "Show details"
 
@@ -906,6 +906,7 @@ msgid "Sync"
 msgstr "Sync"
 
 #: src/app/components/MainMenuList.tsx:89
+#: src/app/components2/pages/SynchronizationPage.tsx:15
 #: src/app/components2/useMenuNavItems.ts:38
 #: src/app/pages/SynchronizationPage.tsx:15
 msgid "Synchronization & Backup"
@@ -972,6 +973,7 @@ msgstr "timed session "
 msgid "Timed Writing"
 msgstr "Timed Writing"
 
+#: src/app/components2/pages/WritingSessionPage.tsx:15
 #: src/app/pages/WritingSessionPage.tsx:26
 msgid "Timed Writing Session"
 msgstr "Timed Writing Session"
