@@ -126,6 +126,7 @@ const CollectionItemBrowserListToolbar = ({
             <ImportItemsButton parent={folderId} />
 
             <IonButton
+              aria-label={t`Add folder`}
               onClick={() => {
                 collectionService.addFolder(folderId);
               }}
@@ -133,6 +134,7 @@ const CollectionItemBrowserListToolbar = ({
               <IonIcon aria-hidden="true" icon={APPICONS.addFolder} />
             </IonButton>
             <IonButton
+              aria-label={t`Add document`}
               onClick={() => {
                 collectionService.addDocument(folderId);
               }}

@@ -1,22 +1,15 @@
-import { appConfig } from '@/config';
-import { APPICONS, MAIN_CONTENT_ID } from '@/constants';
-import { deviceSettings } from '@/domain/device-settings/device-settings.service';
-import CatchClickLabel from '@/shared/components/CatchClickLabel';
-import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
+import { APPICONS, DEFAULT_NOTEBOOK_ID, MAIN_CONTENT_ID } from '@/constants';
 import {
   IonButton,
   IonButtons,
-  IonContent,
-  IonFooter,
   IonHeader,
   IonIcon,
-  IonItem,
-  IonList,
   IonMenu,
   IonToolbar
 } from '@ionic/react';
 import { Dispatch, SetStateAction } from 'react';
 
+import { CollectionItemBrowserList } from '@/features/collection-browser';
 import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
@@ -27,10 +20,6 @@ import { useMenuNavItems } from './useMenuNavItems';
 type MenuHeaderProps = {
   setIsMinified: (isMinified: boolean) => void;
 };
-
-const AppIcon = () => (
-  <IonIcon slot="start" src="icon.svg" style={{ fontSize: '26px' }} />
-);
 
 const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
   const { i18n } = useLingui();
@@ -54,7 +43,7 @@ const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
           className={`tab-button ${route === appPage.url ? 'active' : ''}`}
           disabled={route === appPage.url}
           key={appPage.key}
-          style={{ margin: '8px 4px' }}
+          style={{ margin: '12px 4px' }}
           onClick={() => {
             navigate(appPage.url);
           }}
@@ -110,7 +99,6 @@ export type MainMenuProps = {
 };
 
 const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
-  const theme = useDeviceSetting('theme');
   const [isMinified, setIsMinified] = minified;
 
   return (
@@ -124,51 +112,7 @@ const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
       {!isMinified && <MenuHeaderExpanded setIsMinified={setIsMinified} />}
 
       {!isMinified && (
-        <>
-          <IonContent>
-            <IonList>
-              <IonItem>TODO</IonItem>
-            </IonList>
-          </IonContent>
-
-          <IonFooter>
-            <IonToolbar>
-              <IonItem slot="start" lines="none">
-                <CatchClickLabel
-                  goalClicks={7}
-                  onFinalClick={() => {
-                    deviceSettings.set('showDevTools', true);
-                  }}
-                >
-                  {appConfig.KIWIMERI_VERSION}
-                </CatchClickLabel>
-              </IonItem>
-              <IonButtons slot="end">
-                <IonButton
-                  onClick={() => {
-                    deviceSettings.setTheme(
-                      theme === 'dark' ? 'light' : 'dark'
-                    );
-                  }}
-                >
-                  {theme === 'light' && (
-                    <IonIcon icon={APPICONS.themeLight}></IonIcon>
-                  )}
-                  {theme === 'dark' && (
-                    <IonIcon icon={APPICONS.themeDark}></IonIcon>
-                  )}
-                </IonButton>
-              </IonButtons>
-            </IonToolbar>
-          </IonFooter>
-        </>
-      )}
-      {isMinified && (
-        <IonFooter>
-          <IonToolbar style={{ paddingLeft: '14px' }}>
-            <AppIcon />
-          </IonToolbar>
-        </IonFooter>
+        <CollectionItemBrowserList parentId={DEFAULT_NOTEBOOK_ID} />
       )}
     </IonMenu>
   );

@@ -47,9 +47,6 @@ const MainLayout2 = () => {
       className={isMinified ? 'minified-menu' : ''}
       when={'md'}
       contentId={MAIN_CONTENT_ID}
-      onIonSplitPaneVisible={event => {
-        console.debug('visible', event.detail.visible);
-      }}
     >
       <MainMenu minifiedState={[isMinified, setIsMinified]} />
       <IonPage id={MAIN_CONTENT_ID}>

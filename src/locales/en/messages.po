@@ -47,6 +47,10 @@ msgstr "a notebook"
 msgid "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 msgstr "A single folder has been detected inside your archive, would you like to remove it and only import its content?"
 
+#: src/features/settings-ui/components/About.tsx:29
+msgid "About"
+msgstr "About"
+
 #: src/features/notifications-ui/components/Notifications.tsx:134
 msgid "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 msgstr "Acknowledged at: {ackAt} </br> Context: {contextStr}"
@@ -58,6 +62,14 @@ msgstr "add a note"
 #: src/features/synchronization-ui/settings-ui/components/RemotesSettings.tsx:105
 msgid "Add config"
 msgstr "Add config"
+
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:137
+msgid "Add document"
+msgstr "Add document"
+
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:129
+msgid "Add folder"
+msgstr "Add folder"
 
 #: src/features/rich-text-editor/toolbar/TextAlignSection.tsx:24
 msgid "Align center"
@@ -94,6 +106,10 @@ msgstr "AO3"
 #: src/features/ao3-html-ui/components/ViewAo3HtmlModal.tsx:28
 msgid "AO3 Viewer"
 msgstr "AO3 Viewer"
+
+#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:50
+msgid "Apply dark theme"
+msgstr "Apply dark theme"
 
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:165
 msgid "Archive is empty"
@@ -198,7 +214,7 @@ msgid "Confirm"
 msgstr "Confirm"
 
 #: src/constants.ts:154
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:152
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:154
 msgid "Conflicts"
 msgstr "Conflicts"
 
@@ -276,7 +292,7 @@ msgstr "Dev Tools"
 msgid "Dev Tools Enabled"
 msgstr "Dev Tools Enabled"
 
-#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:23
+#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:24
 msgid "Device Settings"
 msgstr "Device Settings"
 
@@ -385,6 +401,10 @@ msgstr "Format {formatType}"
 msgid "go to current folder"
 msgstr "go to current folder"
 
+#: src/features/settings-ui/components/About.tsx:47
+msgid "go to Dev Tools"
+msgstr "go to Dev Tools"
+
 #: src/features/rich-text-editor/toolbar/BlockFormatSection.tsx:70
 msgid "Header {level}"
 msgstr "Header {level}"
@@ -474,7 +494,7 @@ msgstr "Kiwimeri format (content only)"
 msgid "Kiwimeri format (with history & stats)"
 msgstr "Kiwimeri format (with history & stats)"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:151
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:153
 msgid "Last consulted documents"
 msgstr "Last consulted documents"
 
@@ -483,7 +503,7 @@ msgstr "Last consulted documents"
 msgid "Last Updated"
 msgstr "Last Updated"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:150
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:152
 msgid "Last updated documents"
 msgstr "Last updated documents"
 
@@ -660,9 +680,9 @@ msgstr "ok"
 msgid "Open document"
 msgstr "Open document"
 
-#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:26
-msgid "Options for the currently selected device. These options are local-only."
-msgstr "Options for the currently selected device. These options are local-only."
+#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:27
+msgid "Options for the currently selected device. These options will not be synchronized."
+msgstr "Options for the currently selected device. These options will not be synchronized."
 
 #: src/features/settings-ui/components/CurrentSpaceSettings.tsx:33
 msgid "Options for the currently selected space. Some can still be overriden per notebook and per folder."
@@ -718,7 +738,7 @@ msgstr "Read Mode"
 msgid "Redo"
 msgstr "Redo"
 
-#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:38
+#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:39
 msgid "Remember last route"
 msgstr "Remember last route"
 
@@ -783,7 +803,7 @@ msgstr "Scheduled at:  "
 msgid "Scheduled Tasks"
 msgstr "Scheduled Tasks"
 
-#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:44
+#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:45
 msgid "Scroll to the last position in document"
 msgstr "Scroll to the last position in document"
 
@@ -1006,7 +1026,7 @@ msgstr "US"
 msgid "Username"
 msgstr "Username"
 
-#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:39
+#: src/features/settings-ui/components/CurrentDeviceSettings.tsx:40
 msgid "When enabled, when you open the app you will be redirected to the last document you were working on instead of the root of the current space."
 msgstr "When enabled, when you open the app you will be redirected to the last document you were working on instead of the root of the current space."
 

@@ -14,6 +14,7 @@ import { EditConfigList } from './EditConfigList';
 const CurrentDeviceSettings = () => {
   const defaultRememberLastRoute = useDeviceSetting('rememberLastRoute');
   const defaultResumeLastSelection = useDeviceSetting('resumeLastSelection');
+  const theme = useDeviceSetting('theme');
   const { t } = useLingui();
 
   return (
@@ -24,8 +25,8 @@ const CurrentDeviceSettings = () => {
         </IonCardTitle>
         <IonCardSubtitle>
           <Trans>
-            Options for the currently selected device. These options are
-            local-only.
+            Options for the currently selected device. These options will not be
+            synchronized.
           </Trans>
         </IonCardSubtitle>
       </IonCardHeader>
@@ -43,14 +44,24 @@ const CurrentDeviceSettings = () => {
               key: 'resumeLastSelection',
               label: t`Scroll to the last position in document`,
               type: 'boolean'
+            },
+            {
+              key: 'darkThemeOn',
+              label: t`Apply dark theme`,
+              type: 'boolean'
             }
           ]}
           initialState={{
             rememberLastRoute: defaultRememberLastRoute,
-            resumeLastSelection: defaultResumeLastSelection
+            resumeLastSelection: defaultResumeLastSelection,
+            darkThemeOn: theme === 'dark'
           }}
           onChange={(key, val) => {
-            deviceSettings.set(key as SpaceValue, val);
+            if (key === 'darkThemeOn') {
+              deviceSettings.setTheme(val ? 'dark' : 'light');
+            } else {
+              deviceSettings.set(key as SpaceValue, val);
+            }
           }}
         />
       </IonCardContent>
