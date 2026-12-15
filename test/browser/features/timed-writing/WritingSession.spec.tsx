@@ -460,7 +460,7 @@ describe('WritingSession', () => {
     test('in save modal chose can chose to create a new document under current folder', async () => {
       const folId = collectionService.addFolder(DEFAULT_NOTEBOOK_ID);
       const docId = collectionService.addDocument(folId);
-      resumeService.setLastFolder(folId);
+      resumeService.setRootLastFolder(folId);
 
       deviceSettings.set('defaultTimedDuration', 1);
       deviceSettings.set('defaultTimedMode', 'less-dangerous');
@@ -574,7 +574,7 @@ describe('WritingSession', () => {
         getNewParsedContent('hello world'),
         true
       );
-      resumeService.setLastFolder(folId);
+      resumeService.setRootLastFolder(folId);
 
       deviceSettings.set('defaultTimedDuration', 1);
       deviceSettings.set('defaultTimedMode', 'less-dangerous');

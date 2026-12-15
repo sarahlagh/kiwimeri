@@ -27,9 +27,9 @@ const QuickGroupButton = ({ id, type, onClose }: QuickGroupButtonProps) => {
       onClick={() => {
         console.log('will group document', id);
         // create folder and put current doc in it
-        const folder = resumeService.getCurrentFolder();
+        const folderId = resumeService.getRootLastFolder();
         const title = collectionService.getItemTitle(id);
-        const { item } = collectionService.getNewFolderObj(folder);
+        const { item } = collectionService.getNewFolderObj(folderId);
         item.title = title;
         const newParent = collectionService.saveItem(item);
         collectionService.setItemParent(id, newParent);

@@ -21,15 +21,19 @@ export type NotebookResumeState = {
   lastDocument?: Id;
 };
 
+export type RootResumeState = NotebookResumeState & {
+  lastFolder: Id; // always on
+};
+
 export type CollectionResumeStateRow = Partial<
-  DocumentResumeState & NotebookResumeState
+  DocumentResumeState & RootResumeState
 >;
 
 export const resumeStateSchema = {
   // document
   lastSelection: { type: 'object' },
   lastSelectedNoteId: { type: 'string' },
-  // notebook
+  // root
   lastFolder: { type: 'string' },
   lastDocument: { type: 'string' }
 } as const satisfies Record<keyof CollectionResumeStateRow, CellSchema>;

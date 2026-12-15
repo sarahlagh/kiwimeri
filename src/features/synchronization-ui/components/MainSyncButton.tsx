@@ -45,9 +45,9 @@ const MainSyncButton = ({
     }
     setIsSyncing(false);
     if (_onSyncEnd) _onSyncEnd(resp);
-    const currentFolder = resumeService.getCurrentFolder();
-    if (!collectionService.itemExists(currentFolder)) {
-      console.debug('current folder deleted', currentFolder);
+    const currentFolderId = resumeService.getRootLastFolder();
+    if (!collectionService.itemExists(currentFolderId)) {
+      console.debug('current folder deleted', currentFolderId);
       // soft refresh, InitialRoutingProvider will do the rest
       navigate(location);
     }

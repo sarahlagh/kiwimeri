@@ -8,7 +8,6 @@ import { ROOT_COLLECTION } from '@/constants';
 import collectionService from '@/domain/collection/collection.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
-import { useCurrentNotebook } from '@/features/collection-notebooks-ui';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import { ReactNode, useEffect, useMemo } from 'react';
 import { Navigate, useLocation } from 'react-router';
@@ -25,7 +24,6 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   'use no memo';
 
   const location = useLocation();
-  const notebookId = useCurrentNotebook();
   const rememberLastRoute = useDeviceSetting('rememberLastRoute');
 
   const searchParams = new URLSearchParams(location.search);
@@ -45,18 +43,22 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   );
 
   useEffect(() => {
-    if (isCollectionRoute(route)) {
-      resumeService.setLastFolder(folderId || notebookId);
-      resumeService.setLastDocument(documentId);
+    if (isCollectionRoute(route) && folderId) {
+      resumeService.setRootLastFolder(folderId);
+      resumeService.setRootLastDocument(documentId);
     }
-  }, [route, folderId, documentId, notebookId]);
+  }, [route, folderId, documentId]);
+
+  const state = resumeService.getRootResumeState();
+  const nearestNotebookId = notebooksService.getNearestNotebookId(
+    state.lastFolder
+  );
 
   if (route === INIT_ROUTE) {
-    let target = GET_FOLDER_ROUTE(notebookId);
+    let target = GET_FOLDER_ROUTE(nearestNotebookId);
     if (rememberLastRoute) {
-      const state = resumeService.getNotebookResumeState(notebookId);
-      const document = state?.lastDocument;
-      const folder = state?.lastFolder || notebookId;
+      const document = state.lastDocument;
+      const folder = state.lastFolder;
 
       if (document && collectionService.itemExists(document)) {
         target = GET_DOCUMENT_ROUTE(folder, document);
@@ -69,8 +71,8 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   if (isCollectionRoute(route)) {
     // if no folder, or if folder but doesn't exist
     if (!folderId || !collectionService.itemExists(folderId)) {
-      if (collectionService.itemExists(notebookId)) {
-        return <Navigate to={GET_FOLDER_ROUTE(notebookId)} replace />;
+      if (collectionService.itemExists(nearestNotebookId)) {
+        return <Navigate to={GET_FOLDER_ROUTE(nearestNotebookId)} replace />;
       }
       // current notebook doesn't exist, fallback to first
       const newNotebookId =

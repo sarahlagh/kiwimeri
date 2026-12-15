@@ -46,7 +46,7 @@ const SaveSessionModal = ({ onClose }: SaveSessionModalProps) => {
 
   const query = useFetchBrowsableItemsQuery(
     'SaveSessionModal',
-    resumeService.getCurrentFolder()
+    resumeService.getRootLastFolder()
   );
   const [parentId, setParentId] = useFetchBrowsableItemsQueryParamsState(query);
   const items = useQueryResults(query);

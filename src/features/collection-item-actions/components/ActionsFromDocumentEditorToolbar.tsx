@@ -28,8 +28,8 @@ const ActionsFromDocumentEditorToolbar = ({
   onSearch
 }: ActionsFromDocumentEditorToolbarProps) => {
   const type = CollectionItemType.document;
-  const folder = resumeService.getCurrentFolder();
-  const fallbackRoute = GET_FOLDER_ROUTE(folder);
+  const folderId = resumeService.getRootLastFolder();
+  const fallbackRoute = GET_FOLDER_ROUTE(folderId);
 
   const showStats = settingsService.getNotebookDefaultStatsEnabled();
 

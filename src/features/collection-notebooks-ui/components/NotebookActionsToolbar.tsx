@@ -13,8 +13,8 @@ const NotebookActionsToolbar = ({
   id,
   onClose
 }: NotebookActionsToolbarProps) => {
-  const folder = resumeService.getCurrentFolder();
-  const fallbackRoute = GET_FOLDER_ROUTE(folder);
+  const folderId = resumeService.getRootLastFolder();
+  const fallbackRoute = GET_FOLDER_ROUTE(folderId);
 
   return (
     <IonToolbar color="medium" style={{ height: 56 + 'px' }}>

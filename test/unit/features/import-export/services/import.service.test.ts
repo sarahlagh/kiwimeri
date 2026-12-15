@@ -685,7 +685,7 @@ describe('import service', () => {
     });
 
     it('should handle case where default notebook has been changed', async () => {
-      resumeService.setLastFolder(nId);
+      resumeService.setRootLastFolder(nId);
       notebooksService.deleteNotebook(DEFAULT_NOTEBOOK_ID);
 
       const zipData = await readZip('zips_with_meta', 'Space.zip', {});

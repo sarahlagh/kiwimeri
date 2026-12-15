@@ -6,7 +6,7 @@ import { CollectionItemType } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
 import { Notebook, NotebookSort } from '@/domain/collection/notebooks';
 import { resumeService } from '@/domain/collection/resume-state.service';
-import { getUniqueId } from 'tinybase/with-schemas';
+import { getUniqueId, Id } from 'tinybase/with-schemas';
 import { settingsService } from './collection-settings.service';
 import fetchItemsQuery from './queries/fetchItemsQuery';
 
@@ -15,16 +15,21 @@ const P = SpaceTables.ProjectedState;
 
 class NotebooksService {
   public initNotebooks() {
-    if (!this.hasOneNotebook()) {
+    const firstNotebook = this.getOneNotebook();
+    if (!firstNotebook) {
       console.log('[storage] no local notebooks detected, creating default');
       this.addDefaultNotebook();
       this.setCurrentNotebook(DEFAULT_NOTEBOOK_ID);
-      resumeService.setLastFolder(DEFAULT_NOTEBOOK_ID);
+    }
+    if (!resumeService.hasRootLastFolder()) {
+      const notebookId = firstNotebook?.id || DEFAULT_NOTEBOOK_ID;
+      resumeService.setRootLastFolder(notebookId);
     }
   }
 
-  public hasOneNotebook() {
-    return this.getNotebooks().length > 0;
+  private getOneNotebook() {
+    const notebooks = this.getNotebooks();
+    return notebooks.length > 0 ? notebooks[0] : null;
   }
 
   private addDefaultNotebook() {
@@ -98,6 +103,10 @@ class NotebooksService {
       sort.by,
       sort.descending
     );
+  }
+
+  public getNearestNotebookId(itemId: Id) {
+    return space.getCell(P, itemId, 'nearestNotebookId');
   }
 }
 

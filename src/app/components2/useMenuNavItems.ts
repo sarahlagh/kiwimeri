@@ -1,5 +1,4 @@
 import { APPICONS } from '@/constants';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
@@ -26,12 +25,8 @@ const pages: AppPage[] = [
     title: msg`Collection`,
     shortTitle: msg`Home`,
     url: () => {
-      const notebookId = notebooksService.getCurrentNotebook();
-      const resumeState = resumeService.getNotebookResumeState();
-      return GET_ITEM_ROUTE(
-        resumeState?.lastFolder || notebookId,
-        resumeState?.lastDocument
-      );
+      const resumeState = resumeService.getRootResumeState();
+      return GET_ITEM_ROUTE(resumeState.lastFolder, resumeState.lastDocument);
     },
     icon: APPICONS.collectionPage
   },

@@ -11,7 +11,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 describe('notebooks service', () => {
   it(`should always create a default notebook`, () => {
-    expect(notebooksService.hasOneNotebook()).toBe(true);
     expect(notebooksService.getCurrentNotebook()).toBeDefined();
     const notebooks = notebooksService.getNotebooks();
     expect(notebooks).toHaveLength(1);

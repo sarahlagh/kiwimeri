@@ -1,10 +1,10 @@
+import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { Id } from 'tinybase/with-schemas';
 import {
   DocumentResumeState,
-  NotebookResumeState,
+  RootResumeState,
   SerializedSelection
 } from './resume-state';
 
@@ -12,59 +12,64 @@ const RS = SpaceTables.ResumeState;
 
 class ResumeStateService {
   public setLastSelection(
-    itemId: Id,
+    docId: Id,
     lastSelection: SerializedSelection | null
   ) {
     if (!lastSelection) {
-      space.delCell(RS, itemId, 'lastSelection');
+      space.delCell(RS, docId, 'lastSelection');
     } else {
-      space.setCell(RS, itemId, 'lastSelection', lastSelection);
+      space.setCell(RS, docId, 'lastSelection', lastSelection);
     }
   }
 
-  public setLastSelectedNote(itemId: Id, noteId: Id | null) {
+  public setLastSelectedNote(docId: Id, noteId: Id | null) {
     if (!noteId) {
-      space.delCell(RS, itemId, 'lastSelectedNoteId');
+      space.delCell(RS, docId, 'lastSelectedNoteId');
     } else {
-      space.setCell(RS, itemId, 'lastSelectedNoteId', noteId);
+      space.setCell(RS, docId, 'lastSelectedNoteId', noteId);
     }
   }
 
-  public setLastDocument(document: Id | null | undefined) {
-    const notebookId = notebooksService.getCurrentNotebook();
-    if (!document) {
-      space.delCell(RS, notebookId, 'lastDocument');
+  public setRootLastDocument(docId: Id | null | undefined) {
+    if (!docId) {
+      space.delCell(RS, ROOT_COLLECTION, 'lastDocument');
     } else {
-      space.setCell(RS, notebookId, 'lastDocument', document);
+      space.setCell(RS, ROOT_COLLECTION, 'lastDocument', docId);
     }
   }
 
-  public setLastFolder(folder: Id) {
-    const notebookId = notebooksService.getCurrentNotebook();
-    space.setCell(RS, notebookId, 'lastFolder', folder);
+  public setRootLastFolder(folder: Id) {
+    space.setCell(RS, ROOT_COLLECTION, 'lastFolder', folder);
   }
 
-  public getDocumentResumeState(itemId: Id): DocumentResumeState | null {
-    if (!space.hasRow(RS, itemId)) {
+  public getDocumentResumeState(docId: Id): DocumentResumeState | null {
+    if (!space.hasRow(RS, docId)) {
       return null;
     }
-    return space.getRow(RS, itemId) as DocumentResumeState;
+    return space.getRow(RS, docId) as DocumentResumeState;
   }
 
-  public getNotebookResumeState(notebookId?: Id): NotebookResumeState | null {
-    if (!notebookId) notebookId = notebooksService.getCurrentNotebook();
-    if (!space.hasRow(RS, notebookId)) {
+  public hasRootLastFolder() {
+    return space.hasCell(RS, ROOT_COLLECTION, 'lastFolder');
+  }
+
+  public getRootResumeState(): RootResumeState {
+    // notebooks checked on app init, trust it
+    return space.getRow(RS, ROOT_COLLECTION) as RootResumeState;
+  }
+
+  public getRootLastFolder() {
+    // checked on app init, trust it
+    return (
+      space.getCell(RS, ROOT_COLLECTION, 'lastFolder') || DEFAULT_NOTEBOOK_ID
+    );
+  }
+
+  public getRootLastDocument() {
+    if (!space.hasRow(RS, ROOT_COLLECTION)) {
       return null;
     }
-    return space.getRow(RS, notebookId) as NotebookResumeState;
-  }
-
-  public getCurrentFolder() {
-    const notebookId = notebooksService.getCurrentNotebook();
-    if (!space.hasRow(RS, notebookId)) {
-      return notebookId;
-    }
-    return space.getCell(RS, notebookId, 'lastFolder') || notebookId;
+    return space.getCell(RS, ROOT_COLLECTION, 'lastDocument');
   }
 }
 

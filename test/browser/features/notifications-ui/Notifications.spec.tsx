@@ -197,7 +197,7 @@ describe('Notifications', () => {
       await openDocumentBtn.click();
 
       expect(navigateToList).toHaveLength(1);
-      expect(navigateToList[0]).toBe(`/document?folder=0&document=${docId}`);
+      expect(navigateToList[0]).toBe(`/collection?folder=0&document=${docId}`);
     });
 
     test('click on info offers Open Document button if context allows it (annotation)', async () => {
@@ -221,7 +221,7 @@ describe('Notifications', () => {
       await openDocumentBtn.click();
 
       expect(navigateToList).toHaveLength(1);
-      expect(navigateToList[0]).toBe(`/document?folder=0&document=${docId}`);
+      expect(navigateToList[0]).toBe(`/collection?folder=0&document=${docId}`);
     });
 
     test('click on info does not offer Open Document button if context missing', async () => {

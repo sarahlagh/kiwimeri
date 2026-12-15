@@ -11,10 +11,7 @@ import { Dispatch, SetStateAction } from 'react';
 
 import { resumeService } from '@/domain/collection/resume-state.service';
 import { CollectionItemBrowserList } from '@/features/collection-browser';
-import {
-  NotebooksBrowserList,
-  useCurrentNotebook
-} from '@/features/collection-notebooks-ui';
+import { NotebooksBrowserList } from '@/features/collection-notebooks-ui';
 import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
@@ -121,11 +118,7 @@ export type MainMenuProps = {
 
 const MainMenu = ({ minifiedState, mode = 'browser' }: MainMenuProps) => {
   const [isMinified, setIsMinified] = minifiedState;
-  const notebookId = useCurrentNotebook();
-  const parentId =
-    useCurrentFolder() ||
-    resumeService.getNotebookResumeState(notebookId)?.lastFolder ||
-    notebookId;
+  const parentId = useCurrentFolder() || resumeService.getRootLastFolder();
 
   return (
     <IonMenu
