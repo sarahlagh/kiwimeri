@@ -155,9 +155,11 @@ const modeLabels = defineI18nMap<BrowserQueryMode>([
 
 type CollectionItemBrowserListProps = {
   parentId: string;
+  showRoot?: boolean;
 };
 const PrivateCollectionItemBrowserList = ({
-  parentId: folderId
+  parentId: folderId,
+  showRoot = false
 }: CollectionItemBrowserListProps) => {
   const navigate = useNavigate();
   const { i18n } = useLingui();
@@ -200,6 +202,8 @@ const PrivateCollectionItemBrowserList = ({
         <>
           {currentMode === 'browser' ? (
             <CollectionItemBreadcrumb
+              minBreadcrumb={showRoot ? 1 : 2}
+              showRoot={showRoot}
               folderId={folderId}
               onClick={item => {
                 navigate(GET_ITEM_ROUTE(item, openedDocument, query));
@@ -266,10 +270,16 @@ const PrivateCollectionItemBrowserList = ({
   );
 };
 
-export const CollectionItemBrowserList = () => {
+export const CollectionItemBrowserList = ({
+  showRoot
+}: Partial<CollectionItemBrowserListProps>) => {
   const parentId = useCurrentFolder();
   return (
-    <PrivateCollectionItemBrowserList key={parentId} parentId={parentId} />
+    <PrivateCollectionItemBrowserList
+      key={parentId}
+      parentId={parentId}
+      showRoot={showRoot}
+    />
   );
 };
 export default CollectionItemBrowserList;

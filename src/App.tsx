@@ -24,8 +24,7 @@ import TinybaseProvider from './app/providers/TinybaseProvider';
 import { ToastProvider } from './app/providers/ToastProvider';
 
 import { BrowserRouter } from 'react-router';
-import MainLayout2 from './app/components2/MainLayout';
-import InitialRoutingProvider from './app/providers/InitialRoutingProvider';
+import AppRoutes from './app/AppRoutes';
 import { plt } from './core/infra/platform.service';
 import './core/infra/polyfills/capacitor-http-fetch-polyfill';
 import './core/infra/polyfills/log-polyfill';
@@ -46,9 +45,7 @@ const App = () => {
           <ToastProvider>
             <BrowserRouter>
               <IonApp className={plt.getPlatform()}>
-                <InitialRoutingProvider>
-                  <MainLayout2 />
-                </InitialRoutingProvider>
+                <AppRoutes />
               </IonApp>
             </BrowserRouter>
           </ToastProvider>

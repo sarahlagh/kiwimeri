@@ -9,11 +9,15 @@ import { notifsSvc } from '@/core/notifications/notifications.service';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
-import AppRouterOutlet from '../AppRouterOutlet';
+import { Outlet } from 'react-router';
 import { useToastContext } from '../context/ToastContext';
+import { LayoutMode } from '../routes';
 import './MainLayout.scss';
 
-const MainLayout2 = () => {
+type MainLayoutProps = {
+  mode?: LayoutMode;
+};
+const MainLayout = ({ mode = 'browser' }: MainLayoutProps) => {
   const [isMinified, setIsMinified] = useState(false);
   useLoadQuery(fetchNotificationsQuery, { all: true });
 
@@ -48,12 +52,12 @@ const MainLayout2 = () => {
       when={'md'}
       contentId={MAIN_CONTENT_ID}
     >
-      <MainMenu minifiedState={[isMinified, setIsMinified]} />
+      <MainMenu minifiedState={[isMinified, setIsMinified]} mode={mode} />
       <IonPage id={MAIN_CONTENT_ID}>
-        <AppRouterOutlet />
+        <Outlet />
       </IonPage>
     </IonSplitPane>
   );
 };
 
-export default MainLayout2;
+export default MainLayout;

@@ -63,7 +63,6 @@ import {
   warningOutline
 } from 'ionicons/icons';
 
-export const MENU_ID = 'main-menu';
 export const MAIN_CONTENT_ID = 'main-content';
 
 export const DEFAULT_NOTEBOOK_ID = '0';

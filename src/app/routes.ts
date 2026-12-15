@@ -4,7 +4,13 @@ import {
 } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
 
+export type LayoutMode = 'browser' | 'notebooks';
+
+/** initial route when app loads */
 export const INIT_ROUTE = '/';
+
+/** no-document-selected route */
+export const START_ROUTE = '/start';
 
 export const COLLECTION_ROUTE = '/collection';
 export const SETTINGS_ROUTE = '/settings';
@@ -15,10 +21,11 @@ export const DEV_TOOLS_ROUTE = '/devtools';
 export const VERSION_ROUTE = '/version';
 export const NOTIFICATIONS_ROUTE = '/notifications';
 
-// TODO use URLSearchParams
+// TODO use URLSearchParams: `${START_ROUTE}?${new URLSearchParams({ parent }).toString()}
 
 export const GET_FOLDER_ROUTE = (parent: string, query?: string | null) =>
-  `${COLLECTION_ROUTE}?folder=${parent}${query ? '&query=' + encodeURI(query) : ''}`;
+  `${START_ROUTE}?folder=${parent}${query ? '&query=' + encodeURI(query) : ''}`;
+
 export const GET_DOCUMENT_ROUTE = (
   parent: string,
   id: string,

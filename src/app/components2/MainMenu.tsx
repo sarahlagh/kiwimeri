@@ -10,11 +10,13 @@ import {
 import { Dispatch, SetStateAction } from 'react';
 
 import { CollectionItemBrowserList } from '@/features/collection-browser';
+import { NotebooksBrowserList } from '@/features/collection-notebooks-ui';
 import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
 import { useLocation, useNavigate } from 'react-router';
 import { useCurrentRoute } from '../context/RouteContext';
+import { LayoutMode } from '../routes';
 import './MainMenu.scss';
 import { useMenuNavItems } from './useMenuNavItems';
 
@@ -110,10 +112,11 @@ export type MainMenuHandle = {
 
 export type MainMenuProps = {
   minifiedState: [boolean, Dispatch<SetStateAction<boolean>>];
+  mode?: LayoutMode;
 };
 
-const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
-  const [isMinified, setIsMinified] = minified;
+const MainMenu = ({ minifiedState, mode = 'browser' }: MainMenuProps) => {
+  const [isMinified, setIsMinified] = minifiedState;
 
   return (
     <IonMenu
@@ -125,7 +128,10 @@ const MainMenu = ({ minifiedState: minified }: MainMenuProps) => {
       {isMinified && <MenuHeaderMinified setIsMinified={setIsMinified} />}
       {!isMinified && <MenuHeaderExpanded setIsMinified={setIsMinified} />}
 
-      {!isMinified && <CollectionItemBrowserList />}
+      {!isMinified && mode === 'browser' && (
+        <CollectionItemBrowserList showRoot={true} />
+      )}
+      {!isMinified && mode === 'notebooks' && <NotebooksBrowserList />}
     </IonMenu>
   );
 };

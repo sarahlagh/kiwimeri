@@ -1,12 +1,13 @@
 import { useRouteContext } from '@/app/context/RouteContext';
-import { APPICONS, APPMSG } from '@/constants';
+import { APPICONS } from '@/constants';
+import { CollectionItemBrowserList } from '@/features/collection-browser';
 import { useCurrentNotebook } from '@/features/collection-notebooks-ui';
 import { DocumentEditorHandle } from '@/features/document-editor';
 import Loading from '@/shared/components/Loading';
 import useItemTitle from '@/shared/hooks/useItemTitle';
 import { onTitleChangeFn } from '@/shared/misc/onTitleChangeFn';
-import { IonButton, IonContent, IonIcon, IonNote } from '@ionic/react';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { IonButton, IonIcon } from '@ionic/react';
+import { useLingui } from '@lingui/react/macro';
 import { lazy, Suspense, useRef, useState } from 'react';
 import PageTemplate from '../PageTemplate';
 
@@ -17,7 +18,7 @@ const DocumentEditor = lazy(() =>
 );
 
 const CollectionPage = () => {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const editorRef = useRef<DocumentEditorHandle | null>(null);
   const routeCtx = useRouteContext();
   const notebook = useCurrentNotebook();
@@ -30,12 +31,8 @@ const CollectionPage = () => {
 
   if (!routeCtx.document) {
     return (
-      <PageTemplate title={i18n._(APPMSG.homeTitle)}>
-        <IonContent className="content-v-center">
-          <IonNote>
-            <Trans>No document selected</Trans>
-          </IonNote>
-        </IonContent>
+      <PageTemplate title={title}>
+        <CollectionItemBrowserList />
       </PageTemplate>
     );
   }

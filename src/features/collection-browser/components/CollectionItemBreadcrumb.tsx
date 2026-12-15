@@ -1,4 +1,4 @@
-import { APPICONS } from '@/constants';
+import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import collectionService from '@/domain/collection/collection.service';
 import {
   IonBreadcrumb,
@@ -13,6 +13,7 @@ type CollectionItemBreadcrumbProps = {
   folderId: string;
   onClick?: (item: string) => void;
   minBreadcrumb?: number;
+  showRoot?: boolean;
 } & {
   readonly children?: ReactNode;
 };
@@ -21,6 +22,7 @@ const CollectionItemBreadcrumb = ({
   folderId,
   onClick,
   minBreadcrumb = 2,
+  showRoot = false,
   children
 }: CollectionItemBreadcrumbProps) => {
   // TODO if rename folder, component not rerendered
@@ -55,20 +57,32 @@ const CollectionItemBreadcrumb = ({
         setMaxBreadcrumbs(undefined);
       }}
     >
-      {checkedBreadcrumb.map((item, idx) => (
-        <IonBreadcrumb key={item}>
+      {showRoot && (
+        <IonBreadcrumb>
+          <IonButton
+            fill="clear"
+            onClick={() => {
+              if (onClick) onClick(ROOT_COLLECTION);
+            }}
+          >
+            <IonIcon icon={APPICONS.library} />
+          </IonButton>
+        </IonBreadcrumb>
+      )}
+      {checkedBreadcrumb.map((itemId, idx) => (
+        <IonBreadcrumb key={itemId}>
           {/* bug (?) with routerLink where onIonCollapsedClick doesn't prevent propagation to link
           so, using onClick on inner button instead
           and anyway, I don't always want links */}
           <IonButton
             fill="clear"
-            color={item === folderId ? 'dark' : 'medium'}
+            color={itemId === folderId ? 'dark' : 'medium'}
             onClick={() => {
-              if (onClick) onClick(item);
+              if (onClick) onClick(itemId);
             }}
           >
             {idx === 0 && <IonIcon icon={APPICONS.home} />}
-            {idx > 0 && <>{collectionService.getItemTitle(item)}</>}
+            {idx > 0 && <>{collectionService.getItemTitle(itemId)}</>}
           </IonButton>
         </IonBreadcrumb>
       ))}
