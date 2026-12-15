@@ -1,4 +1,4 @@
-import { SpaceValue } from '@/core/db/store-schema';
+import { DeviceSetting } from '@/domain/device-settings/device-settings';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import {
@@ -60,7 +60,7 @@ const CurrentDeviceSettings = () => {
             if (key === 'darkThemeOn') {
               deviceSettings.setTheme(val ? 'dark' : 'light');
             } else {
-              deviceSettings.set(key as SpaceValue, val);
+              deviceSettings.set(key as DeviceSetting, val);
             }
           }}
         />

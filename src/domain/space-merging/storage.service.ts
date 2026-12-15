@@ -6,6 +6,7 @@ import { TaskNames } from '@/core/tasks/tasks-registry';
 import notebooksService from '@/domain/collection/notebooks.service';
 import localChangesService from '@/domain/synchronization/local-changes.service';
 import tagsService from '../collection/tags.service';
+import { deviceSettings } from '../device-settings/device-settings.service';
 import { storageMergeService } from './storage-merge.service';
 import { AfterMergeChange, SpacePortableData } from './types';
 
@@ -63,11 +64,9 @@ class StorageService {
   public exportSpaceSettings() {
     const remotes = space.getTable(SpaceTables.Remote);
     const user_preference = space.getTable(SpaceTables.UserPreference);
-    const values = space.getValues();
+    const values = deviceSettings.getAll();
     const valuesToExport = {
       ...values,
-      appVersion: undefined,
-      currentNotebook: undefined,
       schemaVersion: SETTINGS_SCHEMA_VERSION
     };
     return JSON.stringify([

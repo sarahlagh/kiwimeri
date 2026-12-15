@@ -1,19 +1,19 @@
 import { appConfig } from '@/config';
 import { space } from '@/core/db/store';
-import { SpaceValue, SpaceValueType } from '@/core/db/store-schema';
+import { SpaceValueType } from '@/core/db/store-schema';
 import { plt } from '@/core/infra/platform.service';
-import { Theme } from './device-settings';
+import { DeviceSetting, isDeviceSetting, Theme } from './device-settings';
 
 class DeviceSettingService {
-  public get<S extends SpaceValue>(setting: S): SpaceValueType<S> {
+  public get<S extends DeviceSetting>(setting: S): SpaceValueType<S> {
     return space.getValue(setting);
   }
 
-  public set<S extends SpaceValue>(setting: S, value: SpaceValueType<S>) {
+  public set<S extends DeviceSetting>(setting: S, value: SpaceValueType<S>) {
     space.setValue(setting, value!);
   }
 
-  public clear<S extends SpaceValue>(setting: S) {
+  public clear<S extends DeviceSetting>(setting: S) {
     space.delValue(setting);
   }
 
@@ -35,6 +35,16 @@ class DeviceSettingService {
 
   public isFastWriteWatchMode() {
     return space.getValue('fastWriteMode') === 'watch';
+  }
+
+  public getAll() {
+    const values = space.getValues() as { [k: string]: unknown };
+    Object.keys(values).forEach(key => {
+      if (!isDeviceSetting(key)) {
+        delete values[key];
+      }
+    });
+    return values;
   }
 }
 

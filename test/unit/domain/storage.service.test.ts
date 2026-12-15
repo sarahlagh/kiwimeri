@@ -750,5 +750,16 @@ describe('storage service', () => {
     });
   });
 
+  test('export settings only exports device settings', () => {
+    const [, values] = JSON.parse(storageService.exportSpaceSettings()) as [
+      any,
+      any
+    ];
+    expect(values).toBeDefined();
+    expect(values['schemaVersion']).toBeDefined();
+    expect(values['appVersion']).toBeUndefined();
+    expect(values['currentNotebook']).toBeUndefined();
+  });
+
   // derived states tests moved to derived-state.test.ts
 });

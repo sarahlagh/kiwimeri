@@ -1,9 +1,9 @@
 import { appConfig } from '@/config';
 import { SID } from '@/core/db/store-constants';
-import { SpaceValue } from '@/core/db/store-schema';
 import { AnySerializableData, SerializableData } from '@/core/db/types';
 import { useSpaceValues } from '@/core/db/ui-hooks';
 import { plt } from '@/core/infra/platform.service';
+import { DeviceSetting } from '@/domain/device-settings/device-settings';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import { syncService } from '@/domain/synchronization/sync.service';
 import { ConfigRowType, EditConfigList } from '@/features/settings-ui';
@@ -73,7 +73,7 @@ const ConfigCard = () => {
         rows={rows}
         initialState={spaceValues as AnySerializableData}
         onChange={function (key: string, val: SerializableData): void {
-          deviceSettings.set(key as SpaceValue, val);
+          deviceSettings.set(key as DeviceSetting, val);
         }}
       />
     </IonCard>

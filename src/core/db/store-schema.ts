@@ -75,6 +75,9 @@ export const storeValuesSchema = {
 
 export const spaceValuesSchema = {
   appVersion: { type: 'string', default: '' },
+  currentNotebook: { type: 'string' },
+  // lastFolder: { type: 'string' },
+  // lastDocument: { type: 'string' },
   ...deviceSettingsSchema
 } as const satisfies Record<string, ValueSchema>;
 

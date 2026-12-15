@@ -10,8 +10,28 @@ export type TimedSessionMode = (typeof timedModeValues)[number];
 const fastWriteModeValues = ['watch', 'run'] as const;
 export type FastWriteMode = (typeof fastWriteModeValues)[number];
 
+const deviceSettings = [
+  'showDevTools',
+  'globalZoom',
+  'exportIncludeMetadata',
+  'theme',
+  'maxLogHistory',
+  'internalProxy',
+  'defaultTimedDuration',
+  'defaultTimedMode',
+  'rememberLastRoute',
+  'resumeLastSelection',
+  'enableFastWrite',
+  'fastWriteMode',
+  'enableLexicalDebugTree'
+] as const;
+
+export type DeviceSetting = (typeof deviceSettings)[number];
+
+export const isDeviceSetting = (key: string) =>
+  (deviceSettings as readonly string[]).includes(key);
+
 export const deviceSettingsSchema = {
-  currentNotebook: { type: 'string' },
   showDevTools: { type: 'boolean', default: false },
   globalZoom: { type: 'number', default: 100 },
   exportIncludeMetadata: { type: 'boolean', default: true },
@@ -31,4 +51,4 @@ export const deviceSettingsSchema = {
   enableFastWrite: { type: 'boolean', default: false },
   fastWriteMode: { enum: fastWriteModeValues, default: 'watch' },
   enableLexicalDebugTree: { type: 'boolean', default: false }
-} as const satisfies Record<string, ValueSchema>;
+} as const satisfies Record<DeviceSetting, ValueSchema>;
