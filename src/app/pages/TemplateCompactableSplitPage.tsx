@@ -1,4 +1,3 @@
-import MainHeader, { MainHeaderProps } from '@/app/components/MainHeader';
 import { MAIN_CONTENT_ID } from '@/constants';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import {
@@ -12,8 +11,6 @@ import {
 import { ReactNode, useEffect, useRef } from 'react';
 
 type TemplateCompactableSplitPageProps = {
-  headerIfCompact: MainHeaderProps;
-  headerIfWide: MainHeaderProps;
   menu: ReactNode;
   contentId: string;
   when?: string;
@@ -24,13 +21,10 @@ type TemplateCompactableSplitPageProps = {
 };
 
 const TemplateCompactableSplitPage = ({
-  headerIfCompact,
-  headerIfWide,
   menu,
   when,
   contentId,
   onMenuClose,
-  onSync,
   children
 }: TemplateCompactableSplitPageProps) => {
   const isWideEnough = useIsWideEnough();
@@ -52,12 +46,12 @@ const TemplateCompactableSplitPage = ({
     <IonPage id={MAIN_CONTENT_ID}>
       {!isWideEnough && (
         <IonHeader>
-          <MainHeader {...headerIfCompact} onSync={onSync} />
+          {/* <MainHeader {...headerIfCompact} onSync={onSync} /> */}
         </IonHeader>
       )}
       {isWideEnough && (
         <IonHeader>
-          <MainHeader {...headerIfWide} onSync={onSync} />
+          {/* <MainHeader {...headerIfWide} onSync={onSync} /> */}
         </IonHeader>
       )}
 

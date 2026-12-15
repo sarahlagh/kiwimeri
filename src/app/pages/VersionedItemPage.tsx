@@ -1,6 +1,5 @@
 import { GET_DOCUMENT_ROUTE, VERSION_ROUTE } from '@/app/routes';
 import { historyService } from '@/domain/history/history.service';
-import useItemTitle from '@/shared/hooks/useItemTitle';
 import { lazy, Suspense, useState } from 'react';
 import { Navigate } from 'react-router';
 import { useRouteContext } from '../context/RouteContext';
@@ -27,8 +26,8 @@ const VersionedItemPage = () => {
 
   const [showDocumentActions, setShowDocumentActions] = useState(false);
 
-  const title = useItemTitle(docId || '');
-  const folderTitle = useItemTitle(parentFolder);
+  // const title = useItemTitle(docId || '');
+  // const folderTitle = useItemTitle(parentFolder);
 
   if (routeCtx.route !== VERSION_ROUTE && docId) {
     // TODO shouldn't be needed - check why
@@ -41,17 +40,17 @@ const VersionedItemPage = () => {
 
   return (
     <TemplateCompactableSplitPage
-      headerIfCompact={{
-        title,
-        editable: false,
-        showActions: true,
-        onActionsClick: () => setShowDocumentActions(!showDocumentActions),
-        color: 'tertiary'
-      }}
-      headerIfWide={{
-        title: folderTitle, // to replace with breadcrumb
-        editable: false
-      }}
+      // headerIfCompact={{
+      //   title,
+      //   editable: false,
+      //   showActions: true,
+      //   onActionsClick: () => setShowDocumentActions(!showDocumentActions),
+      //   color: 'tertiary'
+      // }}
+      // headerIfWide={{
+      //   title: folderTitle, // to replace with breadcrumb
+      //   editable: false
+      // }}
       menu={
         <Suspense>
           <CollectionItemBrowserList
