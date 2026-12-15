@@ -22,7 +22,7 @@ const CollectionItemBrowserList = lazy(() =>
 const VersionedItemPage = () => {
   const routeCtx = useRouteContext();
   const docId = routeCtx.document;
-  const parentFolder = routeCtx.folder;
+  const parentFolder = routeCtx.folder!;
   const docVersion = routeCtx.docVersion;
 
   const [showDocumentActions, setShowDocumentActions] = useState(false);
@@ -56,7 +56,7 @@ const VersionedItemPage = () => {
         <Suspense>
           <CollectionItemBrowserList
             parentId={parentFolder}
-            documentId={docId}
+            // documentId={docId}
           ></CollectionItemBrowserList>
         </Suspense>
       }

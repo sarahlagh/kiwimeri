@@ -23,8 +23,8 @@ const DocumentEditorPage = () => {
   const editorRef = useRef<DocumentEditorHandle | null>(null);
   const routeCtx = useRouteContext();
   const notebook = useCurrentNotebook();
-  const docId = routeCtx.document || notebook;
-  const parent = routeCtx.folder;
+  const docId = routeCtx.document!;
+  const parent = routeCtx.folder!;
 
   const [showDocumentActions, setShowDocumentActions] = useState(false);
 
@@ -49,7 +49,7 @@ const DocumentEditorPage = () => {
       }}
       menu={
         <Suspense>
-          <CollectionItemBrowserList />
+          <CollectionItemBrowserList parentId="" />
         </Suspense>
       }
       onMenuClose={() => {

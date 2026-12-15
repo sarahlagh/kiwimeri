@@ -17,11 +17,7 @@ import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
 import { settingsService } from '@/domain/collection/collection-settings.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 
-import {
-  useCurrentDocument,
-  useCurrentFolder,
-  useSearchQuery
-} from '@/app/context/RouteContext';
+import { useCurrentDocument, useSearchQuery } from '@/app/context/RouteContext';
 import type { ActionsFromBrowserToolbarProps } from '@/features/collection-item-actions';
 import { useHasLocalConflicts } from '@/features/synchronization-ui';
 import { defineI18nMap } from '@/shared/misc/i18n-utils';
@@ -271,9 +267,9 @@ const PrivateCollectionItemBrowserList = ({
 };
 
 export const CollectionItemBrowserList = ({
+  parentId,
   showRoot
-}: Partial<CollectionItemBrowserListProps>) => {
-  const parentId = useCurrentFolder();
+}: CollectionItemBrowserListProps) => {
   return (
     <PrivateCollectionItemBrowserList
       key={parentId}

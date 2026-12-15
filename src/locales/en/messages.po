@@ -63,11 +63,11 @@ msgstr "add a note"
 msgid "Add config"
 msgstr "Add config"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:136
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:132
 msgid "Add document"
 msgstr "Add document"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:128
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:124
 msgid "Add folder"
 msgstr "Add folder"
 
@@ -215,7 +215,7 @@ msgid "Confirm"
 msgstr "Confirm"
 
 #: src/constants.ts:153
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:153
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:149
 msgid "Conflicts"
 msgstr "Conflicts"
 
@@ -398,7 +398,7 @@ msgstr "File not supported"
 msgid "Format {formatType}"
 msgstr "Format {formatType}"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:91
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:87
 msgid "go to current folder"
 msgstr "go to current folder"
 
@@ -495,7 +495,7 @@ msgstr "Kiwimeri format (content only)"
 msgid "Kiwimeri format (with history & stats)"
 msgstr "Kiwimeri format (with history & stats)"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:152
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:148
 msgid "Last consulted documents"
 msgstr "Last consulted documents"
 
@@ -504,7 +504,7 @@ msgstr "Last consulted documents"
 msgid "Last Updated"
 msgstr "Last Updated"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:151
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:147
 msgid "Last updated documents"
 msgstr "Last updated documents"
 
@@ -840,7 +840,7 @@ msgstr "Session Mode"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/app/components2/pages/CollectionPage.tsx:46
+#: src/app/components2/pages/CollectionPage.tsx:45
 msgid "show actions"
 msgstr "show actions"
 
@@ -853,7 +853,7 @@ msgstr "Show details"
 msgid "Show Filters"
 msgstr "Show Filters"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:104
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:100
 msgid "show search sort filters"
 msgstr "show search sort filters"
 
@@ -996,7 +996,7 @@ msgstr "Toggle"
 msgid "Toggle actions"
 msgstr "Toggle actions"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:112
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:108
 msgid "toggle browser mode"
 msgstr "toggle browser mode"
 

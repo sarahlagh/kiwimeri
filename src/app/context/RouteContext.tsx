@@ -1,18 +1,16 @@
-import { DEFAULT_NOTEBOOK_ID } from '@/constants';
 import { createContext, use } from 'react';
 import { useSearchParams } from 'react-router';
 import { COLLECTION_ROUTE } from '../routes';
 
 type RouteContextSpec = {
   route: string; // without search params
-  folder: string;
+  folder?: string;
   document?: string;
   docVersion?: string;
 };
 
 export const RouteContext = createContext<RouteContextSpec | undefined>({
-  route: COLLECTION_ROUTE,
-  folder: DEFAULT_NOTEBOOK_ID
+  route: COLLECTION_ROUTE
 });
 
 export function useRouteContext(): RouteContextSpec {

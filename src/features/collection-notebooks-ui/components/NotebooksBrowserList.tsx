@@ -1,3 +1,4 @@
+import { GET_FOLDER_ROUTE } from '@/app/routes';
 import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import notebooksService from '@/domain/collection/notebooks.service';
@@ -12,6 +13,7 @@ import {
   useIonPopover
 } from '@ionic/react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { getUniqueId } from 'tinybase';
 import fetchNotebooksQuery, {
   NotebookResult
@@ -19,6 +21,7 @@ import fetchNotebooksQuery, {
 import NotebookActionsToolbar from './NotebookActionsToolbar';
 
 const NotebooksBrowserList = () => {
+  const navigate = useNavigate();
   useLoadQuery(fetchNotebooksQuery, {
     parentId: ROOT_COLLECTION
   });
@@ -44,10 +47,12 @@ const NotebooksBrowserList = () => {
         reorderEnabled={true}
         actionsIcon={APPICONS.itemActions}
         selected={selectedItem?.id}
-        //   onSelectedItem={item => {
-        //     setSelected(item.id);
-        //     setItemRenaming(undefined);
-        //   }}
+        onSelectedItem={item => {
+          setSelectedItem(item as NotebookResult);
+          setRenamingItemId(undefined);
+          // get the last selected folder in it?
+          navigate(GET_FOLDER_ROUTE(item.id));
+        }}
         //   itemRenaming={itemRenaming}
         //   onRenamingDone={() => {
         //     setItemRenaming(undefined);

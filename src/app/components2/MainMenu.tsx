@@ -9,13 +9,17 @@ import {
 } from '@ionic/react';
 import { Dispatch, SetStateAction } from 'react';
 
+import { resumeService } from '@/domain/collection/resume-state.service';
 import { CollectionItemBrowserList } from '@/features/collection-browser';
-import { NotebooksBrowserList } from '@/features/collection-notebooks-ui';
+import {
+  NotebooksBrowserList,
+  useCurrentNotebook
+} from '@/features/collection-notebooks-ui';
 import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
 import { useLocation, useNavigate } from 'react-router';
-import { useCurrentRoute } from '../context/RouteContext';
+import { useCurrentFolder, useCurrentRoute } from '../context/RouteContext';
 import { LayoutMode } from '../routes';
 import './MainMenu.scss';
 import { useMenuNavItems } from './useMenuNavItems';
@@ -117,6 +121,11 @@ export type MainMenuProps = {
 
 const MainMenu = ({ minifiedState, mode = 'browser' }: MainMenuProps) => {
   const [isMinified, setIsMinified] = minifiedState;
+  const notebookId = useCurrentNotebook();
+  const parentId =
+    useCurrentFolder() ||
+    resumeService.getNotebookResumeState(notebookId)?.lastFolder ||
+    notebookId;
 
   return (
     <IonMenu
@@ -129,7 +138,7 @@ const MainMenu = ({ minifiedState, mode = 'browser' }: MainMenuProps) => {
       {!isMinified && <MenuHeaderExpanded setIsMinified={setIsMinified} />}
 
       {!isMinified && mode === 'browser' && (
-        <CollectionItemBrowserList showRoot={true} />
+        <CollectionItemBrowserList parentId={parentId} showRoot={true} />
       )}
       {!isMinified && mode === 'notebooks' && <NotebooksBrowserList />}
     </IonMenu>

@@ -16,7 +16,7 @@ const CollectionItemBrowserList = lazy(() =>
 const CollectionListPage = () => {
   const { i18n } = useLingui();
   const notebook = notebooksService.getCurrentNotebook();
-  const parent = useCurrentFolder();
+  const parent = useCurrentFolder() || notebook;
   const folderTitle = useItemTitle(parent);
 
   const title = notebook !== parent ? folderTitle : i18n._(APPMSG.homeTitle);

@@ -47,7 +47,7 @@ const ManageHistoryButton = ({
             if (event.detail.role === 'goToVersion' && event.detail.data) {
               const version = event.detail.data as string;
               navigate(
-                GET_VERSIONED_ROUTE(version, id, routeCtx.folder, query)
+                GET_VERSIONED_ROUTE(version, id, routeCtx.folder!, query)
               );
             } else if (event.detail.role === 'restore' && afterRestore) {
               afterRestore(id);

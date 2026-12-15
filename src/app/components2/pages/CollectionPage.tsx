@@ -1,7 +1,6 @@
-import { useRouteContext } from '@/app/context/RouteContext';
+import { useCurrentFolder, useRouteContext } from '@/app/context/RouteContext';
 import { APPICONS } from '@/constants';
 import { CollectionItemBrowserList } from '@/features/collection-browser';
-import { useCurrentNotebook } from '@/features/collection-notebooks-ui';
 import { DocumentEditorHandle } from '@/features/document-editor';
 import Loading from '@/shared/components/Loading';
 import useItemTitle from '@/shared/hooks/useItemTitle';
@@ -21,8 +20,8 @@ const CollectionPage = () => {
   const { t } = useLingui();
   const editorRef = useRef<DocumentEditorHandle | null>(null);
   const routeCtx = useRouteContext();
-  const notebook = useCurrentNotebook();
-  const docId = routeCtx.document || notebook;
+  const folderId = useCurrentFolder()!;
+  const docId = routeCtx.document || folderId;
 
   const [showDocumentActions, setShowDocumentActions] = useState(false);
 
@@ -32,7 +31,7 @@ const CollectionPage = () => {
   if (!routeCtx.document) {
     return (
       <PageTemplate title={title}>
-        <CollectionItemBrowserList />
+        <CollectionItemBrowserList parentId={folderId} />
       </PageTemplate>
     );
   }
