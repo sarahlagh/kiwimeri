@@ -84,7 +84,12 @@ export default defineConfig([
   },
 
   {
-    files: ['**/*.{js,cjs}', 'test/**', 'src/core/infra/polyfills/**'],
+    files: [
+      '**/*.{js,cjs}',
+      'test/**',
+      'e2e/**',
+      'src/core/infra/polyfills/**'
+    ],
     rules: {
       '@typescript-eslint/no-explicit-any': 'off'
     }

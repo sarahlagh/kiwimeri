@@ -18,13 +18,14 @@ export function appInit() {
 
   startDbListeners();
 
+  notebooksService.initNotebooks();
+
   setTimeout(async () => {
     await postInitMigrationService.start(store, space);
 
     syncService.initStatusListeners();
     await networkService.init();
 
-    notebooksService.initNotebooks();
     console.debug('[app-init] app started');
   });
 }

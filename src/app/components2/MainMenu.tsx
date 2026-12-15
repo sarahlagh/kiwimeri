@@ -76,7 +76,11 @@ const MenuHeaderExpanded = ({ setIsMinified }: MenuHeaderProps) => {
   const route = useCurrentRoute();
   return (
     <IonHeader>
-      <IonToolbar className="tab-toolbar" style={{ paddingLeft: '16px' }}>
+      <IonToolbar
+        className="tab-toolbar"
+        style={{ paddingLeft: '16px' }}
+        role="menubar"
+      >
         {navItems.map(appPage => {
           const url = getUrl(appPage.url);
           return (

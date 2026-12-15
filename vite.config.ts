@@ -87,7 +87,7 @@ const vitestConfig = vitestDefineConfig({
       {
         extends: true,
         test: {
-          name: 'e2e',
+          name: 'e2e-drivers',
           include: ['test/e2e-drivers/**/*.{test,spec}.{ts,tsx}'],
           globals: true,
           environment: 'jsdom',
