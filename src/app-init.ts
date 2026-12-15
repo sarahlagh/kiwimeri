@@ -6,6 +6,8 @@ import { schedule } from './core/tasks/scheduler.service';
 import notebooksService from './domain/collection/notebooks.service';
 import { syncService } from './domain/synchronization/sync.service';
 
+import './e2e-app-init';
+
 export function appInit() {
   console.debug('[app-init] app starting...');
 

@@ -96,7 +96,7 @@ export default defineConfig([
   },
 
   {
-    files: ['test/**', 'src/dev/**'],
+    files: ['test/**', 'e2e/**', 'src/dev/**'],
     rules: {
       '@typescript-eslint/no-unused-vars': 'off',
       'no-restricted-imports': 'off',
