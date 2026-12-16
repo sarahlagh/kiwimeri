@@ -10,6 +10,7 @@ import { resumeStateSchema } from '@/domain/collection/resume-state';
 import { deviceSettingsSchema } from '@/domain/device-settings/device-settings';
 import { documentEditsSchema } from '@/domain/document-edits/document-edits';
 import { historyContentSchema, historySchema } from '@/domain/history/history';
+import { profilesSchema } from '@/domain/profiles/profiles';
 import { statsSchema } from '@/domain/stats/stats';
 import { localChangesSchema } from '@/domain/synchronization/local-changes';
 import { remotesSchema } from '@/domain/synchronization/remotes';
@@ -35,9 +36,7 @@ import {
 } from './types';
 
 export const storeTablesSchema = {
-  profiles: {
-    createdAt: { type: 'number', required: true }
-  },
+  profiles: profilesSchema,
   logs: logsSchema,
   notifications: notificationsSchema,
   migrations: migrationsSchema
