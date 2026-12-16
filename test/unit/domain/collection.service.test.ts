@@ -701,7 +701,7 @@ describe('collection service', () => {
         descending: false
       };
 
-      settingsService.setNotebookDefaultSort(DEFAULT_NOTEBOOK_ID, {
+      settingsService.setNotebookSort(DEFAULT_NOTEBOOK_ID, {
         by: 'order',
         descending: false
       });

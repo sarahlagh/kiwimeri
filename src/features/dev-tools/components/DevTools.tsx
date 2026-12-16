@@ -1,7 +1,7 @@
-import { GET_FOLDER_ROUTE } from '@/app/routes';
+import { GET_ITEM_ROUTE } from '@/app/routes';
 import { appConfig } from '@/config';
 import { plt } from '@/core/infra/platform.service';
-import notebooksService from '@/domain/collection/notebooks.service';
+import { resumeService } from '@/domain/collection/resume-state.service';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import {
@@ -34,7 +34,10 @@ const DevTools = () => {
             checked={true}
             onIonChange={() => {
               deviceSettings.set('showDevTools', false);
-              navigate(GET_FOLDER_ROUTE(notebooksService.getCurrentNotebook()));
+              const resumeState = resumeService.getRootResumeState();
+              navigate(
+                GET_ITEM_ROUTE(resumeState.lastFolder, resumeState.lastDocument)
+              );
             }}
           >
             <Trans>Dev Tools Enabled</Trans>

@@ -1,6 +1,6 @@
+import { ROOT_COLLECTION } from '@/constants';
 import { CollectionItemTypeValues } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
-import notebooksService from '@/domain/collection/notebooks.service';
 import {
   DeepSearchOptions,
   DeepSearchResult,
@@ -55,7 +55,9 @@ class CollectionContentSearchService {
       ...searchOptions
     };
     if (!searchOptions.scope) {
-      searchOptions.scope = notebooksService.getCurrentNotebook();
+      // TODO replace
+      // searchOptions.scope = notebooksService.getCurrentNotebook();
+      searchOptions.scope = ROOT_COLLECTION;
     }
     const results: DeepSearchResult[] = [];
     collectionService.getAllChildrenIds(searchOptions.scope).forEach(itemId => {

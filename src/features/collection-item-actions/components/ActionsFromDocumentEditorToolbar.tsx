@@ -31,7 +31,7 @@ const ActionsFromDocumentEditorToolbar = ({
   const folderId = resumeService.getRootLastFolder();
   const fallbackRoute = GET_FOLDER_ROUTE(folderId);
 
-  const showStats = settingsService.getNotebookDefaultStatsEnabled();
+  const showStats = settingsService.getEffectiveDefaultStatsEnabled(folderId);
 
   return (
     <IonToolbar color="medium" style={{ height: 56 + 'px' }}>

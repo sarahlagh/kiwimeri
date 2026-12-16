@@ -1,4 +1,4 @@
-import { APPICONS, ROOT_COLLECTION } from '@/constants';
+import { APPICONS, DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { CollectionItemList } from '@/features/collection-browser';
@@ -22,13 +22,15 @@ type ManageNotebooksModalProps = {
   onClose: (selected?: string) => void;
 } & React.HTMLAttributes<HTMLIonModalElement>;
 
+/** @deprecated to remove */
 const ManageNotebooksModal = ({ onClose }: ManageNotebooksModalProps) => {
   useLoadQuery(fetchNotebooksQuery, {
     parentId: ROOT_COLLECTION
   });
   const notebooks = useQueryResults(fetchNotebooksQuery, 'order', false);
 
-  const current = notebooksService.getCurrentNotebook();
+  // const current = notebooksService.getCurrentNotebook();
+  const current = DEFAULT_NOTEBOOK_ID; // MODAL DEPRECATED
   const [selected, setSelected] = useState<string>(current);
   const [itemRenaming, setItemRenaming] = useState<string | undefined>(
     undefined

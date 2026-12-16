@@ -1,7 +1,6 @@
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
 import collectionService from '@/domain/collection/collection.service';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { Id } from 'tinybase/with-schemas';
 import { userPrefs } from '../user-preferences/user-preferences.service';
 import {
@@ -44,56 +43,28 @@ class CollectionSettingsService {
     userPrefs.set('statsEnabled', statsEnabled);
   }
 
-  public getNotebookDefaultSort(
-    notebookId?: Id
+  public getEffectiveDefaultSort(
+    parentId: Id
   ): Required<NotebookSettings>['sort'] {
-    if (!notebookId) {
-      notebookId = notebooksService.getCurrentNotebook();
-    }
     return (
-      this.getItemEffectiveSettings(notebookId)?.sort ||
+      this.getItemEffectiveSettings(parentId)?.sort ||
       this.getSpaceDefaultSort()
     );
   }
 
-  public getNotebookDefaultStatsEnabled(
-    notebookId?: Id
+  public getEffectiveDefaultStatsEnabled(
+    parentId: Id
   ): Required<NotebookSettings>['statsEnabled'] {
-    if (!notebookId) {
-      notebookId = notebooksService.getCurrentNotebook();
-    }
-    return this.getItemEffectiveSettings(notebookId).statsEnabled;
+    return this.getItemEffectiveSettings(parentId).statsEnabled;
   }
 
-  private mergeCellValue<K extends keyof CollectionItemSettings>(
-    rowId: string,
-    key: K,
-    valToMerge: CollectionItemSettings[K],
-    callback?: (cellValue: CollectionItemSettings) => void
-  ) {
-    if (!callback) {
-      callback = cellValue =>
-        collectionService.setItemSettings(rowId, cellValue);
-    }
-    let cellValue: CollectionItemSettings | undefined = space.getCell(
-      C,
-      rowId,
-      'settings'
-    );
-    if (!cellValue) {
-      cellValue = {} as CollectionItemSettings;
-    }
-    cellValue[key] = valToMerge;
-    callback(cellValue);
-  }
-
-  public setNotebookDefaultSort(notebook: Id, sort: NotebookSettings['sort']) {
-    this.mergeCellValue(notebook, 'sort', sort, cv =>
-      this.setNotebookSettings(notebook, cv)
+  public setNotebookSort(notebookId: Id, sort: NotebookSettings['sort']) {
+    this.mergeCellValue(notebookId, 'sort', sort, cv =>
+      this.setNotebookSettings(notebookId, cv)
     );
   }
 
-  public setNotebookDefaultStatsEnabled(
+  public setNotebookStatsEnabled(
     notebook: Id,
     statsEnabled: NotebookSettings['statsEnabled']
   ) {
@@ -155,6 +126,28 @@ class CollectionSettingsService {
 
   public getDocumentLocalSettings(rowId: Id): DocumentSettings | undefined {
     return space.getCell(C, rowId, 'settings') as DocumentSettings;
+  }
+
+  private mergeCellValue<K extends keyof CollectionItemSettings>(
+    rowId: string,
+    key: K,
+    valToMerge: CollectionItemSettings[K],
+    callback?: (cellValue: CollectionItemSettings) => void
+  ) {
+    if (!callback) {
+      callback = cellValue =>
+        collectionService.setItemSettings(rowId, cellValue);
+    }
+    let cellValue: CollectionItemSettings | undefined = space.getCell(
+      C,
+      rowId,
+      'settings'
+    );
+    if (!cellValue) {
+      cellValue = {} as CollectionItemSettings;
+    }
+    cellValue[key] = valToMerge;
+    callback(cellValue);
   }
 }
 export const settingsService = new CollectionSettingsService();

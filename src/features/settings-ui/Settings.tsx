@@ -1,7 +1,7 @@
 import { IonContent } from '@ionic/react';
 import About from './components/About';
 import CurrentDeviceSettings from './components/CurrentDeviceSettings';
-import CurrentNotebookSettings from './components/CurrentNotebookSettings';
+import CurrentFolderSettings from './components/CurrentFolderSettings';
 import CurrentSpaceSettings from './components/CurrentSpaceSettings';
 import ProfileSwitcherSettings from './components/ProfileSwitcherSettings';
 
@@ -10,7 +10,7 @@ const Settings = () => {
     <IonContent>
       <CurrentDeviceSettings />
       <CurrentSpaceSettings />
-      <CurrentNotebookSettings />
+      <CurrentFolderSettings />
       <ProfileSwitcherSettings />
       <About />
     </IonContent>

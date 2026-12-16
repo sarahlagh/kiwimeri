@@ -32,7 +32,7 @@ const Toolbar = ({
     newFolderId: string
   ) => void;
 }) => {
-  const notebook = notebooksService.getCurrentNotebook();
+  const notebookId = notebooksService.getNearestNotebookId(folderId);
   return (
     <IonToolbar>
       <IonButtons slot="start">
@@ -55,7 +55,7 @@ const Toolbar = ({
           <IonIcon aria-hidden="true" icon={APPICONS.addGeneric} />
         </IonButton>
         <IonButton
-          disabled={selected === notebook || !selected}
+          disabled={selected === notebookId || !selected}
           onClick={() => {
             onClick('rename', selected!);
           }}

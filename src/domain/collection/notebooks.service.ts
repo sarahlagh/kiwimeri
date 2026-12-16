@@ -19,7 +19,6 @@ class NotebooksService {
     if (!firstNotebook) {
       console.log('[storage] no local notebooks detected, creating default');
       this.addDefaultNotebook();
-      this.setCurrentNotebook(DEFAULT_NOTEBOOK_ID);
     }
     if (!resumeService.hasRootLastFolder()) {
       const notebookId = firstNotebook?.id || DEFAULT_NOTEBOOK_ID;
@@ -27,7 +26,7 @@ class NotebooksService {
     }
   }
 
-  private getOneNotebook() {
+  public getOneNotebook() {
     const notebooks = this.getNotebooks();
     return notebooks.length > 0 ? notebooks[0] : null;
   }
@@ -77,14 +76,6 @@ class NotebooksService {
 
   public deleteNotebook(parentId: string): void {
     collectionService.deleteItem(parentId);
-  }
-
-  public setCurrentNotebook(notebookId: string) {
-    space.setValue('currentNotebook', notebookId);
-  }
-
-  public getCurrentNotebook() {
-    return space.getValue('currentNotebook') || DEFAULT_NOTEBOOK_ID;
   }
 
   public setNotebookTitle(id: string, title: string) {

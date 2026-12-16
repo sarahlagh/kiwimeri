@@ -10,7 +10,6 @@ import {
 } from '@/domain/collection/derived-tables-listeners';
 import { annotsService } from '@/domain/collection/doc-annotations.service';
 import { getContentTable } from '@/domain/collection/document-content';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { historyService } from '@/domain/history/history.service';
 import {
   LocalChangeResult,
@@ -34,9 +33,7 @@ import { Id } from 'tinybase/with-schemas';
 import { describe, expect, it } from 'vitest';
 
 const getNonNotebookLocalChanges = (localChanges: LocalChangeResult[]) =>
-  localChanges.filter(
-    lc => lc.itemId !== notebooksService.getCurrentNotebook()
-  );
+  localChanges.filter(lc => lc.itemId !== DEFAULT_NOTEBOOK_ID);
 
 describe('local changes for collection', () => {
   it('should only have notebook local changes by default', () => {

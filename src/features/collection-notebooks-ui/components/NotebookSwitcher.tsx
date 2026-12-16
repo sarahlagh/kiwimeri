@@ -2,15 +2,14 @@ import { INIT_ROUTE } from '@/app/routes';
 import { APPICONS } from '@/constants';
 import { SpaceTables } from '@/core/db/store-constants';
 import { useSpaceCell } from '@/core/db/ui-hooks';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { IonButton, IonIcon, useIonModal } from '@ionic/react';
 import { useNavigate } from 'react-router';
-import useCurrentNotebook from '../hooks/useCurrentNotebook';
 import ManageNotebooksModal from './ManageNotebooksModal';
 
+/** @deprecated to remove */
 const NotebookSwitcher = () => {
   const navigate = useNavigate();
-  const current = useCurrentNotebook();
+  const current = '0'; //useCurrentNotebook();
   const name = useSpaceCell<SpaceTables.Collection, 'title'>(
     SpaceTables.Collection,
     current,
@@ -20,7 +19,7 @@ const NotebookSwitcher = () => {
   const [present, dismiss] = useIonModal(ManageNotebooksModal, {
     onClose: (parentId?: string) => {
       if (parentId) {
-        notebooksService.setCurrentNotebook(parentId);
+        // notebooksService.setCurrentNotebook(parentId);
         navigate(INIT_ROUTE);
       }
       dismiss();

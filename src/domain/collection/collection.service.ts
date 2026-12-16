@@ -132,7 +132,7 @@ class CollectionService {
     sort?: CollectionItemSort
   ) {
     if (!sort) {
-      sort = settingsService.getNotebookDefaultSort();
+      sort = settingsService.getEffectiveDefaultSort(parentId);
     }
     return fetchItemsQuery.getResults(
       {
@@ -146,7 +146,7 @@ class CollectionService {
 
   public getAllChildren(parentId: string, sort?: CollectionItemSort) {
     if (!sort) {
-      sort = settingsService.getNotebookDefaultSort();
+      sort = settingsService.getEffectiveDefaultSort(parentId);
     }
     return fetchItemsQuery.getResults(
       {
@@ -158,13 +158,13 @@ class CollectionService {
     );
   }
 
-  public getAllChildrenIds(parent: string, sort?: CollectionItemSort) {
+  public getAllChildrenIds(parentId: string, sort?: CollectionItemSort) {
     if (!sort) {
-      sort = settingsService.getNotebookDefaultSort();
+      sort = settingsService.getEffectiveDefaultSort(parentId);
     }
     return fetchItemsQuery.getResultIds(
       {
-        parentId: parent,
+        parentId,
         recursive: true
       },
       sort.by,

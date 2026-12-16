@@ -1,4 +1,4 @@
-import { DEFAULT_NOTEBOOK_ID } from '@/constants';
+import { DEFAULT_NOTEBOOK_ID, ROOT_COLLECTION } from '@/constants';
 import collectionService from '@/domain/collection/collection.service';
 import tagsService from '@/domain/collection/tags.service';
 import localChangesService from '@/domain/synchronization/local-changes.service';
@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 
 describe('tags service', () => {
   it('should do nothing if there are no tags', () => {
-    tagsService.reBuildTags();
+    tagsService.reBuildTags(ROOT_COLLECTION);
     expect(tagsService.getTags()).toStrictEqual([]);
   });
 
@@ -26,7 +26,7 @@ describe('tags service', () => {
 
     collectionService.addFolder(DEFAULT_NOTEBOOK_ID);
 
-    tagsService.reBuildTags();
+    tagsService.reBuildTags(DEFAULT_NOTEBOOK_ID);
     expect(tagsService.getTags()).toStrictEqual([
       'tag11',
       'tag12',
@@ -51,9 +51,9 @@ describe('tags service', () => {
     tagsService.addItemTag(id2, 'tag3');
     localChangesService.clear();
 
-    tagsService.reBuildTags();
+    tagsService.reBuildTags(DEFAULT_NOTEBOOK_ID);
     tagsService.renameTag('tag2', 'tag4');
-    tagsService.reBuildTags();
+    tagsService.reBuildTags(DEFAULT_NOTEBOOK_ID);
 
     expect([...collectionService.getItemTags(id1)]).toStrictEqual([
       'tag1',
@@ -80,9 +80,9 @@ describe('tags service', () => {
     tagsService.addItemTag(id2, 'tag2');
     tagsService.addItemTag(id2, 'tag3');
 
-    tagsService.reBuildTags();
+    tagsService.reBuildTags(DEFAULT_NOTEBOOK_ID);
     tagsService.renameTag('tag60', 'tag40');
-    tagsService.reBuildTags();
+    tagsService.reBuildTags(DEFAULT_NOTEBOOK_ID);
 
     expect([...collectionService.getItemTags(id1)]).toStrictEqual([
       'tag1',

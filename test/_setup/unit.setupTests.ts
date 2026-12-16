@@ -49,7 +49,7 @@ beforeEach(() => {
   localChangesService.clear();
   notebooksService.initNotebooks();
   // eslint-disable-next-line vitest/no-standalone-expect
-  expect(notebooksService.getCurrentNotebook()).toBe('0');
+  expect(notebooksService.getOneNotebook()?.id).toBe('0');
   console.log('[vitest][beforeEach] global hook stop');
 });
 afterEach(() => {

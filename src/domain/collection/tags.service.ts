@@ -1,18 +1,14 @@
 import { space } from '@/core/db/store';
 import collectionService from '@/domain/collection/collection.service';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { Id } from 'tinybase/with-schemas';
 
 class TagsService {
   private itemsPerTags = new Map<string, string[]>();
 
-  public reBuildTags(notebook?: string) {
+  public reBuildTags(parentId: string) {
     this.clear();
-    if (!notebook) {
-      notebook = notebooksService.getCurrentNotebook();
-    }
     collectionService
-      .getAllChildren(notebook)
+      .getAllChildren(parentId)
       .filter(item => item.tags && item.tags.length > 0)
       .forEach(item => {
         item.tags!.forEach(t => {
@@ -22,7 +18,7 @@ class TagsService {
           this.itemsPerTags.get(t)?.push(item.id);
         });
       });
-    console.debug('[tags] cache rebuilt', notebook, this.itemsPerTags);
+    console.debug('[tags] cache rebuilt', parentId, this.itemsPerTags);
   }
 
   public clear() {

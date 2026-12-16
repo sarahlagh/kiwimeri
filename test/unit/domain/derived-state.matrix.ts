@@ -1857,7 +1857,7 @@ const effectiveSettingsScenarios: Scenario[] = [
     },
     singleOperation() {
       vi.advanceTimersByTime(fakeTimersDelay);
-      settingsService.setNotebookDefaultSort('N6', {
+      settingsService.setNotebookSort('N6', {
         by: 'lastActivityAt',
         descending: true
       });

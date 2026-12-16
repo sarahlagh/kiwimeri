@@ -1,4 +1,4 @@
-import { META_JSON, ROOT_COLLECTION } from '@/constants';
+import { DEFAULT_NOTEBOOK_ID, META_JSON, ROOT_COLLECTION } from '@/constants';
 import { space } from '@/core/db/store';
 import { setMetaField } from '@/core/db/types';
 import {
@@ -734,8 +734,7 @@ class ImportService {
     const firstNotebookCreated = firstLevel[0].createdAt;
 
     storageService.resetSpace();
-    const notebook = notebooksService.getCurrentNotebook();
-    firstLevel[0].title = collectionService.getItemTitle(notebook);
+    firstLevel[0].title = collectionService.getItemTitle(DEFAULT_NOTEBOOK_ID);
 
     const zipMerge = this.mergeZipItems(ROOT_COLLECTION, zipData, {
       overwrite: true

@@ -1,5 +1,6 @@
 import { APPICONS } from '@/constants';
 import collectionService from '@/domain/collection/collection.service';
+import notebooksService from '@/domain/collection/notebooks.service';
 import tagsService from '@/domain/collection/tags.service';
 import {
   IonButton,
@@ -22,12 +23,6 @@ type ChooseTagsModalProps = {
   id: string;
   onClose: (tags?: string[]) => void;
 } & React.HTMLAttributes<HTMLIonModalElement>;
-
-function initializeTags(itemTags: Set<string>) {
-  tagsService.reBuildTags();
-  const allTags = tagsService.getTags();
-  return [...allTags].map(tag => ({ tag, checked: itemTags.has(tag) }));
-}
 
 function tagsReducer(
   state: { tag: string; checked: boolean }[],
@@ -59,6 +54,13 @@ const ChooseTagsModal = ({ id, onClose }: ChooseTagsModalProps) => {
   const { t } = useLingui();
   const itemTags = collectionService.getItemTags(id);
   const [inputValue, setInputValue] = useState<string>();
+
+  function initializeTags(itemTags: Set<string>) {
+    const notebookId = notebooksService.getNearestNotebookId(id);
+    tagsService.reBuildTags(notebookId);
+    const allTags = tagsService.getTags();
+    return [...allTags].map(tag => ({ tag, checked: itemTags.has(tag) }));
+  }
 
   const [allNotebookTags, dispatch] = useReducer(
     tagsReducer,

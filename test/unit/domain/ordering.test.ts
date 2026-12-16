@@ -62,7 +62,7 @@ describe('order on settings manual sort', () => {
 
   it('should define order when creating a new item with manual order set higher in hierarchy', () => {
     const n1 = notebooksService.addNotebook('n1');
-    settingsService.setNotebookDefaultSort(n1, {
+    settingsService.setNotebookSort(n1, {
       by: 'order',
       descending: false
     });
@@ -113,7 +113,7 @@ describe('order on settings manual sort', () => {
 
   it('should redefine orders when deleting an item with manual order set higher in hierarchy', () => {
     const n1 = notebooksService.addNotebook('n1');
-    settingsService.setNotebookDefaultSort(n1, {
+    settingsService.setNotebookSort(n1, {
       by: 'order',
       descending: false
     });
@@ -199,7 +199,7 @@ describe('order on settings manual sort', () => {
 
   it('should leave existing orders untouched when switching back to non manual sort higher in hierarchy', () => {
     const n1 = notebooksService.addNotebook('n1');
-    settingsService.setNotebookDefaultSort(n1, {
+    settingsService.setNotebookSort(n1, {
       by: 'order',
       descending: false
     });
@@ -212,7 +212,7 @@ describe('order on settings manual sort', () => {
     expect(getLocalItemField(doc2, 'order')).toBe(2000);
     expect(getLocalItemField(doc3, 'order')).toBe(3000);
 
-    settingsService.setNotebookDefaultSort(n1, {
+    settingsService.setNotebookSort(n1, {
       by: 'createdAt',
       descending: false
     });
@@ -297,11 +297,9 @@ describe('order on settings manual sort', () => {
       it(`should compute all orders respecting previous sort ${by},${descending} when manual order is set for the first time higher in hierarchy`, () => {
         const { n1, doc1, doc2, doc3 } = createData();
 
-        adv(() =>
-          settingsService.setNotebookDefaultSort(n1, { by, descending })
-        );
+        adv(() => settingsService.setNotebookSort(n1, { by, descending }));
 
-        settingsService.setNotebookDefaultSort(n1, {
+        settingsService.setNotebookSort(n1, {
           by: 'order',
           descending: false
         });

@@ -102,4 +102,27 @@ test('init route redirects to nearest notebook if rememberLastRoute=false (non-d
 });
 
 // TODO regular navigation in collection updates lastFolder and lastDocument
+test.skip('regular navigation in /start updates lastFolder', async ({
+  page
+}) => {
+  await setE2EFixture(page, [
+    { code: 'add-folder', data: { parentId: '0', id: 'f1' } },
+    { code: 'add-document', data: { parentId: 'f1', id: 'doc1' } }
+  ]);
+
+  await page.goto('/');
+
+  await expect(page).toHaveURL(`/start?folder=0`);
+
+  // expect folder to be in browser
+
+  // click on folder
+
+  // expect document to be in browser
+  // expect url to be /start?folder=f1
+
+  // go back to /
+});
+
 // TODO regular navigation to non-collection page leave lastFolder and lastDocument intact
+// TODO direct navigation with query params

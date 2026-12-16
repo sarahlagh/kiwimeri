@@ -18,7 +18,7 @@ export function statsOnPlainTextCallback(
     throw new Error('undefined ancestry: ' + parentId);
   const notebook = breadcrumb[0];
 
-  if (settingsService.getNotebookDefaultStatsEnabled(notebook) && plainText) {
+  if (settingsService.getEffectiveDefaultStatsEnabled(notebook) && plainText) {
     // stats
     statsService.updateStatsAtDate(
       rowId,

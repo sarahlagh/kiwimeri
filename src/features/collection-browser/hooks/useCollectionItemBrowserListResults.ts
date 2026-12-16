@@ -2,7 +2,6 @@ import { ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { CollectionItemType } from '@/domain/collection/collection';
 import { settingsService } from '@/domain/collection/collection-settings.service';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { conflictsService } from '@/domain/space-merging/conflicts.service';
 import fetchAnnotsConflictsQuery from '@/domain/space-merging/queries/fetchAnnotsConflictsQuery';
 import fetchItemsConflictsQuery from '@/domain/space-merging/queries/fetchItemsConflictsQuery';
@@ -19,18 +18,17 @@ export type BrowserQueryMode = (typeof browserModes)[number] | 'conflicts';
 
 export default function useCollectionItemBrowserListResults(
   mode: BrowserQueryMode,
-  parentId?: string,
+  parentId: string,
   userSort?: BrowsableItemSort,
   limit?: number
 ): BrowsableItemResult[] {
   const itemsConflicts = useQueryResults(fetchItemsConflictsQuery);
   const annotsConflicts = useQueryResults(fetchAnnotsConflictsQuery);
   useEffect(() => {
-    const notebook = notebooksService.getCurrentNotebook();
     let opts;
     if (mode === 'browser') {
       opts = {
-        parentId: parentId || notebook,
+        parentId,
         recursive: false
       };
     } else {
@@ -39,7 +37,7 @@ export default function useCollectionItemBrowserListResults(
         annotsConflicts
       );
       opts = {
-        parentId: mode === 'conflicts' ? ROOT_COLLECTION : notebook,
+        parentId: mode === 'conflicts' ? ROOT_COLLECTION : parentId,
         recursive: true,
         restrictType: CollectionItemType.document,
         itemsConflicts:
@@ -58,7 +56,7 @@ export default function useCollectionItemBrowserListResults(
     if (userSort) {
       sort = userSort;
     } else {
-      sort = settingsService.getNotebookDefaultSort();
+      sort = settingsService.getEffectiveDefaultSort(parentId);
     }
   } else {
     sort = { by: mode, descending: true };

@@ -14,7 +14,7 @@ import { useCallback } from 'react';
 import { ZipExportOptions } from '../model/model-export';
 
 type ExportItemsButtonProps = {
-  id?: string;
+  id: string;
   type: CollectionItemTypeValues;
   onClose?: (role?: string) => void;
   label?: string;
@@ -34,7 +34,8 @@ const ExportItemsButton = ({
   const { t, i18n } = useLingui();
   const [alert] = useIonAlert();
 
-  const notebook = notebooksService.getCurrentNotebook();
+  const notebookId =
+    id !== 'space' ? notebooksService.getNearestNotebookId(id) : undefined;
 
   const getFileMime =
     type !== CollectionItemType.folder ? 'text/markdown' : 'application/zip';
@@ -43,15 +44,15 @@ const ExportItemsButton = ({
     if (id === 'space') {
       return `${i18n._(APPMSG.defaultExportSpaceFilename)}.zip`;
     }
-    if (!id || id === notebook) {
-      return `${collectionService.getItemTitle(notebook)}.zip`;
+    if (id === notebookId) {
+      return `${collectionService.getItemTitle(notebookId)}.zip`;
     }
     const fileTitle = collectionService.getItemTitle(id);
     if (type === CollectionItemType.folder) {
       return `${fileTitle}.zip`;
     }
     return `${fileTitle}.md`;
-  }, [i18n, id, notebook, type]);
+  }, [i18n, id, notebookId, type]);
 
   const getFileContent: () => Promise<
     string | Uint8Array<ArrayBufferLike>
@@ -62,11 +63,6 @@ const ExportItemsButton = ({
     const exportService = (await import('../services/export.service')).default;
     if (id === 'space') {
       return exportService.toZip(exportService.getSpaceContent(opts));
-    }
-    if (!id) {
-      return exportService.toZip(
-        exportService.getFolderContent(notebook, opts)
-      );
     }
     if (type !== CollectionItemType.folder) {
       const docResp = exportService.getSingleDocumentContent(id);

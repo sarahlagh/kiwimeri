@@ -3,11 +3,10 @@ import { space } from '@/core/db/store';
 import { MetaField } from '@/core/db/types';
 import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import useBrowserMode from '@/features/collection-browser/hooks/useBrowserMode';
 import useFolderEffectiveSort from '@/features/collection-browser/hooks/useFolderEffectiveSort';
-import useNotebookDefaultSettings from '@/shared/hooks/useNotebookDefaultSettings';
+import useFolderEffectiveSettings from '@/shared/hooks/useFolderEffectiveSettings';
 import useSpaceDefaultSettings from '@/shared/hooks/useSpaceDefaultSettings';
 import { adv, fakeTimersDelay, wrappedRenderHook } from '@@/_setup/test.utils';
 import { describe, expect, it } from 'vitest';
@@ -17,8 +16,7 @@ describe('settings service', () => {
   afterEach(() => vi.useRealTimers());
 
   it('should override space settings per folder', () => {
-    const currentNotebook = notebooksService.getCurrentNotebook();
-    const folderId = collectionService.addFolder(currentNotebook);
+    const folderId = collectionService.addFolder(DEFAULT_NOTEBOOK_ID);
 
     settingsService.setSpaceDefaultSort({
       by: 'lastActivityAt',
@@ -26,7 +24,7 @@ describe('settings service', () => {
     });
     settingsService.setSpaceDefaultStatsEnabled(true);
 
-    settingsService.setNotebookDefaultSort(currentNotebook, {
+    settingsService.setNotebookSort(DEFAULT_NOTEBOOK_ID, {
       by: 'order',
       descending: false
     });
@@ -36,7 +34,8 @@ describe('settings service', () => {
       descending: false
     });
 
-    const defaultSort = settingsService.getNotebookDefaultSort();
+    const defaultSort =
+      settingsService.getEffectiveDefaultSort(DEFAULT_NOTEBOOK_ID);
     const folderOpts = settingsService.getItemEffectiveSettings(folderId);
     expect(defaultSort).toEqual({
       by: 'order',
@@ -53,18 +52,18 @@ describe('settings service', () => {
   });
 
   it('should override space settings sort per notebook', () => {
-    const currentNotebook = notebooksService.getCurrentNotebook();
     settingsService.setSpaceDefaultSort({
       by: 'lastActivityAt',
       descending: true
     });
 
-    settingsService.setNotebookDefaultSort(currentNotebook, {
+    settingsService.setNotebookSort(DEFAULT_NOTEBOOK_ID, {
       by: 'order',
       descending: false
     });
 
-    const defaultSort = settingsService.getNotebookDefaultSort();
+    const defaultSort =
+      settingsService.getEffectiveDefaultSort(DEFAULT_NOTEBOOK_ID);
     expect(defaultSort).toEqual({
       by: 'order',
       descending: false
@@ -72,17 +71,16 @@ describe('settings service', () => {
   });
 
   it('should use space settings sort as fallback', () => {
-    const currentNotebook = notebooksService.getCurrentNotebook();
     settingsService.setSpaceDefaultSort({
       by: 'lastActivityAt',
       descending: true
     });
-    settingsService.setNotebookDefaultSort(currentNotebook, {
+    settingsService.setNotebookSort(DEFAULT_NOTEBOOK_ID, {
       by: 'order',
       descending: false
     });
 
-    const defaultSort = settingsService.getNotebookDefaultSort('another');
+    const defaultSort = settingsService.getEffectiveDefaultSort('another');
     expect(defaultSort).toEqual({
       by: 'lastActivityAt',
       descending: true
@@ -96,20 +94,20 @@ describe('settings service', () => {
     });
 
     const defaultStatsEnabled =
-      settingsService.getNotebookDefaultStatsEnabled();
+      settingsService.getEffectiveDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID);
     expect(defaultStatsEnabled).toEqual(false);
   });
 
   it('should use space settings statsEnabled as fallback 1', () => {
     settingsService.setSpaceDefaultStatsEnabled(true);
-    settingsService.setNotebookDefaultSort(DEFAULT_NOTEBOOK_ID, {
+    settingsService.setNotebookSort(DEFAULT_NOTEBOOK_ID, {
       // no stats enabled here
       by: 'order',
       descending: false
     });
 
     const defaultStatsEnabled =
-      settingsService.getNotebookDefaultStatsEnabled();
+      settingsService.getEffectiveDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID);
     expect(defaultStatsEnabled).toEqual(true);
   });
 
@@ -117,17 +115,17 @@ describe('settings service', () => {
     settingsService.setSpaceDefaultStatsEnabled(true);
 
     const defaultStatsEnabled =
-      settingsService.getNotebookDefaultStatsEnabled();
+      settingsService.getEffectiveDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID);
     expect(defaultStatsEnabled).toEqual(true);
   });
 
   it('should merge value when updating notebook settings', () => {
     const now = Date.now();
     adv(() =>
-      settingsService.setNotebookDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID, true)
+      settingsService.setNotebookStatsEnabled(DEFAULT_NOTEBOOK_ID, true)
     );
     adv(() =>
-      settingsService.setNotebookDefaultSort(DEFAULT_NOTEBOOK_ID, {
+      settingsService.setNotebookSort(DEFAULT_NOTEBOOK_ID, {
         by: 'createdAt',
         descending: false
       })
@@ -259,10 +257,10 @@ describe('settings hooks', () => {
     }
   });
 
-  it('[useNotebookDefaultSettings] should return space defaults when not set', () => {
+  it('[useFolderEffectiveSettings] should return space defaults when not set', () => {
     {
       const { result, unmount } = wrappedRenderHook(() =>
-        useNotebookDefaultSettings()
+        useFolderEffectiveSettings(DEFAULT_NOTEBOOK_ID)
       );
       expect(result.current).toEqual({
         sort: {
@@ -275,11 +273,11 @@ describe('settings hooks', () => {
     }
   });
 
-  it('[useNotebookDefaultSettings] should return space defaults + own when partially set 1', () => {
-    settingsService.setNotebookDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID, true);
+  it('[useFolderEffectiveSettings] should return space defaults + own when partially set 1', () => {
+    settingsService.setNotebookStatsEnabled(DEFAULT_NOTEBOOK_ID, true);
     {
       const { result, unmount } = wrappedRenderHook(() =>
-        useNotebookDefaultSettings()
+        useFolderEffectiveSettings(DEFAULT_NOTEBOOK_ID)
       );
       expect(result.current).toEqual({
         sort: {
@@ -292,15 +290,15 @@ describe('settings hooks', () => {
     }
   });
 
-  it('[useNotebookDefaultSettings] should return space defaults + own when partially set 2', () => {
-    settingsService.setNotebookDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID, true);
-    settingsService.setNotebookDefaultSort(DEFAULT_NOTEBOOK_ID, {
+  it('[useFolderEffectiveSettings] should return space defaults + own when partially set 2', () => {
+    settingsService.setNotebookStatsEnabled(DEFAULT_NOTEBOOK_ID, true);
+    settingsService.setNotebookSort(DEFAULT_NOTEBOOK_ID, {
       by: 'title',
       descending: true
     });
     {
       const { result, unmount } = wrappedRenderHook(() =>
-        useNotebookDefaultSettings()
+        useFolderEffectiveSettings(DEFAULT_NOTEBOOK_ID)
       );
       expect(result.current).toEqual({
         sort: {
@@ -313,13 +311,13 @@ describe('settings hooks', () => {
     }
   });
 
-  it('[useNotebookDefaultSettings] should return space defaults + own when partially set 3', () => {
+  it('[useFolderEffectiveSettings] should return space defaults + own when partially set 3', () => {
     settingsService.setNotebookSettings(DEFAULT_NOTEBOOK_ID, {
       statsEnabled: true
     });
     {
       const { result, unmount } = wrappedRenderHook(() =>
-        useNotebookDefaultSettings()
+        useFolderEffectiveSettings(DEFAULT_NOTEBOOK_ID)
       );
       expect(result.current).toEqual({
         sort: {
@@ -332,7 +330,7 @@ describe('settings hooks', () => {
     }
   });
 
-  it('[useNotebookDefaultSettings] should return own when set', () => {
+  it('[useFolderEffectiveSettings] should return own when set', () => {
     settingsService.setNotebookSettings(DEFAULT_NOTEBOOK_ID, {
       statsEnabled: true,
       sort: {
@@ -342,7 +340,7 @@ describe('settings hooks', () => {
     });
     {
       const { result, unmount } = wrappedRenderHook(() =>
-        useNotebookDefaultSettings()
+        useFolderEffectiveSettings(DEFAULT_NOTEBOOK_ID)
       );
       expect(result.current).toEqual({
         sort: {
