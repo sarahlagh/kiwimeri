@@ -23,6 +23,7 @@ export type NotebookResumeState = {
 
 export type RootResumeState = NotebookResumeState & {
   lastFolder: Id; // always on
+  browserMode?: number;
 };
 
 export type CollectionResumeStateRow = Partial<
@@ -35,5 +36,6 @@ export const resumeStateSchema = {
   lastSelectedNoteId: { type: 'string' },
   // root
   lastFolder: { type: 'string' },
-  lastDocument: { type: 'string' }
+  lastDocument: { type: 'string' },
+  browserMode: { type: 'number' }
 } as const satisfies Record<keyof CollectionResumeStateRow, CellSchema>;

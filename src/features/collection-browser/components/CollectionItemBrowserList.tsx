@@ -14,10 +14,8 @@ import { CollectionItemType } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
 import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
 
-import { settingsService } from '@/domain/collection/collection-settings.service';
-import notebooksService from '@/domain/collection/notebooks.service';
-
 import { useCurrentDocument, useSearchQuery } from '@/app/context/RouteContext';
+import { resumeService } from '@/domain/collection/resume-state.service';
 import type { ActionsFromBrowserToolbarProps } from '@/features/collection-item-actions';
 import { useHasLocalConflicts } from '@/features/synchronization-ui';
 import { defineI18nMap } from '@/shared/misc/i18n-utils';
@@ -26,12 +24,12 @@ import { useLingui } from '@lingui/react/macro';
 import { Dispatch, lazy, SetStateAction, Suspense, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { BrowsableItemResult } from '../browsable-item';
+import useBrowserMode from '../hooks/useBrowserMode';
 import useCollectionItemBrowserListResults, {
   browserModes,
   BrowserQueryMode
 } from '../hooks/useCollectionItemBrowserListResults';
 import useFolderEffectiveSort from '../hooks/useFolderEffectiveSort';
-import useNotebookLastBrowserMode from '../hooks/useNotebookLastBrowserMode';
 import CollectionItemBreadcrumb from './CollectionItemBreadcrumb';
 import CollectionItemList from './CollectionItemList';
 import SortFilterInlineList from './SortFilterInlineList';
@@ -163,7 +161,7 @@ const PrivateCollectionItemBrowserList = ({
   const openedDocument = useCurrentDocument();
 
   const sort = useFolderEffectiveSort(folderId);
-  const modeIdx = useNotebookLastBrowserMode();
+  const modeIdx = useBrowserMode();
 
   const currentMode = hasConflicts ? 'conflicts' : browserModes[modeIdx];
   const items: BrowsableItemResult[] = useCollectionItemBrowserListResults(
@@ -257,8 +255,7 @@ const PrivateCollectionItemBrowserList = ({
           nextMode={() => {
             let idx = modeIdx + 1;
             if (idx === browserModes.length) idx = 0;
-            const notebook = notebooksService.getCurrentNotebook();
-            settingsService.setNotebookDefaultBrowserMode(notebook, idx);
+            resumeService.setRootBrowserMode(idx);
           }}
         />
       }

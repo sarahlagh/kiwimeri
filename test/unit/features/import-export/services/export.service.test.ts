@@ -397,7 +397,6 @@ describe('export service', () => {
   describe('export settings', () => {
     it('should only export sort on folders / notebooks', () => {
       settingsService.setNotebookSettings(DEFAULT_NOTEBOOK_ID, {
-        browserMode: 0,
         statsEnabled: true
       });
       const fId = collectionService.addFolder(DEFAULT_NOTEBOOK_ID);

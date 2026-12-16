@@ -7,7 +7,6 @@ import {
   ROOT_COLLECTION,
   tt
 } from '@/constants';
-import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
 import { annotsService } from '@/domain/collection/doc-annotations.service';
 import { CollectionItemBrowserList } from '@/features/collection-browser';
@@ -31,6 +30,7 @@ import {
 import { COLLECTION_ROUTE, START_ROUTE } from '@/app/routes';
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
+import { resumeService } from '@/domain/collection/resume-state.service';
 import { conflictsService } from '@/domain/space-merging/conflicts.service';
 import * as reactRouter from 'react-router';
 import { NavigateOptions } from 'react-router';
@@ -131,10 +131,7 @@ describe('CollectionItemBrowserList', () => {
 
   describe('different browser modes', () => {
     test('mode=browser only shows folders and documents directly under parent', async () => {
-      settingsService.setNotebookDefaultBrowserMode(
-        DEFAULT_NOTEBOOK_ID,
-        BROWSER_MODE_IDX
-      );
+      resumeService.setRootBrowserMode(BROWSER_MODE_IDX);
       const screen = await render(
         <CollectionItemBrowserList parentId={DEFAULT_NOTEBOOK_ID} />,
         {
@@ -171,10 +168,7 @@ describe('CollectionItemBrowserList', () => {
     });
 
     test('in browser mode clicking on a document navigates to it', async () => {
-      settingsService.setNotebookDefaultBrowserMode(
-        DEFAULT_NOTEBOOK_ID,
-        BROWSER_MODE_IDX
-      );
+      resumeService.setRootBrowserMode(BROWSER_MODE_IDX);
       const screen = await render(
         <CollectionItemBrowserList parentId={DEFAULT_NOTEBOOK_ID} />,
         {
@@ -193,10 +187,7 @@ describe('CollectionItemBrowserList', () => {
     });
 
     test('in browser mode clicking on a folder navigates to it', async () => {
-      settingsService.setNotebookDefaultBrowserMode(
-        DEFAULT_NOTEBOOK_ID,
-        BROWSER_MODE_IDX
-      );
+      resumeService.setRootBrowserMode(BROWSER_MODE_IDX);
       const screen = await render(
         <CollectionItemBrowserList parentId={DEFAULT_NOTEBOOK_ID} />,
         {
@@ -213,10 +204,7 @@ describe('CollectionItemBrowserList', () => {
     });
 
     test('mode=updatedAt shows the last updated documents within the notebook', async () => {
-      settingsService.setNotebookDefaultBrowserMode(
-        DEFAULT_NOTEBOOK_ID,
-        UPDATED_AT_MODE_IDX
-      );
+      resumeService.setRootBrowserMode(UPDATED_AT_MODE_IDX);
       const screen = await render(
         <CollectionItemBrowserList parentId={DEFAULT_NOTEBOOK_ID} />,
         {
@@ -248,10 +236,7 @@ describe('CollectionItemBrowserList', () => {
     });
 
     test('mode=lastOpenedAt shows the last consulted documents within the notebook', async () => {
-      settingsService.setNotebookDefaultBrowserMode(
-        DEFAULT_NOTEBOOK_ID,
-        LAST_OPENED_AT_MODE_IDX
-      );
+      resumeService.setRootBrowserMode(LAST_OPENED_AT_MODE_IDX);
       const screen = await render(
         <CollectionItemBrowserList parentId={DEFAULT_NOTEBOOK_ID} />,
         {

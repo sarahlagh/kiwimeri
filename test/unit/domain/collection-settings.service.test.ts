@@ -4,8 +4,9 @@ import { MetaField } from '@/core/db/types';
 import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
 import notebooksService from '@/domain/collection/notebooks.service';
+import { resumeService } from '@/domain/collection/resume-state.service';
+import useBrowserMode from '@/features/collection-browser/hooks/useBrowserMode';
 import useFolderEffectiveSort from '@/features/collection-browser/hooks/useFolderEffectiveSort';
-import useNotebookLastBrowserMode from '@/features/collection-browser/hooks/useNotebookLastBrowserMode';
 import useNotebookDefaultSettings from '@/shared/hooks/useNotebookDefaultSettings';
 import useSpaceDefaultSettings from '@/shared/hooks/useSpaceDefaultSettings';
 import { adv, fakeTimersDelay, wrappedRenderHook } from '@@/_setup/test.utils';
@@ -123,7 +124,7 @@ describe('settings service', () => {
   it('should merge value when updating notebook settings', () => {
     const now = Date.now();
     adv(() =>
-      settingsService.setNotebookDefaultBrowserMode(DEFAULT_NOTEBOOK_ID, 0)
+      settingsService.setNotebookDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID, true)
     );
     adv(() =>
       settingsService.setNotebookDefaultSort(DEFAULT_NOTEBOOK_ID, {
@@ -142,7 +143,7 @@ describe('settings service', () => {
       'settings_meta'
     ) as MetaField;
     expect(settings).toEqual({
-      browserMode: 0,
+      statsEnabled: true,
       sort: {
         by: 'createdAt',
         descending: false
@@ -275,7 +276,7 @@ describe('settings hooks', () => {
   });
 
   it('[useNotebookDefaultSettings] should return space defaults + own when partially set 1', () => {
-    settingsService.setNotebookDefaultBrowserMode(DEFAULT_NOTEBOOK_ID, 0);
+    settingsService.setNotebookDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID, true);
     {
       const { result, unmount } = wrappedRenderHook(() =>
         useNotebookDefaultSettings()
@@ -285,15 +286,14 @@ describe('settings hooks', () => {
           by: 'createdAt',
           descending: false
         },
-        statsEnabled: false,
-        browserMode: 0
+        statsEnabled: true
       });
       unmount();
     }
   });
 
   it('[useNotebookDefaultSettings] should return space defaults + own when partially set 2', () => {
-    settingsService.setNotebookDefaultBrowserMode(DEFAULT_NOTEBOOK_ID, 0);
+    settingsService.setNotebookDefaultStatsEnabled(DEFAULT_NOTEBOOK_ID, true);
     settingsService.setNotebookDefaultSort(DEFAULT_NOTEBOOK_ID, {
       by: 'title',
       descending: true
@@ -307,8 +307,7 @@ describe('settings hooks', () => {
           by: 'title',
           descending: true
         },
-        statsEnabled: false,
-        browserMode: 0
+        statsEnabled: true
       });
       unmount();
     }
@@ -356,46 +355,18 @@ describe('settings hooks', () => {
     }
   });
 
-  it('[useNotebookLastBrowserMode] should return 0 when not set 1', () => {
-    settingsService.setNotebookSettings(DEFAULT_NOTEBOOK_ID, {
-      statsEnabled: true,
-      sort: {
-        by: 'title',
-        descending: true
-      }
-    });
+  it('[useBrowserMode] should return 0 when not set 1', () => {
     {
-      const { result, unmount } = wrappedRenderHook(() =>
-        useNotebookLastBrowserMode()
-      );
+      const { result, unmount } = wrappedRenderHook(() => useBrowserMode());
       expect(result.current).toEqual(0);
       unmount();
     }
   });
 
-  it('[useNotebookLastBrowserMode] should return 0 when not set 2', () => {
+  it('[useBrowserMode] should return value when set', () => {
+    resumeService.setRootBrowserMode(2);
     {
-      const { result, unmount } = wrappedRenderHook(() =>
-        useNotebookLastBrowserMode()
-      );
-      expect(result.current).toEqual(0);
-      unmount();
-    }
-  });
-
-  it('[useNotebookLastBrowserMode] should return value when set', () => {
-    settingsService.setNotebookSettings(DEFAULT_NOTEBOOK_ID, {
-      statsEnabled: true,
-      sort: {
-        by: 'title',
-        descending: true
-      }
-    });
-    settingsService.setNotebookDefaultBrowserMode(DEFAULT_NOTEBOOK_ID, 2);
-    {
-      const { result, unmount } = wrappedRenderHook(() =>
-        useNotebookLastBrowserMode()
-      );
+      const { result, unmount } = wrappedRenderHook(() => useBrowserMode());
       expect(result.current).toEqual(2);
       unmount();
     }

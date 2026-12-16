@@ -42,6 +42,10 @@ class ResumeStateService {
     space.setCell(RS, ROOT_COLLECTION, 'lastFolder', folder);
   }
 
+  public setRootBrowserMode(browserMode: number) {
+    space.setCell(RS, ROOT_COLLECTION, 'browserMode', browserMode);
+  }
+
   public getDocumentResumeState(docId: Id): DocumentResumeState | null {
     if (!space.hasRow(RS, docId)) {
       return null;

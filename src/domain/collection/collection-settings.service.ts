@@ -93,11 +93,11 @@ class CollectionSettingsService {
     );
   }
 
-  public setNotebookDefaultBrowserMode(
+  public setNotebookDefaultStatsEnabled(
     notebook: Id,
-    browserMode: NotebookSettings['browserMode']
+    statsEnabled: NotebookSettings['statsEnabled']
   ) {
-    this.mergeCellValue(notebook, 'browserMode', browserMode, cv =>
+    this.mergeCellValue(notebook, 'statsEnabled', statsEnabled, cv =>
       this.setNotebookSettings(notebook, cv)
     );
   }

@@ -22,9 +22,7 @@ export type CollectionItemSettings = Partial<NotebookSettings> &
   Partial<FolderSettings> &
   Partial<DocumentSettings>;
 
-export type NotebookSettings = FolderSettings & {
-  browserMode?: number;
-};
+export type NotebookSettings = FolderSettings;
 
 export type FolderSettings = {
   statsEnabled?: boolean;
