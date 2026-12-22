@@ -1,6 +1,6 @@
 import { APPICONS } from '@/constants';
 import { AnySerializableData, SerializableData } from '@/core/db/types';
-import { useMediaQueryMatch } from '@/shared/hooks/useMediaQueryMatch';
+import IconButton from '@/shared/buttons/IconButton';
 import {
   IonButton,
   IonCheckbox,
@@ -8,13 +8,13 @@ import {
   IonIcon,
   IonInput,
   IonItem,
-  IonLabel,
   IonList,
   IonPopover,
   IonSelect,
   IonSelectOption
 } from '@ionic/react';
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
+import './EditConfigList.scss';
 
 export type ConfigRowType = {
   key: string;
@@ -32,14 +32,14 @@ const ConfigValue = ({
   row,
   val,
   disabled,
-  small,
-  onChange
+  onChange,
+  children
 }: {
   row: ConfigRowType;
   val: SerializableData;
   disabled: boolean;
-  small: boolean;
   onChange: (key: string, val: SerializableData) => void;
+  readonly children?: ReactNode;
 }) => {
   if (row.type === 'number') {
     return (
@@ -49,15 +49,15 @@ const ConfigValue = ({
         min={row.min}
         max={row.max}
         disabled={disabled}
-        label={small ? row.label : undefined}
-        labelPlacement={small ? 'stacked' : undefined}
+        label={row.label}
+        labelPlacement={'stacked'}
         onIonChange={e => {
           if (e.detail.value) {
             const newValue = parseInt(e.detail.value);
             onChange(row.key, newValue);
           }
         }}
-      ></IonInput>
+      />
     );
   }
   if (row.type === 'boolean') {
@@ -65,13 +65,13 @@ const ConfigValue = ({
       <IonCheckbox
         checked={val as boolean}
         disabled={disabled}
-        labelPlacement={small ? 'start' : undefined}
         onIonChange={e => {
           const newValue = e.detail.checked;
           onChange(row.key, newValue);
         }}
       >
-        {small ? row.label : ''}
+        {row.label}
+        {children}
       </IonCheckbox>
     );
   }
@@ -81,8 +81,8 @@ const ConfigValue = ({
       <IonSelect
         placeholder={label}
         disabled={disabled}
-        label={small ? row.label : undefined}
-        labelPlacement={small ? 'stacked' : undefined}
+        label={row.label}
+        labelPlacement={'start'}
         value={val}
         onIonChange={e => {
           const newValue = e.detail.value as string;
@@ -116,13 +116,11 @@ const InfoBtn = ({ v }: { v: ConfigRowType }) => {
     <>
       {v.description && (
         <>
-          <IonButton
-            id={`trigger-${v.key}`}
-            fill="clear"
+          <IconButton
+            color="primary"
+            icon={APPICONS.info}
             onClick={() => setIsOpen(true)}
-          >
-            <IonIcon icon={APPICONS.info}></IonIcon>
-          </IonButton>
+          />
           <IonPopover
             isOpen={isOpen}
             triggerAction="click"
@@ -149,7 +147,6 @@ export const EditConfigList = ({
   onChange,
   onClear
 }: EditConfigListProps) => {
-  const isNotSmall = useMediaQueryMatch('sm');
   return (
     <IonList>
       {rows.map(v => {
@@ -159,25 +156,16 @@ export const EditConfigList = ({
             key={v.key}
             className={disabled ? 'item-interactive-disabled' : undefined}
           >
-            <IonLabel
-              className="ion-hide-sm-down"
-              slot="start"
-              style={{ lineHeight: '30px', maxHeight: '30px', display: 'flex' }}
-            >
-              {v.label}
-              <InfoBtn key={v.key} v={v} />
-            </IonLabel>
+            <InfoBtn v={v} />
             <ConfigValue
-              key={v.key}
               row={v}
               val={initialState[v.key]!}
-              small={!isNotSmall}
               onChange={(key, val) => {
                 onChange(key, val);
                 if (v.onChange) v.onChange();
               }}
               disabled={disabled}
-            />
+            ></ConfigValue>
             {onClear && (
               <IonButton
                 slot="end"

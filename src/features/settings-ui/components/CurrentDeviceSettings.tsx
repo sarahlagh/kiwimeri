@@ -37,7 +37,7 @@ const CurrentDeviceSettings = () => {
             {
               key: 'rememberLastRoute',
               label: t`Remember last route`,
-              description: t`When enabled, when you open the app you will be redirected to the last document you were working on instead of the root of the current space.`,
+              description: t`When enabled, you will be redirected to the last opened document when you open the app.`,
               type: 'boolean'
             },
             {

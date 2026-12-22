@@ -19,7 +19,7 @@ import {
 import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useCurrentRoute } from '../context/RouteContext';
 import './MainMenu.scss';
 import { useMenuNavItems } from './useMenuNavItems';
@@ -39,9 +39,8 @@ function isRoute(route: string, url: string) {
 const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
   const { i18n } = useLingui();
   const navigate = useNavigate();
+  const route = useCurrentRoute();
   const navItems = useMenuNavItems();
-  const location = useLocation();
-  const route = location.pathname; // TODO use useCurrentRoute
   return (
     <IonToolbar>
       <IonButton
@@ -79,9 +78,9 @@ const MenuHeaderExpanded = ({
 }) => {
   const { i18n } = useLingui();
   const isWideEnough = useIsWideEnough();
+  const route = useCurrentRoute();
   const navItems = useMenuNavItems();
   const navigate = useNavigate();
-  const route = useCurrentRoute();
   return (
     <IonHeader>
       <IonToolbar
