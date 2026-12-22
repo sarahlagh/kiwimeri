@@ -62,7 +62,7 @@ type CollectionItemListSingleItemProps = {
   confirm: (id: string, callback: ConfirmCallback) => void;
 };
 
-type CollectionItemListProps = {
+export type CollectionItemListProps = {
   items: BrowsableItemResult[];
   searchText?: string | null;
   reorderEnabled?: boolean;
@@ -147,10 +147,10 @@ const CollectionItemListItem = ({
           e.preventDefault();
           return;
         }
-        if (url) {
+        if (url && !onSelectedItem) {
           navigate(url);
         }
-        if (!url && onSelectedItem) {
+        if (onSelectedItem) {
           onSelectedItem(item);
         }
       }}

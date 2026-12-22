@@ -1,3 +1,4 @@
+import { useLayoutContext } from '@/app/context/LayoutContext';
 import { GET_FOLDER_ROUTE } from '@/app/routes';
 import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
@@ -25,6 +26,7 @@ const NotebooksBrowserList = () => {
   useLoadQuery(fetchNotebooksQuery, {
     parentId: ROOT_COLLECTION
   });
+  const { closeMenu } = useLayoutContext();
   const notebooks = useQueryResults(fetchNotebooksQuery, 'order', false);
 
   const [renamingItemId, setRenamingItemId] = useState<string | undefined>(
@@ -52,6 +54,7 @@ const NotebooksBrowserList = () => {
           setRenamingItemId(undefined);
           // get the last selected folder in it?
           navigate(GET_FOLDER_ROUTE(item.id));
+          closeMenu();
         }}
         //   itemRenaming={itemRenaming}
         //   onRenamingDone={() => {

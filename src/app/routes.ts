@@ -4,8 +4,6 @@ import {
 } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
 
-export type LayoutMode = 'browser' | 'notebooks';
-
 /** initial route when app loads */
 export const INIT_ROUTE = '/';
 

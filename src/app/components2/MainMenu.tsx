@@ -7,17 +7,20 @@ import {
   IonMenu,
   IonToolbar
 } from '@ionic/react';
-import { Dispatch, SetStateAction } from 'react';
+import {
+  Dispatch,
+  ReactNode,
+  RefObject,
+  SetStateAction,
+  useImperativeHandle,
+  useRef
+} from 'react';
 
-import { resumeService } from '@/domain/collection/resume-state.service';
-import { CollectionItemBrowserList } from '@/features/collection-browser';
-import { NotebooksBrowserList } from '@/features/collection-notebooks-ui';
 import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
 import { useLocation, useNavigate } from 'react-router';
-import { useCurrentFolder, useCurrentRoute } from '../context/RouteContext';
-import { LayoutMode } from '../routes';
+import { useCurrentRoute } from '../context/RouteContext';
 import './MainMenu.scss';
 import { useMenuNavItems } from './useMenuNavItems';
 
@@ -68,7 +71,12 @@ const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
   );
 };
 
-const MenuHeaderExpanded = ({ setIsMinified }: MenuHeaderProps) => {
+const MenuHeaderExpanded = ({
+  setIsMinified,
+  menuRef
+}: MenuHeaderProps & {
+  menuRef: RefObject<HTMLIonMenuElement | null>;
+}) => {
   const { i18n } = useLingui();
   const isWideEnough = useIsWideEnough();
   const navItems = useMenuNavItems();
@@ -93,6 +101,7 @@ const MenuHeaderExpanded = ({ setIsMinified }: MenuHeaderProps) => {
               style={{ margin: '0 4px' }}
               onClick={() => {
                 navigate(url);
+                menuRef.current?.close();
               }}
             />
           );
@@ -111,33 +120,47 @@ const MenuHeaderExpanded = ({ setIsMinified }: MenuHeaderProps) => {
 };
 
 export type MainMenuHandle = {
-  toggleExpand: () => void;
-  isMinified: () => boolean;
+  open: () => Promise<void>;
+  close: () => Promise<void>;
 };
 
 export type MainMenuProps = {
   minifiedState: [boolean, Dispatch<SetStateAction<boolean>>];
-  mode?: LayoutMode;
+  menuContent: ReactNode;
+  ref?: RefObject<MainMenuHandle | null>;
 };
 
-const MainMenu = ({ minifiedState, mode = 'browser' }: MainMenuProps) => {
+const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
+  const menuRef = useRef<HTMLIonMenuElement | null>(null);
   const [isMinified, setIsMinified] = minifiedState;
-  const parentId = useCurrentFolder() || resumeService.getRootLastFolder();
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      async open() {
+        if (menuRef.current) await menuRef.current.open();
+      },
+      async close() {
+        if (menuRef.current) await menuRef.current.close();
+      }
+    }),
+    [menuRef]
+  );
 
   return (
     <IonMenu
       id="main-menu"
       className={isMinified ? 'minified-menu' : ''}
       contentId={MAIN_CONTENT_ID}
-      type="push"
+      type="overlay"
+      ref={menuRef}
     >
       {isMinified && <MenuHeaderMinified setIsMinified={setIsMinified} />}
-      {!isMinified && <MenuHeaderExpanded setIsMinified={setIsMinified} />}
-
-      {!isMinified && mode === 'browser' && (
-        <CollectionItemBrowserList parentId={parentId} showRoot={true} />
+      {!isMinified && (
+        <MenuHeaderExpanded menuRef={menuRef} setIsMinified={setIsMinified} />
       )}
-      {!isMinified && mode === 'notebooks' && <NotebooksBrowserList />}
+
+      {!isMinified && menuContent}
     </IonMenu>
   );
 };

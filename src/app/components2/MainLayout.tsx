@@ -1,7 +1,7 @@
 import { MAIN_CONTENT_ID } from '@/constants';
 import { IonPage, IonSplitPane } from '@ionic/react';
-import { useEffect, useState } from 'react';
-import MainMenu from './MainMenu';
+import { ReactNode, useEffect, useRef, useState } from 'react';
+import MainMenu, { MainMenuHandle } from './MainMenu';
 
 import { useQueryResults } from '@/core/db/queries-helper';
 import { getNotificationColor } from '@/core/notifications/notifications';
@@ -10,16 +10,20 @@ import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
 import { Outlet } from 'react-router';
+import LayoutContext from '../context/LayoutContext';
 import { useToastContext } from '../context/ToastContext';
-import { LayoutMode } from '../routes';
+import InitialRoutingProvider from '../providers/InitialRoutingProvider';
 import './MainLayout.scss';
 
 type MainLayoutProps = {
-  mode?: LayoutMode;
+  menuContent?: ReactNode;
 };
-const MainLayout = ({ mode = 'browser' }: MainLayoutProps) => {
+const MainLayout = ({ menuContent }: MainLayoutProps) => {
   const [isMinified, setIsMinified] = useState(false);
   useLoadQuery(fetchNotificationsQuery, { all: true });
+
+  // menu ref
+  const menuRef = useRef<MainMenuHandle | null>(null);
 
   // theme
   const theme = useDeviceSetting('theme');
@@ -46,17 +50,36 @@ const MainLayout = ({ mode = 'browser' }: MainLayoutProps) => {
   }, [notifications, setPersistentToast]);
 
   return (
-    <IonSplitPane
-      id="main-split-pane"
-      className={isMinified ? 'minified-menu' : ''}
-      when={'md'}
-      contentId={MAIN_CONTENT_ID}
-    >
-      <MainMenu minifiedState={[isMinified, setIsMinified]} mode={mode} />
-      <IonPage id={MAIN_CONTENT_ID}>
-        <Outlet />
-      </IonPage>
-    </IonSplitPane>
+    <InitialRoutingProvider>
+      <LayoutContext
+        value={{
+          openMenu() {
+            menuRef.current?.open();
+          },
+          closeMenu() {
+            menuRef.current?.close();
+          }
+        }}
+      >
+        <IonSplitPane
+          id="main-split-pane"
+          className={isMinified ? 'minified-menu' : ''}
+          when={'md'}
+          contentId={MAIN_CONTENT_ID}
+        >
+          {menuContent && (
+            <MainMenu
+              ref={menuRef}
+              minifiedState={[isMinified, setIsMinified]}
+              menuContent={menuContent}
+            />
+          )}
+          <IonPage id={MAIN_CONTENT_ID}>
+            <Outlet />
+          </IonPage>
+        </IonSplitPane>
+      </LayoutContext>
+    </InitialRoutingProvider>
   );
 };
 

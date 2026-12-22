@@ -14,7 +14,7 @@ import { CollectionItemType } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
 import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
 
-import { useCurrentDocument, useSearchQuery } from '@/app/context/RouteContext';
+import { useSearchQuery } from '@/app/context/RouteContext';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import type { ActionsFromBrowserToolbarProps } from '@/features/collection-item-actions';
 import { useHasLocalConflicts } from '@/features/synchronization-ui';
@@ -31,7 +31,9 @@ import useCollectionItemBrowserListResults, {
 } from '../hooks/useCollectionItemBrowserListResults';
 import useFolderEffectiveSort from '../hooks/useFolderEffectiveSort';
 import CollectionItemBreadcrumb from './CollectionItemBreadcrumb';
-import CollectionItemList from './CollectionItemList';
+import CollectionItemList, {
+  CollectionItemListProps
+} from './CollectionItemList';
 import SortFilterInlineList from './SortFilterInlineList';
 
 const ActionsFromBrowserToolbar = lazy(() =>
@@ -149,16 +151,19 @@ const modeLabels = defineI18nMap<BrowserQueryMode>([
 
 type CollectionItemBrowserListProps = {
   parentId: string;
+  documentId?: string;
   showRoot?: boolean;
+  onSelected?: CollectionItemListProps['onSelectedItem'];
 };
 const PrivateCollectionItemBrowserList = ({
   parentId: folderId,
-  showRoot = false
+  documentId: openedDocument,
+  showRoot = false,
+  onSelected
 }: CollectionItemBrowserListProps) => {
   const navigate = useNavigate();
   const { i18n } = useLingui();
   const hasConflicts = useHasLocalConflicts();
-  const openedDocument = useCurrentDocument();
 
   const sort = useFolderEffectiveSort(folderId);
   const modeIdx = useBrowserMode();
@@ -219,6 +224,7 @@ const PrivateCollectionItemBrowserList = ({
           ? GET_ITEM_ROUTE(item.parentId, item.id, query)
           : GET_ITEM_ROUTE(item.id, openedDocument, query)
       }
+      onSelectedItem={onSelected}
       actionsIcon={APPICONS.itemActions}
       itemRenaming={renamingItemId}
       onClickActions={(event, item) => {
@@ -265,13 +271,17 @@ const PrivateCollectionItemBrowserList = ({
 
 export const CollectionItemBrowserList = ({
   parentId,
+  documentId,
+  onSelected,
   showRoot
 }: CollectionItemBrowserListProps) => {
   return (
     <PrivateCollectionItemBrowserList
       key={parentId}
       parentId={parentId}
+      documentId={documentId}
       showRoot={showRoot}
+      onSelected={onSelected}
     />
   );
 };
