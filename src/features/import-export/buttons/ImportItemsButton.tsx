@@ -13,7 +13,7 @@ import GenericImportFileButton, {
   OnContentReadResponse
 } from '@/shared/buttons/GenericImportFileButton';
 
-import LazyModalTemplate from '@/shared/modals/LazyModalTemplate';
+import LazyComponent from '@/shared/modals/LazyComponent';
 import React from 'react';
 import { useNavigate } from 'react-router';
 import {
@@ -46,9 +46,9 @@ const ConfirmFileImportModal = lazy(
 );
 function ConfirmFileImportModalWrapped(props: ConfirmFileImportModalProps) {
   return (
-    <LazyModalTemplate>
+    <LazyComponent>
       <ConfirmFileImportModal {...props} />
-    </LazyModalTemplate>
+    </LazyComponent>
   );
 }
 const ConfirmMultipleImportModal = lazy(
@@ -58,9 +58,9 @@ function ConfirmMultipleImportModalWrapped(
   props: ConfirmMultipleImportModalProps
 ) {
   return (
-    <LazyModalTemplate>
+    <LazyComponent>
       <ConfirmMultipleImportModal {...props} />
-    </LazyModalTemplate>
+    </LazyComponent>
   );
 }
 

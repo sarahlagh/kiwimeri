@@ -1,7 +1,7 @@
 import { useRouteContext, useSearchQuery } from '@/app/context/RouteContext';
 import { GET_VERSIONED_ROUTE } from '@/app/routes';
 import { APPICONS } from '@/constants';
-import LazyModalTemplate from '@/shared/modals/LazyModalTemplate';
+import LazyComponent from '@/shared/modals/LazyComponent';
 import { IonButton, IonIcon, useIonModal } from '@ionic/react';
 import { lazy } from 'react';
 import { useNavigate } from 'react-router';
@@ -20,9 +20,9 @@ export type ManageHistoryModalProps = {
 const ManageHistoryModal = lazy(() => import('./ManageHistoryModal'));
 function ManageHistoryModalWrapped(props: ManageHistoryModalProps) {
   return (
-    <LazyModalTemplate>
+    <LazyComponent>
       <ManageHistoryModal {...props} />
-    </LazyModalTemplate>
+    </LazyComponent>
   );
 }
 

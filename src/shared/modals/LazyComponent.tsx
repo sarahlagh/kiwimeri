@@ -1,7 +1,7 @@
 import Loading from '@/shared/components/Loading';
 import { ReactNode, Suspense } from 'react';
 
-export default function LazyModalTemplate({
+export default function LazyComponent({
   children
 }: {
   readonly children?: ReactNode;

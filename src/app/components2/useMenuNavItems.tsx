@@ -24,6 +24,7 @@ export interface AppPage {
 export function useMenuNavItems() {
   const showDevTools = useShowDevTools();
   const syncEnabled = deviceSettings.isSyncEnabled();
+
   const pages: AppPage[] = [
     {
       key: 'settings',
@@ -56,7 +57,6 @@ export function useMenuNavItems() {
     view: props => <ViewDeepSearch {...props} />,
     icon: APPICONS.search
   });
-
   if (showDevTools) {
     pages.push({
       key: 'devtools',

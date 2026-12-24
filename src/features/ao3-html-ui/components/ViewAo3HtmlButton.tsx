@@ -1,4 +1,4 @@
-import LazyModalTemplate from '@/shared/modals/LazyModalTemplate';
+import LazyComponent from '@/shared/modals/LazyComponent';
 import { IonButton, useIonModal } from '@ionic/react';
 import { Trans } from '@lingui/react/macro';
 import { lazy } from 'react';
@@ -17,9 +17,9 @@ const ViewAo3HtmlModal = lazy(() => import('./ViewAo3HtmlModal'));
 
 function ViewAo3HtmlModalWrapped(props: ViewAo3HtmlModalProps) {
   return (
-    <LazyModalTemplate>
+    <LazyComponent>
       <ViewAo3HtmlModal {...props} />
-    </LazyModalTemplate>
+    </LazyComponent>
   );
 }
 

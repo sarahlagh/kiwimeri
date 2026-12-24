@@ -144,7 +144,6 @@ const MenuHeaderExpanded = ({
 export type MainMenuHandle = {
   open: () => Promise<void>;
   close: () => Promise<void>;
-  closeModal: () => void;
 };
 
 type MainMenuProps = {
@@ -182,12 +181,9 @@ const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
       },
       async close() {
         if (menuRef.current) await menuRef.current.close();
-      },
-      closeModal() {
-        dismiss();
       }
     }),
-    [menuRef, dismiss]
+    [menuRef]
   );
 
   return (

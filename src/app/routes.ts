@@ -9,15 +9,8 @@ export const INIT_ROUTE = '/';
 
 /** no-document-selected route */
 export const HOME_ROUTE = '/collection';
-
 export const DOCUMENTS_ROUTE = '/documents';
-export const SETTINGS_ROUTE = '/settings';
-export const SYNCHRONIZATION_ROUTE = '/synchronization';
-export const WRITING_SESSION_ROUTE = '/write';
-export const DEV_TOOLS_ROUTE = '/devtools';
-
 export const VERSION_ROUTE = DOCUMENTS_ROUTE + '/version';
-export const NOTIFICATIONS_ROUTE = '/notifications';
 
 // TODO use URLSearchParams: `${START_ROUTE}?${new URLSearchParams({ parent }).toString()}
 
