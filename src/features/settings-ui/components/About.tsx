@@ -1,27 +1,23 @@
 import useAppInfo from '@/app/hooks/useAppInfo';
 import useShowDevTools from '@/app/hooks/useShowDevTools';
-import { DEV_TOOLS_ROUTE } from '@/app/routes';
 import { appConfig } from '@/config';
 import { APPICONS } from '@/constants';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import CatchClickLabel from '@/shared/components/CatchClickLabel';
 import {
-  IonButton,
   IonCard,
   IonCardContent,
   IonCardHeader,
   IonCardTitle,
   IonIcon,
-  IonItem
+  IonItem,
+  IonLabel
 } from '@ionic/react';
-import { Trans, useLingui } from '@lingui/react/macro';
-import { useNavigate } from 'react-router';
+import { Trans } from '@lingui/react/macro';
 
 const About = () => {
-  const { t } = useLingui();
   const appInfo = useAppInfo();
   const showDevTools = useShowDevTools();
-  const navigate = useNavigate();
   return (
     <IonCard>
       <IonCardHeader>
@@ -41,15 +37,9 @@ const About = () => {
             {appInfo?.short_name} @ {appConfig.KIWIMERI_VERSION}
           </CatchClickLabel>
           {showDevTools && (
-            <IonButton
-              slot="end"
-              fill="clear"
-              aria-label={t`go to Dev Tools`}
-              color={'medium'}
-              onClick={() => navigate(DEV_TOOLS_ROUTE)}
-            >
+            <IonLabel slot="end">
               <IonIcon icon={APPICONS.devToolsPage} />
-            </IonButton>
+            </IonLabel>
           )}
         </IonItem>
       </IonCardContent>

@@ -1,58 +1,55 @@
 import { APPICONS } from '@/constants';
 import { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
+import { ReactNode } from 'react';
 import useShowDevTools from '../hooks/useShowDevTools';
-import { ModalBag } from './MainMenu';
 import {
   ViewDevTools,
+  ViewProps,
   ViewSettings,
   ViewSync,
   ViewTimedWriting
-} from './pages/modals';
+} from './MenuButtons';
 
 export interface AppPage {
   key: string;
   icon: string;
+  title: MessageDescriptor;
   shortTitle: MessageDescriptor;
-  select: () => void;
+  view: (props: ViewProps) => ReactNode;
 }
 
-export function useMenuNavItems(modal: ModalBag) {
-  const { dismiss, setModalNode } = modal;
+export function useMenuNavItems() {
   const showDevTools = useShowDevTools();
   const pages: AppPage[] = [
     {
       key: 'settings',
+      title: msg`Settings`,
       shortTitle: msg`Settings`,
-      select() {
-        setModalNode(<ViewSettings onDismiss={dismiss} />);
-      },
+      view: props => <ViewSettings {...props} />,
       icon: APPICONS.settingsPage
     },
     {
       key: 'sync',
+      title: msg`Synchronization`,
       shortTitle: msg`Sync`,
-      select() {
-        setModalNode(<ViewSync onDismiss={dismiss} />);
-      },
+      view: props => <ViewSync {...props} />,
       icon: APPICONS.synchronizationPage
     },
     {
       key: 'write-session',
+      title: msg`Timed Writing`,
       shortTitle: msg`Timer`,
-      select() {
-        setModalNode(<ViewTimedWriting onDismiss={dismiss} />);
-      },
+      view: props => <ViewTimedWriting {...props} />,
       icon: APPICONS.timedWriting
     }
   ];
   if (showDevTools) {
     pages.push({
       key: 'devtools',
+      title: msg`Dev Tools`,
       shortTitle: msg`Dev Tools`,
-      select() {
-        setModalNode(<ViewDevTools onDismiss={dismiss} />);
-      },
+      view: props => <ViewDevTools {...props} />,
       icon: APPICONS.devToolsPage
     });
   }

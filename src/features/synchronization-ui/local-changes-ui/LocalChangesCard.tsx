@@ -1,4 +1,4 @@
-import { GET_UNKNOWN_ITEM_ROUTE, SETTINGS_ROUTE } from '@/app/routes';
+import { GET_UNKNOWN_ITEM_ROUTE } from '@/app/routes';
 import { APPICONS } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { SpaceTables } from '@/core/db/store-constants';
@@ -123,7 +123,7 @@ const LocalChangesCard = () => {
                 let preview = '';
                 let type: CollectionItemTypeValues =
                   CollectionItemType.document;
-                let route;
+                let route: string | undefined = undefined;
                 let itemExists = true;
                 if (lc.on === SpaceTables.Collection) {
                   type = collectionService.getItemType(lc.itemId);
@@ -143,8 +143,6 @@ const LocalChangesCard = () => {
                   );
                   itemExists = annotsService.exists(lc.itemId);
                   preview = annotsService.getPreview(lc.itemId);
-                } else {
-                  route = SETTINGS_ROUTE;
                 }
                 return (
                   <IonItemSliding key={lc.id}>
@@ -152,7 +150,7 @@ const LocalChangesCard = () => {
                       button
                       data-testid={`lc-key-${lc.id}`}
                       onClick={() => {
-                        navigate(route);
+                        if (route) navigate(route);
                       }}
                     >
                       {!itemExists && (

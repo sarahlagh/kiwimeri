@@ -10,6 +10,7 @@ import {
   UseIonModalResult
 } from '@ionic/react';
 import {
+  CSSProperties,
   Dispatch,
   Fragment,
   ReactNode,
@@ -24,26 +25,70 @@ import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
 import './MainMenu.scss';
-import { useMenuNavItems } from './useMenuNavItems';
+import { AppPage, useMenuNavItems } from './useMenuNavItems';
 
 type MenuHeaderProps = {
   setIsMinified: (isMinified: boolean) => void;
+  menuRef: RefObject<HTMLIonMenuElement | null>;
+  modal: ModalBag;
+  navItems: AppPage[];
 };
 
-export type ModalBag = {
+type ModalBag = {
   present: UseIonModalResult[0];
   dismiss: UseIonModalResult[1];
   setModalNode: (node: ReactNode) => void;
 };
 
-const MenuHeaderMinified = ({
-  setIsMinified,
-  modal
-}: MenuHeaderProps & {
-  modal: ModalBag;
-}) => {
+const MenuButtonsList = ({
+  navItems,
+  style,
+  modal,
+  menuRef
+}: { navItems: AppPage[]; style: CSSProperties | undefined } & Pick<
+  MenuHeaderProps,
+  'modal' | 'menuRef'
+>) => {
   const { i18n } = useLingui();
-  const navItems = useMenuNavItems(modal);
+  function selectView(appPage: AppPage, index: number) {
+    modal.setModalNode(
+      appPage.view({
+        title: appPage.title,
+        onDismiss: modal.dismiss,
+        canMoveLeft: index > 0,
+        onMoveLeft: () => selectView(navItems[index - 1], index - 1),
+        canMoveRight: index < navItems.length - 1,
+        onMoveRight: () => selectView(navItems[index + 1], index + 1)
+      })
+    );
+  }
+  return (
+    <>
+      {navItems.map((appPage, index) => (
+        <TabButton
+          label={i18n._(appPage.shortTitle)}
+          icon={appPage.icon}
+          key={appPage.key}
+          style={style}
+          onClick={() => {
+            selectView(appPage, index);
+            modal.present({
+              cssClass: 'fullscreen-modal'
+            });
+            menuRef.current?.close();
+          }}
+        />
+      ))}
+    </>
+  );
+};
+
+const MenuHeaderMinified = ({
+  navItems,
+  setIsMinified,
+  modal,
+  menuRef
+}: MenuHeaderProps) => {
   return (
     <IonToolbar>
       <IonButton
@@ -53,37 +98,23 @@ const MenuHeaderMinified = ({
       >
         <IonIcon icon={APPICONS.expandRight} />
       </IonButton>
-      {navItems.map(appPage => {
-        return (
-          <TabButton
-            label={i18n._(appPage.shortTitle)}
-            icon={appPage.icon}
-            key={appPage.key}
-            style={{ margin: '12px 4px' }}
-            onClick={() => {
-              appPage.select();
-              modal.present({
-                cssClass: 'fullscreen-modal'
-              });
-            }}
-          />
-        );
-      })}
+      <MenuButtonsList
+        navItems={navItems}
+        style={{ margin: '12px 4px' }}
+        modal={modal}
+        menuRef={menuRef}
+      />
     </IonToolbar>
   );
 };
 
 const MenuHeaderExpanded = ({
+  navItems,
   setIsMinified,
   menuRef,
   modal
-}: MenuHeaderProps & {
-  menuRef: RefObject<HTMLIonMenuElement | null>;
-  modal: ModalBag;
-}) => {
-  const { i18n } = useLingui();
+}: MenuHeaderProps) => {
   const isWideEnough = useIsWideEnough();
-  const navItems = useMenuNavItems(modal);
   return (
     <IonHeader>
       <IonToolbar
@@ -91,23 +122,12 @@ const MenuHeaderExpanded = ({
         style={{ paddingLeft: '16px' }}
         role="menubar"
       >
-        {navItems.map(appPage => {
-          return (
-            <TabButton
-              label={i18n._(appPage.shortTitle)}
-              icon={appPage.icon}
-              key={appPage.key}
-              style={{ margin: '0 4px' }}
-              onClick={() => {
-                appPage.select();
-                modal.present({
-                  cssClass: 'fullscreen-modal'
-                });
-                menuRef.current?.close();
-              }}
-            />
-          );
-        })}
+        <MenuButtonsList
+          navItems={navItems}
+          style={{ margin: '0 4px' }}
+          modal={modal}
+          menuRef={menuRef}
+        />
 
         {isWideEnough && (
           <IonButtons slot="end">
@@ -126,7 +146,7 @@ export type MainMenuHandle = {
   close: () => Promise<void>;
 };
 
-export type MainMenuProps = {
+type MainMenuProps = {
   minifiedState: [boolean, Dispatch<SetStateAction<boolean>>];
   menuContent: ReactNode;
   ref?: RefObject<MainMenuHandle | null>;
@@ -135,13 +155,22 @@ export type MainMenuProps = {
 const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
   const menuRef = useRef<HTMLIonMenuElement | null>(null);
   const [isMinified, setIsMinified] = minifiedState;
+  const navItems = useMenuNavItems();
 
   const [modalNode, setModalNode] = useState<ReactNode | undefined>();
   const [present, dismiss] = useIonModal(Fragment, { children: modalNode });
-  const modalBag = {
+
+  const modal: ModalBag = {
     present,
     dismiss,
     setModalNode
+  };
+
+  const props: MenuHeaderProps = {
+    setIsMinified,
+    menuRef,
+    modal,
+    navItems
   };
 
   useImperativeHandle(
@@ -165,16 +194,8 @@ const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
       type="overlay"
       ref={menuRef}
     >
-      {isMinified && (
-        <MenuHeaderMinified setIsMinified={setIsMinified} modal={modalBag} />
-      )}
-      {!isMinified && (
-        <MenuHeaderExpanded
-          menuRef={menuRef}
-          setIsMinified={setIsMinified}
-          modal={modalBag}
-        />
-      )}
+      {isMinified && <MenuHeaderMinified {...props} />}
+      {!isMinified && <MenuHeaderExpanded {...props} />}
 
       {!isMinified && menuContent}
     </IonMenu>

@@ -3,6 +3,7 @@ import { AnyData, DbSerializableData } from '@/core/db/types';
 export function noop() {
   /**/
 }
+export type NoOP = typeof noop;
 
 export function fastHash(input: string): number {
   let hash = 0;

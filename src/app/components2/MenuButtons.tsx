@@ -1,7 +1,9 @@
 import { APPICONS } from '@/constants';
 import IconButton from '@/shared/buttons/IconButton';
 import Loading from '@/shared/components/Loading';
+import { NoOP } from '@/shared/utils';
 import { IonHeader, IonTitle, IonToolbar } from '@ionic/react';
+import { MessageDescriptor } from '@lingui/core';
 import { useLingui } from '@lingui/react/macro';
 import { lazy, ReactNode, Suspense, useState } from 'react';
 
@@ -27,22 +29,46 @@ const DevTools = lazy(() =>
   }))
 );
 
+export type ViewProps = {
+  title: MessageDescriptor;
+  onDismiss: () => void;
+  canMoveLeft: boolean;
+  onMoveLeft: NoOP;
+  canMoveRight: boolean;
+  onMoveRight: NoOP;
+};
+
 function CloseableModal({
   title,
   onDismiss,
+  canMoveLeft,
+  onMoveLeft,
+  canMoveRight,
+  onMoveRight,
   canBeDismissed = true,
   children
 }: {
-  title: string;
   canBeDismissed?: boolean;
-  onDismiss: () => void;
   readonly children?: ReactNode;
-}) {
+} & ViewProps) {
+  const { i18n } = useLingui();
   return (
     <>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>{title}</IonTitle>
+          <IconButton
+            disabled={!canMoveLeft}
+            slot={'start'}
+            icon={APPICONS.left}
+            onClick={onMoveLeft}
+          />
+          <IonTitle>{i18n._(title)}</IonTitle>
+          <IconButton
+            disabled={!canMoveRight}
+            slot={'end'}
+            icon={APPICONS.right}
+            onClick={onMoveRight}
+          />
           <IconButton
             disabled={!canBeDismissed}
             slot={'end'}
@@ -56,10 +82,9 @@ function CloseableModal({
   );
 }
 
-export function ViewSettings({ onDismiss }: { onDismiss: () => void }) {
-  const { t } = useLingui();
+export function ViewSettings(props: ViewProps) {
   return (
-    <CloseableModal title={t`Settings`} onDismiss={onDismiss}>
+    <CloseableModal {...props}>
       <Suspense fallback={<Loading top="50%" />}>
         <Settings />
       </Suspense>
@@ -67,10 +92,9 @@ export function ViewSettings({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-export function ViewSync({ onDismiss }: { onDismiss: () => void }) {
-  const { t } = useLingui();
+export function ViewSync(props: ViewProps) {
   return (
-    <CloseableModal title={t`Synchronization & Backup`} onDismiss={onDismiss}>
+    <CloseableModal {...props}>
       <Suspense fallback={<Loading top="50%" />}>
         <SynchronizationSettings />
       </Suspense>
@@ -78,14 +102,14 @@ export function ViewSync({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-export function ViewTimedWriting({ onDismiss }: { onDismiss: () => void }) {
-  const { t } = useLingui();
+export function ViewTimedWriting(props: ViewProps) {
   const [canBeDismissed, setCanBeDismissed] = useState(true);
   return (
     <CloseableModal
-      title={t`Timed Writing Session`}
-      onDismiss={onDismiss}
+      {...props}
       canBeDismissed={canBeDismissed}
+      canMoveLeft={canBeDismissed && props.canMoveLeft}
+      canMoveRight={canBeDismissed && props.canMoveRight}
     >
       <Suspense fallback={<Loading top="50%" />}>
         <WritingSession setCanBeDismissed={setCanBeDismissed} />
@@ -94,10 +118,9 @@ export function ViewTimedWriting({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-export function ViewDevTools({ onDismiss }: { onDismiss: () => void }) {
-  const { t } = useLingui();
+export function ViewDevTools(props: ViewProps) {
   return (
-    <CloseableModal title={t`Dev Tools`} onDismiss={onDismiss}>
+    <CloseableModal {...props}>
       <Suspense fallback={<Loading top="50%" />}>
         <DevTools />
       </Suspense>
