@@ -5,12 +5,13 @@ import { msg } from '@lingui/core/macro';
 import { ReactNode } from 'react';
 import useShowDevTools from '../hooks/useShowDevTools';
 import {
+  ViewDeepSearch,
   ViewDevTools,
   ViewProps,
   ViewSettings,
   ViewSync,
   ViewTimedWriting
-} from './MenuButtons';
+} from './MenuButtonViews';
 
 export interface AppPage {
   key: string;
@@ -47,6 +48,13 @@ export function useMenuNavItems() {
     shortTitle: msg`Timer`,
     view: props => <ViewTimedWriting {...props} />,
     icon: APPICONS.timedWriting
+  });
+  pages.push({
+    key: 'search',
+    title: msg`Search`,
+    shortTitle: msg`Search`,
+    view: props => <ViewDeepSearch {...props} />,
+    icon: APPICONS.search
   });
 
   if (showDevTools) {

@@ -4,59 +4,41 @@ import { APPICONS } from '@/constants';
 import { plt } from '@/core/infra/platform.service';
 import { APPICONS_PER_TYPE } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
-import {
-  DeepSearchOptions,
-  DeepSearchResult,
-  SearchOptions,
-  searchService
-} from '@/features/search';
+import { NoOP } from '@/shared/utils';
 import {
   InputCustomEvent,
   IonBadge,
   IonBreadcrumb,
   IonBreadcrumbs,
   IonButton,
-  IonButtons,
   IonContent,
-  IonHeader,
   IonIcon,
   IonInput,
   IonItem,
   IonLabel,
-  IonList,
-  IonTitle,
-  IonToolbar,
-  useIonModal
+  IonList
 } from '@ionic/react';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { searchService } from '../services/search.service';
+import {
+  DeepSearchOptions,
+  DeepSearchResult,
+  SearchOptions
+} from '../services/types';
 
 const DEEP_SEARCH_RESULTS_HIGHLIGHT_KEY = 'kiwimeri-deep-search-results';
 const CONTENT_LABEL_ID_PREFIX = 'global-search-result-content-';
 const TITLE_LABEL_ID_PREFIX = 'global-search-result-title-';
 
-type DeepSearchButtonProps = {
-  id?: string;
+const searchOptions = {
+  searchInTitle: true
 };
 
 type SearchResultProps = {
   searchResult: DeepSearchResult;
   searchOptions: DeepSearchOptions & SearchOptions;
-};
-
-type DismissData = {
-  searchResult: DeepSearchResult;
-  searchText: string;
-};
-
-type DeepSearchModalProps = {
-  query?: string | null;
-  dismiss: (data?: DismissData) => void;
-};
-
-const searchOptions = {
-  searchInTitle: true
 };
 
 function highlightResults(searchResults: DeepSearchResult[]) {
@@ -99,6 +81,7 @@ function highlightResults(searchResults: DeepSearchResult[]) {
 
 const SearchResult = ({ searchResult }: SearchResultProps) => {
   const textBreadcrumb = searchResult.breadcrumb.map(id => ({
+    id,
     title: collectionService.getItemTitle(id)
   }));
   textBreadcrumb.shift(); // remove the notebook
@@ -115,11 +98,11 @@ const SearchResult = ({ searchResult }: SearchResultProps) => {
             {textBreadcrumb.map((bd, idx) => {
               // middle
               if (idx < textBreadcrumb.length - 1) {
-                return <IonBreadcrumb key={bd.title}>{bd.title}</IonBreadcrumb>;
+                return <IonBreadcrumb key={bd.id}>{bd.title}</IonBreadcrumb>;
               }
               // end
               return (
-                <IonBreadcrumb key={bd.title}>
+                <IonBreadcrumb key={bd.id}>
                   <IonLabel id={TITLE_LABEL_ID_PREFIX + searchResult.id}>
                     {bd.title}
                   </IonLabel>
@@ -135,8 +118,10 @@ const SearchResult = ({ searchResult }: SearchResultProps) => {
   );
 };
 
-const DeepSearchModal = ({ query, dismiss }: DeepSearchModalProps) => {
+const DeepSearch = ({ dismiss }: { dismiss: NoOP }) => {
   const { t } = useLingui();
+  const navigate = useNavigate();
+  const query = useSearchQuery();
   const [searchText, setSearchText] = useState<string>(query || '');
   const [searchResults, setSearchResults] = useState<DeepSearchResult[]>(
     searchService.deepSearch(query || '', searchOptions)
@@ -147,116 +132,61 @@ const DeepSearchModal = ({ query, dismiss }: DeepSearchModalProps) => {
   }, [searchResults]);
 
   return (
-    <>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>
-            <Trans>Search Content</Trans>
-          </IonTitle>
-
-          <IonButtons slot="end">
-            <IonButton onClick={() => dismiss()}>
-              <IonIcon icon={APPICONS.closeAction} />
-            </IonButton>
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
-      <IonContent>
-        {/* input panel */}
-        <IonList>
-          <IonItem lines="none">
-            <IonInput
-              aria-label={t`Search input`}
-              placeholder={t`Enter your search`}
-              value={searchText}
-              onIonChange={(e: InputCustomEvent) => {
-                if (typeof e.detail.value === 'string') {
-                  setSearchText(e.detail.value || '');
-                  setSearchResults(
-                    searchService.deepSearch(
-                      e.detail.value || '',
-                      searchOptions
-                    )
-                  );
-                }
+    <IonContent>
+      {/* input panel */}
+      <IonList>
+        <IonItem lines="none">
+          <IonInput
+            aria-label={t`Search input`}
+            placeholder={t`Enter your search`}
+            value={searchText}
+            onIonChange={(e: InputCustomEvent) => {
+              if (typeof e.detail.value === 'string') {
+                setSearchText(e.detail.value || '');
+                setSearchResults(
+                  searchService.deepSearch(e.detail.value || '', searchOptions)
+                );
+              }
+            }}
+          >
+            <IonIcon
+              slot="start"
+              icon={APPICONS.search}
+              aria-hidden="true"
+            ></IonIcon>
+            <IonButton
+              fill="clear"
+              slot="end"
+              aria-label="Show/hide"
+              onClick={() => {
+                setSearchText('');
+                setSearchResults([]);
               }}
             >
               <IonIcon
-                slot="start"
-                icon={APPICONS.search}
+                slot="icon-only"
+                icon={APPICONS.resetAction}
                 aria-hidden="true"
               ></IonIcon>
-              <IonButton
-                fill="clear"
-                slot="end"
-                aria-label="Show/hide"
-                onClick={() => {
-                  setSearchText('');
-                  setSearchResults([]);
-                }}
-              >
-                <IonIcon
-                  slot="icon-only"
-                  icon={APPICONS.resetAction}
-                  aria-hidden="true"
-                ></IonIcon>
-              </IonButton>
-            </IonInput>
-          </IonItem>
-        </IonList>
+            </IonButton>
+          </IonInput>
+        </IonItem>
+      </IonList>
 
-        {/* result panel */}
-        <IonList
-          style={{
-            maxHeight: 'calc(100% - 64px)',
-            overflowY: 'auto',
-            padding: '0 8px'
-          }}
-        >
-          {searchResults.map(searchResult => (
-            <IonItem
-              lines="none"
-              key={searchResult.id}
-              button
-              onClick={() => {
-                dismiss({
-                  searchResult,
-                  searchText
-                });
-              }}
-            >
-              <SearchResult
-                searchResult={searchResult}
-                searchOptions={searchOptions}
-              />
-            </IonItem>
-          ))}
-        </IonList>
-      </IonContent>
-    </>
-  );
-};
-
-const DeepSearchButton = ({
-  id = 'global-search-btn'
-}: DeepSearchButtonProps) => {
-  const navigate = useNavigate();
-  const query = useSearchQuery();
-  const [present, dismiss] = useIonModal(DeepSearchModal, {
-    query,
-    dismiss: (data?: DismissData) => dismiss(data)
-  });
-
-  return (
-    <IonButton
-      id={id}
-      onClick={() => {
-        present({
-          cssClass: 'fixed-width-modal',
-          onDidDismiss: event => {
-            if (event.detail.data) {
-              const { searchResult, searchText } = event.detail
-                .data as DismissData;
+      {/* result panel */}
+      <IonList
+        style={{
+          maxHeight: 'calc(100% - 64px)',
+          overflowY: 'auto',
+          padding: '0 8px'
+        }}
+      >
+        {searchResults.map(searchResult => (
+          <IonItem
+            lines="none"
+            key={searchResult.id}
+            button
+            onClick={() => {
               navigate(
                 GET_UNKNOWN_ITEM_ROUTE(
                   searchResult.id,
@@ -264,14 +194,18 @@ const DeepSearchButton = ({
                   searchText
                 )
               );
-            }
-          }
-        });
-      }}
-    >
-      <IonIcon icon={APPICONS.search}></IonIcon>
-    </IonButton>
+              dismiss();
+            }}
+          >
+            <SearchResult
+              searchResult={searchResult}
+              searchOptions={searchOptions}
+            />
+          </IonItem>
+        ))}
+      </IonList>
+    </IonContent>
   );
 };
 
-export default DeepSearchButton;
+export default DeepSearch;

@@ -23,6 +23,12 @@ const WritingSession = lazy(() =>
   }))
 );
 
+const DeepSearch = lazy(() =>
+  import('@/features/search').then(m => ({
+    default: m.DeepSearch
+  }))
+);
+
 const DevTools = lazy(() =>
   import('@/features/dev-tools').then(m => ({
     default: m.DevTools
@@ -31,7 +37,7 @@ const DevTools = lazy(() =>
 
 export type ViewProps = {
   title: MessageDescriptor;
-  onDismiss: () => void;
+  dismiss: () => void;
   canMoveLeft: boolean;
   onMoveLeft: NoOP;
   canMoveRight: boolean;
@@ -40,7 +46,7 @@ export type ViewProps = {
 
 function CloseableModal({
   title,
-  onDismiss,
+  dismiss: onDismiss,
   canMoveLeft,
   onMoveLeft,
   canMoveRight,
@@ -113,6 +119,16 @@ export function ViewTimedWriting(props: ViewProps) {
     >
       <Suspense fallback={<Loading top="50%" />}>
         <WritingSession setCanBeDismissed={setCanBeDismissed} />
+      </Suspense>
+    </CloseableModal>
+  );
+}
+
+export function ViewDeepSearch(props: ViewProps) {
+  return (
+    <CloseableModal {...props}>
+      <Suspense fallback={<Loading top="50%" />}>
+        <DeepSearch dismiss={props.dismiss} />
       </Suspense>
     </CloseableModal>
   );

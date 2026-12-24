@@ -1,4 +1,3 @@
-import { DeepSearchButton } from '@/features/search';
 import { MainSyncButton } from '@/features/synchronization-ui';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import {
@@ -56,7 +55,6 @@ const PageTemplate = ({
           )}
 
           <IonButtons slot="end">
-            <DeepSearchButton />
             <MainSyncButton onSyncEnd={onSyncEnd} />
             <NotificationsAlertButton />
             {headerEnd}

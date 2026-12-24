@@ -1,4 +1,4 @@
-export { default as DeepSearchButton } from './components/DeepSearchButton';
+export { default as DeepSearch } from './components/DeepSearch';
 export { default as SearchActionsToolbar } from './components/SearchActionsToolbar';
 export { default as SearchActionsToolbarLite } from './components/SearchActionsToolbarLite';
 export { default as SearchButton } from './components/SearchButton';

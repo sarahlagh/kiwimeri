@@ -53,15 +53,6 @@ const MainSyncButton = ({
     }
   }
 
-  console.debug({
-    isPrimaryConnected,
-    hasChanges,
-    hasRemoteChanges,
-    hasConflicts,
-    isSyncEnabled,
-    isSyncing,
-    enabled
-  });
   return (
     <SyncRemoteButton
       disabled={!enabled}

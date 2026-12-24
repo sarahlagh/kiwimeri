@@ -54,7 +54,7 @@ const MenuButtonsList = ({
     modal.setModalNode(
       appPage.view({
         title: appPage.title,
-        onDismiss: modal.dismiss,
+        dismiss: modal.dismiss,
         canMoveLeft: index > 0,
         onMoveLeft: () => selectView(navItems[index - 1], index - 1),
         canMoveRight: index < navItems.length - 1,
@@ -144,6 +144,7 @@ const MenuHeaderExpanded = ({
 export type MainMenuHandle = {
   open: () => Promise<void>;
   close: () => Promise<void>;
+  closeModal: () => void;
 };
 
 type MainMenuProps = {
@@ -181,9 +182,12 @@ const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
       },
       async close() {
         if (menuRef.current) await menuRef.current.close();
+      },
+      closeModal() {
+        dismiss();
       }
     }),
-    [menuRef]
+    [menuRef, dismiss]
   );
 
   return (

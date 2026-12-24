@@ -280,8 +280,8 @@ msgid "deleted item"
 msgstr "deleted item"
 
 #: src/app/components/MainMenuList.tsx:105
-#: src/app/components2/useMenuNavItems.tsx:55
-#: src/app/components2/useMenuNavItems.tsx:56
+#: src/app/components2/useMenuNavItems.tsx:63
+#: src/app/components2/useMenuNavItems.tsx:64
 msgid "Dev Tools"
 msgstr "Dev Tools"
 
@@ -350,7 +350,7 @@ msgstr "Enter your device token"
 msgid "Enter your password"
 msgstr "Enter your password"
 
-#: src/features/search/components/DeepSearchButton.tsx:170
+#: src/features/search/components/DeepSearch.tsx:141
 msgid "Enter your search"
 msgstr "Enter your search"
 
@@ -798,11 +798,12 @@ msgstr "Scheduled Tasks"
 msgid "Scroll to the last position in document"
 msgstr "Scroll to the last position in document"
 
-#: src/features/search/components/DeepSearchButton.tsx:154
-msgid "Search Content"
-msgstr "Search Content"
+#: src/app/components2/useMenuNavItems.tsx:54
+#: src/app/components2/useMenuNavItems.tsx:55
+msgid "Search"
+msgstr "Search"
 
-#: src/features/search/components/DeepSearchButton.tsx:169
+#: src/features/search/components/DeepSearch.tsx:140
 msgid "Search input"
 msgstr "Search input"
 
@@ -823,8 +824,8 @@ msgid "Session Mode"
 msgstr "Session Mode"
 
 #: src/app/components/MainMenuList.tsx:83
-#: src/app/components2/useMenuNavItems.tsx:29
 #: src/app/components2/useMenuNavItems.tsx:30
+#: src/app/components2/useMenuNavItems.tsx:31
 msgid "Settings"
 msgstr "Settings"
 
@@ -890,11 +891,11 @@ msgstr "Success!"
 msgid "Switch info"
 msgstr "Switch info"
 
-#: src/app/components2/useMenuNavItems.tsx:39
+#: src/app/components2/useMenuNavItems.tsx:40
 msgid "Sync"
 msgstr "Sync"
 
-#: src/app/components2/useMenuNavItems.tsx:38
+#: src/app/components2/useMenuNavItems.tsx:39
 msgid "Synchronization"
 msgstr "Synchronization"
 
@@ -955,7 +956,7 @@ msgid "timed session "
 msgstr "timed session "
 
 #: src/app/components/MainMenuList.tsx:77
-#: src/app/components2/useMenuNavItems.tsx:46
+#: src/app/components2/useMenuNavItems.tsx:47
 msgid "Timed Writing"
 msgstr "Timed Writing"
 
@@ -963,7 +964,7 @@ msgstr "Timed Writing"
 msgid "Timed Writing Session"
 msgstr "Timed Writing Session"
 
-#: src/app/components2/useMenuNavItems.tsx:47
+#: src/app/components2/useMenuNavItems.tsx:48
 msgid "Timer"
 msgstr "Timer"
 
