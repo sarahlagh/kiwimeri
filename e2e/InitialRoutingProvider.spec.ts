@@ -1,12 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { setE2EFixture } from './helpers/setE2EFixture';
 
-test('init route redirects to start route if no resume state', async ({
+const HOME_ROUTE = '/collection';
+const DOCUMENTS_ROUTE = '/documents';
+
+test('init route redirects to home route if no resume state', async ({
   page
 }) => {
   await page.goto('/');
 
-  await expect(page).toHaveURL(`/start?folder=0`);
+  await expect(page).toHaveURL(`${HOME_ROUTE}?folder=0`);
 });
 
 test('init route redirects to non default notebook if lastFolder is set to it', async ({
@@ -19,7 +22,7 @@ test('init route redirects to non default notebook if lastFolder is set to it', 
 
   await page.goto('/');
 
-  await expect(page).toHaveURL(`/start?folder=1`);
+  await expect(page).toHaveURL(`${HOME_ROUTE}?folder=1`);
 });
 
 test('init route redirects to non default notebook even if lastFolder missing', async ({
@@ -31,10 +34,10 @@ test('init route redirects to non default notebook even if lastFolder missing', 
 
   await page.goto('/');
 
-  await expect(page).toHaveURL(`/start?folder=1`);
+  await expect(page).toHaveURL(`${HOME_ROUTE}?folder=1`);
 });
 
-test('init route redirects to /start last route if rememberLastRoute=true (default)', async ({
+test(`init route redirects to ${HOME_ROUTE} last route if rememberLastRoute=true (default)`, async ({
   page
 }) => {
   await setE2EFixture(page, [
@@ -45,10 +48,10 @@ test('init route redirects to /start last route if rememberLastRoute=true (defau
 
   await page.goto('/');
 
-  await expect(page).toHaveURL(`/start?folder=f1`);
+  await expect(page).toHaveURL(`${HOME_ROUTE}?folder=f1`);
 });
 
-test('init route redirects to /collection last route if rememberLastRoute=true (default) and document is set', async ({
+test(`init route redirects to ${DOCUMENTS_ROUTE} last route if rememberLastRoute=true (default) and document is set`, async ({
   page
 }) => {
   await setE2EFixture(page, [
@@ -61,7 +64,7 @@ test('init route redirects to /collection last route if rememberLastRoute=true (
 
   await page.goto('/');
 
-  await expect(page).toHaveURL(`/collection?folder=f1&document=doc1`);
+  await expect(page).toHaveURL(`${DOCUMENTS_ROUTE}?folder=f1&document=doc1`);
 });
 
 test('init route redirects to nearest notebook if rememberLastRoute=false (non-default) and no last data found', async ({
@@ -78,7 +81,7 @@ test('init route redirects to nearest notebook if rememberLastRoute=false (non-d
 
   await page.goto('/');
 
-  await expect(page).toHaveURL(`/start?folder=1`);
+  await expect(page).toHaveURL(`${HOME_ROUTE}?folder=1`);
 });
 
 test('init route redirects to nearest notebook if rememberLastRoute=false (non-default), ignoring last data', async ({
@@ -98,11 +101,11 @@ test('init route redirects to nearest notebook if rememberLastRoute=false (non-d
 
   await page.goto('/');
 
-  await expect(page).toHaveURL(`/start?folder=1`);
+  await expect(page).toHaveURL(`${HOME_ROUTE}?folder=1`);
 });
 
 // TODO regular navigation in collection updates lastFolder and lastDocument
-test.skip('regular navigation in /start updates lastFolder', async ({
+test.skip(`regular navigation in ${HOME_ROUTE} updates lastFolder`, async ({
   page
 }) => {
   await setE2EFixture(page, [
@@ -112,14 +115,14 @@ test.skip('regular navigation in /start updates lastFolder', async ({
 
   await page.goto('/');
 
-  await expect(page).toHaveURL(`/start?folder=0`);
+  await expect(page).toHaveURL(`${HOME_ROUTE}?folder=0`);
 
   // expect folder to be in browser
 
   // click on folder
 
   // expect document to be in browser
-  // expect url to be /start?folder=f1
+  // expect url to be ${HOME_ROUTE}?folder=f1
 
   // go back to /
 });

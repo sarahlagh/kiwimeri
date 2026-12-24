@@ -24,6 +24,7 @@ import {
 } from './Notifications.locators';
 
 /// setup mocks
+import { DOCUMENTS_ROUTE } from '@/app/routes';
 import * as reactRouter from 'react-router';
 import { NavigateOptions } from 'react-router';
 
@@ -197,7 +198,9 @@ describe('Notifications', () => {
       await openDocumentBtn.click();
 
       expect(navigateToList).toHaveLength(1);
-      expect(navigateToList[0]).toBe(`/collection?folder=0&document=${docId}`);
+      expect(navigateToList[0]).toBe(
+        `${DOCUMENTS_ROUTE}?folder=0&document=${docId}`
+      );
     });
 
     test('click on info offers Open Document button if context allows it (annotation)', async () => {
@@ -221,7 +224,9 @@ describe('Notifications', () => {
       await openDocumentBtn.click();
 
       expect(navigateToList).toHaveLength(1);
-      expect(navigateToList[0]).toBe(`/collection?folder=0&document=${docId}`);
+      expect(navigateToList[0]).toBe(
+        `${DOCUMENTS_ROUTE}?folder=0&document=${docId}`
+      );
     });
 
     test('click on info does not offer Open Document button if context missing', async () => {

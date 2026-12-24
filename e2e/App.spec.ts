@@ -7,7 +7,7 @@ test('app finishes loading', async ({ page }) => {
 
   await expect(getLoadingAnim(page)).toBeVisible();
 
-  await expect(getMenu(page).getComponent()).not.toBeVisible();
+  await expect(getMenu(page).getComponent()).toBeVisible();
 
   await expect(getLoadingAnim(page)).not.toBeVisible();
 });

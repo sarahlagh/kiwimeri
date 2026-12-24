@@ -293,7 +293,6 @@
     "rememberLastRoute": true,
     "resumeLastSelection": true,
     "showDevTools": false,
-    "internalProxy": "http://localhost:8888",
     "enableFastWrite": false,
     "fastWriteMode": "watch",
     "enableLexicalDebugTree": false
