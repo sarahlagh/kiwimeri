@@ -2,6 +2,7 @@ import { useToastContext } from '@/app/context/ToastContext';
 import { APPICONS } from '@/constants';
 import remotesService from '@/domain/synchronization/remotes.service';
 import { ConnectedRemote } from '@/domain/synchronization/replica-state';
+import { SyncRemoteButton } from '@/features/synchronization-ui';
 import DeleteButton from '@/shared/buttons/DeleteButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import {
@@ -15,8 +16,6 @@ import {
 } from '@ionic/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ReactNode } from 'react';
-// eslint-disable-next-line no-restricted-imports
-import SyncRemoteButton from '../../components/SyncRemoteButton';
 
 export type RemoteGenericSettingsChildProps = {
   isPrimary: boolean;

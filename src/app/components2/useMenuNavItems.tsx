@@ -1,4 +1,5 @@
 import { APPICONS } from '@/constants';
+import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { ReactNode } from 'react';
@@ -21,6 +22,7 @@ export interface AppPage {
 
 export function useMenuNavItems() {
   const showDevTools = useShowDevTools();
+  const syncEnabled = deviceSettings.isSyncEnabled();
   const pages: AppPage[] = [
     {
       key: 'settings',
@@ -28,22 +30,25 @@ export function useMenuNavItems() {
       shortTitle: msg`Settings`,
       view: props => <ViewSettings {...props} />,
       icon: APPICONS.settingsPage
-    },
-    {
+    }
+  ];
+  if (syncEnabled) {
+    pages.push({
       key: 'sync',
       title: msg`Synchronization`,
       shortTitle: msg`Sync`,
       view: props => <ViewSync {...props} />,
       icon: APPICONS.synchronizationPage
-    },
-    {
-      key: 'write-session',
-      title: msg`Timed Writing`,
-      shortTitle: msg`Timer`,
-      view: props => <ViewTimedWriting {...props} />,
-      icon: APPICONS.timedWriting
-    }
-  ];
+    });
+  }
+  pages.push({
+    key: 'write-session',
+    title: msg`Timed Writing`,
+    shortTitle: msg`Timer`,
+    view: props => <ViewTimedWriting {...props} />,
+    icon: APPICONS.timedWriting
+  });
+
   if (showDevTools) {
     pages.push({
       key: 'devtools',

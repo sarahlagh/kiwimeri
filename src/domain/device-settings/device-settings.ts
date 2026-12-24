@@ -1,4 +1,3 @@
-import { appConfig } from '@/config';
 import { ValueSchema } from 'tinybase/with-schemas';
 
 const themeValues = ['light', 'dark'] as const;
@@ -38,8 +37,7 @@ export const deviceSettingsSchema = {
   theme: { enum: themeValues, default: 'dark' },
   maxLogHistory: { type: 'number', default: 500 },
   internalProxy: {
-    type: 'string',
-    default: appConfig.INTERNAL_HTTP_PROXY || ''
+    type: 'string'
   },
   defaultTimedDuration: { type: 'number', default: 10 },
   defaultTimedMode: {

@@ -1,4 +1,3 @@
-import { APPICONS } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { plt } from '@/core/infra/platform.service';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
@@ -6,6 +5,7 @@ import { PCloudConf } from '@/domain/synchronization/drivers/pcloud/pcloud.drive
 import fetchRemotesQuery from '@/domain/synchronization/queries/fetchRemotesQuery';
 import remotesService from '@/domain/synchronization/remotes.service';
 import { syncService } from '@/domain/synchronization/sync.service';
+import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import {
   IonButton,
   IonButtons,
@@ -14,7 +14,6 @@ import {
   IonCardHeader,
   IonCardSubtitle,
   IonCardTitle,
-  IonIcon,
   IonItem,
   IonList,
   IonReorder,
@@ -28,6 +27,7 @@ import PCloudSettings from './providers/PCloudSettings';
 
 const RemotesSettings = () => {
   const [reorderEnabled, setReorderEnabled] = useState(false);
+  useLoadQuery(fetchRemotesQuery, {});
   const remotes = useQueryResults(fetchRemotesQuery);
 
   const addRemote = () => {
@@ -48,58 +48,47 @@ const RemotesSettings = () => {
     event.detail.complete();
   }
 
-  const syncEnabled = deviceSettings.isSyncEnabled();
-
+  if (!deviceSettings.isSyncEnabled()) return null;
   return (
-    <IonCard className="primary" disabled={!syncEnabled}>
+    <IonCard className="primary">
       <IonCardHeader>
         <IonCardTitle>
           <Trans>Remote Configuration</Trans>
         </IonCardTitle>
         <IonCardSubtitle>
           <Trans>Configure where to synchronize your collection</Trans>
-          {!syncEnabled && (
-            <p>
-              <IonItem color={'warning'}>
-                <IonIcon icon={APPICONS.warning}></IonIcon>
-                <Trans>Syncing is disabled on the web version.</Trans>
-              </IonItem>
-            </p>
-          )}
         </IonCardSubtitle>
       </IonCardHeader>
-      {syncEnabled && (
-        <IonCardContent>
-          {remotes.length === 0 && (
-            <Trans>You have not configured any remote yet.</Trans>
-          )}
-          {remotes.length > 0 && (
-            <IonList className="wrapper-list">
-              <IonReorderGroup
-                disabled={!reorderEnabled || plt.isAndroid()}
-                onIonItemReorder={handleReorder}
-              >
-                {remotes.map(remote => {
-                  return (
-                    <IonReorder key={remote.id}>
-                      <IonItem>
-                        {/* TODO: switch by type */}
-                        <PCloudSettings
-                          remote={remote}
-                          isPrimary={remote.rank === 0}
-                          isLast={remote.rank === remotes.length - 1}
-                          reorderEnabled={reorderEnabled}
-                          onConfigured={onConfigured}
-                        />
-                      </IonItem>
-                    </IonReorder>
-                  );
-                })}
-              </IonReorderGroup>
-            </IonList>
-          )}
-        </IonCardContent>
-      )}
+      <IonCardContent>
+        {remotes.length === 0 && (
+          <Trans>You have not configured any remote yet.</Trans>
+        )}
+        {remotes.length > 0 && (
+          <IonList className="wrapper-list">
+            <IonReorderGroup
+              disabled={!reorderEnabled || plt.isAndroid()}
+              onIonItemReorder={handleReorder}
+            >
+              {remotes.map(remote => {
+                return (
+                  <IonReorder key={remote.id}>
+                    <IonItem>
+                      {/* TODO: switch by type */}
+                      <PCloudSettings
+                        remote={remote}
+                        isPrimary={remote.rank === 0}
+                        isLast={remote.rank === remotes.length - 1}
+                        reorderEnabled={reorderEnabled}
+                        onConfigured={onConfigured}
+                      />
+                    </IonItem>
+                  </IonReorder>
+                );
+              })}
+            </IonReorderGroup>
+          </IonList>
+        )}
+      </IonCardContent>
       <IonButtons>
         <IonButton fill="clear" color={'primary'} onClick={addRemote}>
           <Trans>Add config</Trans>
