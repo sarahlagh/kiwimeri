@@ -4,7 +4,7 @@ import useShowDevTools from '@/app/hooks/useShowDevTools';
 import {
   DEV_TOOLS_ROUTE,
   INIT_ROUTE,
-  isCollectionRoute,
+  isDocumentRoute,
   NOTIFICATIONS_ROUTE,
   SETTINGS_ROUTE,
   SYNCHRONIZATION_ROUTE,
@@ -51,7 +51,7 @@ const MainMenuList = () => {
   const notifications = useQueryResults(fetchNotificationsQuery).filter(
     n => n.ackAt === undefined
   );
-  const isCollectionRouteActive = isCollectionRoute(route);
+  const isCollectionRouteActive = isDocumentRoute(route);
 
   function isActive(appPage: AppPage) {
     if (appPage.isActive) {

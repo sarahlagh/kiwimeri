@@ -2,7 +2,8 @@ import {
   GET_DOCUMENT_ROUTE,
   GET_FOLDER_ROUTE,
   INIT_ROUTE,
-  isCollectionRoute
+  isDocumentRoute,
+  isHomeRoute
 } from '@/app/routes';
 import { ROOT_COLLECTION } from '@/constants';
 import collectionService from '@/domain/collection/collection.service';
@@ -43,9 +44,12 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   );
 
   useEffect(() => {
-    if (isCollectionRoute(route) && folderId) {
+    if (!folderId) return;
+    if (isDocumentRoute(route)) {
       resumeService.setRootLastFolder(folderId);
       resumeService.setRootLastDocument(documentId);
+    } else if (isHomeRoute(route)) {
+      resumeService.setRootLastFolder(folderId);
     }
   }, [route, folderId, documentId]);
 
@@ -68,7 +72,7 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
     }
     return <Navigate to={target} replace />;
   }
-  if (isCollectionRoute(route)) {
+  if (isDocumentRoute(route)) {
     // if no folder, or if folder but doesn't exist
     if (!folderId || !collectionService.itemExists(folderId)) {
       if (collectionService.itemExists(nearestNotebookId)) {

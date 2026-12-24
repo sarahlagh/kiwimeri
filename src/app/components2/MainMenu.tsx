@@ -5,22 +5,24 @@ import {
   IonHeader,
   IonIcon,
   IonMenu,
-  IonToolbar
+  IonToolbar,
+  useIonModal,
+  UseIonModalResult
 } from '@ionic/react';
 import {
   Dispatch,
+  Fragment,
   ReactNode,
   RefObject,
   SetStateAction,
   useImperativeHandle,
-  useRef
+  useRef,
+  useState
 } from 'react';
 
 import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
-import { useNavigate } from 'react-router';
-import { useCurrentRoute } from '../context/RouteContext';
 import './MainMenu.scss';
 import { useMenuNavItems } from './useMenuNavItems';
 
@@ -28,19 +30,20 @@ type MenuHeaderProps = {
   setIsMinified: (isMinified: boolean) => void;
 };
 
-function getUrl(url: string | (() => string)) {
-  return typeof url === 'string' ? url : url();
-}
+export type ModalBag = {
+  present: UseIonModalResult[0];
+  dismiss: UseIonModalResult[1];
+  setModalNode: (node: ReactNode) => void;
+};
 
-function isRoute(route: string, url: string) {
-  return route === url.replace(/(.*)\?.*/, '$1');
-}
-
-const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
+const MenuHeaderMinified = ({
+  setIsMinified,
+  modal
+}: MenuHeaderProps & {
+  modal: ModalBag;
+}) => {
   const { i18n } = useLingui();
-  const navigate = useNavigate();
-  const route = useCurrentRoute();
-  const navItems = useMenuNavItems();
+  const navItems = useMenuNavItems(modal);
   return (
     <IonToolbar>
       <IonButton
@@ -51,17 +54,17 @@ const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
         <IonIcon icon={APPICONS.expandRight} />
       </IonButton>
       {navItems.map(appPage => {
-        const url = getUrl(appPage.url);
         return (
           <TabButton
             label={i18n._(appPage.shortTitle)}
             icon={appPage.icon}
-            className={`tab-button ${isRoute(route, url) ? 'active' : ''}`}
-            disabled={isRoute(route, url)}
             key={appPage.key}
             style={{ margin: '12px 4px' }}
             onClick={() => {
-              navigate(url);
+              appPage.select();
+              modal.present({
+                cssClass: 'fullscreen-modal'
+              });
             }}
           />
         );
@@ -72,15 +75,15 @@ const MenuHeaderMinified = ({ setIsMinified }: MenuHeaderProps) => {
 
 const MenuHeaderExpanded = ({
   setIsMinified,
-  menuRef
+  menuRef,
+  modal
 }: MenuHeaderProps & {
   menuRef: RefObject<HTMLIonMenuElement | null>;
+  modal: ModalBag;
 }) => {
   const { i18n } = useLingui();
   const isWideEnough = useIsWideEnough();
-  const route = useCurrentRoute();
-  const navItems = useMenuNavItems();
-  const navigate = useNavigate();
+  const navItems = useMenuNavItems(modal);
   return (
     <IonHeader>
       <IonToolbar
@@ -89,17 +92,17 @@ const MenuHeaderExpanded = ({
         role="menubar"
       >
         {navItems.map(appPage => {
-          const url = getUrl(appPage.url);
           return (
             <TabButton
               label={i18n._(appPage.shortTitle)}
               icon={appPage.icon}
-              className={`tab-button ${isRoute(route, url) ? 'active' : ''}`}
-              disabled={isRoute(route, url)}
               key={appPage.key}
               style={{ margin: '0 4px' }}
               onClick={() => {
-                navigate(url);
+                appPage.select();
+                modal.present({
+                  cssClass: 'fullscreen-modal'
+                });
                 menuRef.current?.close();
               }}
             />
@@ -133,6 +136,14 @@ const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
   const menuRef = useRef<HTMLIonMenuElement | null>(null);
   const [isMinified, setIsMinified] = minifiedState;
 
+  const [modalNode, setModalNode] = useState<ReactNode | undefined>();
+  const [present, dismiss] = useIonModal(Fragment, { children: modalNode });
+  const modalBag = {
+    present,
+    dismiss,
+    setModalNode
+  };
+
   useImperativeHandle(
     ref,
     () => ({
@@ -154,9 +165,15 @@ const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
       type="overlay"
       ref={menuRef}
     >
-      {isMinified && <MenuHeaderMinified setIsMinified={setIsMinified} />}
+      {isMinified && (
+        <MenuHeaderMinified setIsMinified={setIsMinified} modal={modalBag} />
+      )}
       {!isMinified && (
-        <MenuHeaderExpanded menuRef={menuRef} setIsMinified={setIsMinified} />
+        <MenuHeaderExpanded
+          menuRef={menuRef}
+          setIsMinified={setIsMinified}
+          modal={modalBag}
+        />
       )}
 
       {!isMinified && menuContent}

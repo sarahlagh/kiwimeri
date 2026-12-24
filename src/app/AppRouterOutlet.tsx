@@ -1,6 +1,6 @@
 import {
-  COLLECTION_ROUTE,
   DEV_TOOLS_ROUTE,
+  DOCUMENTS_ROUTE,
   INIT_ROUTE,
   NOTIFICATIONS_ROUTE,
   SETTINGS_ROUTE,
@@ -41,7 +41,7 @@ import WritingSessionPage from './components2/pages/WritingSessionPage';
 const AppRouterOutlet = () => (
   <Routes>
     <Route path={INIT_ROUTE} Component={CollectionPage} />
-    <Route path={COLLECTION_ROUTE} Component={CollectionPage} />
+    <Route path={DOCUMENTS_ROUTE} Component={CollectionPage} />
     <Route path={SYNCHRONIZATION_ROUTE} Component={SynchronizationPage} />
     <Route path={SETTINGS_ROUTE} Component={SettingsPage} />
     <Route path={NOTIFICATIONS_ROUTE} Component={NotificationsPage} />

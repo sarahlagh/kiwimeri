@@ -36,7 +36,11 @@ function saveTempDocument(payload: SavePayload) {
   }
 }
 
-const WritingSession = () => {
+const WritingSession = ({
+  setCanBeDismissed
+}: {
+  setCanBeDismissed?: (canBeDismissed: boolean) => void;
+}) => {
   const navigate = useNavigate();
   const tempDoc = store.getValue('tempDoc');
   const [ongoing, setOngoing] = useState<boolean>(tempDoc !== undefined);
@@ -65,6 +69,7 @@ const WritingSession = () => {
           deviceSettings.set('defaultTimedDuration', d);
           deviceSettings.set('defaultTimedMode', m);
           setOngoing(true);
+          if (setCanBeDismissed) setCanBeDismissed(false);
         }}
       />
     );
@@ -77,6 +82,7 @@ const WritingSession = () => {
       initValue={tempDoc || initialContent()}
       initHasEnded={tempDoc !== undefined}
       onEnd={content => {
+        if (setCanBeDismissed) setCanBeDismissed(true);
         if (content) {
           // immediately save to temp value in tinybase, then on user choice, properly create doc
           store.setValue('tempDoc', content);

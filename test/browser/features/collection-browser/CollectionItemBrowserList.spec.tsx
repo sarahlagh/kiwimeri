@@ -27,7 +27,7 @@ import {
 } from './CollectionItemBrowserList.locators';
 
 /// setup mocks
-import { COLLECTION_ROUTE, START_ROUTE } from '@/app/routes';
+import { DOCUMENTS_ROUTE, HOME_ROUTE } from '@/app/routes';
 import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
 import { resumeService } from '@/domain/collection/resume-state.service';
@@ -182,7 +182,7 @@ describe('CollectionItemBrowserList', () => {
 
       expect(navigateToList).toHaveLength(1);
       expect(navigateToList[0]).toBe(
-        `${COLLECTION_ROUTE}?folder=${DEFAULT_NOTEBOOK_ID}&document=${documents[0]}`
+        `${DOCUMENTS_ROUTE}?folder=${DEFAULT_NOTEBOOK_ID}&document=${documents[0]}`
       );
     });
 
@@ -200,7 +200,7 @@ describe('CollectionItemBrowserList', () => {
       await (folderRow.element() as HTMLIonItemElement).click();
 
       expect(navigateToList).toHaveLength(1);
-      expect(navigateToList[0]).toBe(`${START_ROUTE}?folder=${folId}`);
+      expect(navigateToList[0]).toBe(`${HOME_ROUTE}?folder=${folId}`);
     });
 
     test('mode=updatedAt shows the last updated documents within the notebook', async () => {
@@ -431,14 +431,14 @@ describe('CollectionItemBrowserList', () => {
 
       expect(navigateToList).toHaveLength(1);
       expect(navigateToList[0]).toBe(
-        `${COLLECTION_ROUTE}?folder=${DEFAULT_NOTEBOOK_ID}&document=${documents[0]}`
+        `${DOCUMENTS_ROUTE}?folder=${DEFAULT_NOTEBOOK_ID}&document=${documents[0]}`
       );
 
       await btns[1].click();
 
       expect(navigateToList).toHaveLength(2);
       expect(navigateToList[1]).toBe(
-        `${COLLECTION_ROUTE}?folder=${DEFAULT_NOTEBOOK_ID}&document=${conflict1Id}`
+        `${DOCUMENTS_ROUTE}?folder=${DEFAULT_NOTEBOOK_ID}&document=${conflict1Id}`
       );
     });
 

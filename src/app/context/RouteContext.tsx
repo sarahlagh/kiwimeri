@@ -1,6 +1,6 @@
 import { createContext, use } from 'react';
 import { useSearchParams } from 'react-router';
-import { COLLECTION_ROUTE } from '../routes';
+import { DOCUMENTS_ROUTE } from '../routes';
 
 type RouteContextSpec = {
   route: string; // without search params
@@ -10,7 +10,7 @@ type RouteContextSpec = {
 };
 
 export const RouteContext = createContext<RouteContextSpec | undefined>({
-  route: COLLECTION_ROUTE
+  route: DOCUMENTS_ROUTE
 });
 
 export function useRouteContext(): RouteContextSpec {
