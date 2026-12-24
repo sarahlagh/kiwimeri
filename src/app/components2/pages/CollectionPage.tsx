@@ -2,12 +2,12 @@ import { useCurrentFolder, useRouteContext } from '@/app/context/RouteContext';
 import { APPICONS } from '@/constants';
 import { CollectionItemBrowserList } from '@/features/collection-browser';
 import { DocumentEditorHandle } from '@/features/document-editor';
-import Loading from '@/shared/components/Loading';
 import useItemTitle from '@/shared/hooks/useItemTitle';
 import { onTitleChangeFn } from '@/shared/misc/onTitleChangeFn';
+import LazyComponent from '@/shared/modals/LazyComponent';
 import { IonButton, IonIcon } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, useRef, useState } from 'react';
 import PageTemplate from '../PageTemplate';
 
 const DocumentEditor = lazy(() =>
@@ -51,14 +51,14 @@ const CollectionPage = () => {
         </IonButton>
       }
     >
-      <Suspense fallback={<Loading top="50%" />}>
+      <LazyComponent>
         <DocumentEditor
           ref={editorRef}
           docId={docId}
           showActions={showDocumentActions}
           setShowActions={setShowDocumentActions}
         />
-      </Suspense>
+      </LazyComponent>
     </PageTemplate>
   );
 };

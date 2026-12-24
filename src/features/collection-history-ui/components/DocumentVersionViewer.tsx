@@ -1,25 +1,20 @@
 import { useSearchQuery } from '@/app/context/RouteContext';
 import { GET_DOCUMENT_ROUTE, GET_VERSIONED_ROUTE } from '@/app/routes';
-import { APPICONS } from '@/constants';
 import { CollectionItemSnapshotData } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
 import { unminimizeContentFromStorage } from '@/domain/collection/compress-file-content';
 import { RichTextEditor } from '@/features/rich-text-editor';
 import { SearchActionsToolbar } from '@/features/search';
+import LazyComponent from '@/shared/modals/LazyComponent';
 import { noop } from '@/shared/utils';
 import {
-  IonButton,
   IonContent,
   IonFooter,
   IonHeader,
-  IonIcon,
   IonItem,
-  IonLabel,
-  IonText,
-  IonTitle,
-  IonToolbar
+  IonText
 } from '@ionic/react';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, useState } from 'react';
 import { useNavigate } from 'react-router';
 import useVersion from '../hooks/useVersion';
 
@@ -71,31 +66,13 @@ const PrivateDocumentVersionViewer = ({
     ? unminimizeContentFromStorage(versionedDoc.content)
     : undefined;
   const versionData = versionedDoc?.snapshotJson;
-  const documentTitle = versionData?.title;
   const parentId = collectionService.getItemParent(docId);
 
   return (
     <>
       <IonHeader>
-        {/*only visible in non compact mode*/}
-        <IonToolbar className="ion-hide-md-down" color="tertiary">
-          <IonTitle>
-            <IonLabel>{documentTitle}</IonLabel>
-          </IonTitle>
-          <IonButton
-            slot="end"
-            fill="clear"
-            color={'dark'}
-            onClick={() => {
-              setShowActions(!showActions);
-              setToggleSearch(false);
-            }}
-          >
-            <IonIcon icon={APPICONS.itemActions}></IonIcon>
-          </IonButton>
-        </IonToolbar>
         {showActions && (
-          <Suspense>
+          <LazyComponent>
             <ActionsFromDocumentVersionViewerToolbar
               docId={docId}
               getBackRoute={() => GET_DOCUMENT_ROUTE(parentId, docId, query)}
@@ -108,7 +85,7 @@ const PrivateDocumentVersionViewer = ({
                 setShowActions(false);
               }}
             />
-          </Suspense>
+          </LazyComponent>
         )}
         {toggleSearch && (
           <SearchActionsToolbar

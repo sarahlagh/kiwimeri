@@ -18,6 +18,7 @@ type PageTemplateProps = {
   onTitleEdited?: (textEdited: string) => void;
   onSyncEnd?: (resp: { success: boolean }) => void;
   headerEnd?: ReactNode;
+  headerColor?: React.HTMLAttributes<HTMLIonToolbarElement>['color'];
 } & {
   readonly children?: ReactNode;
 };
@@ -28,6 +29,7 @@ const PageTemplate = ({
   onTitleEdited,
   onSyncEnd,
   headerEnd,
+  headerColor,
   children
 }: PageTemplateProps) => {
   const isWideEnough = useIsWideEnough();
@@ -35,7 +37,7 @@ const PageTemplate = ({
   return (
     <>
       <IonHeader>
-        <IonToolbar>
+        <IonToolbar color={headerColor}>
           <IonButtons slot="start">
             <IonMenuButton />
           </IonButtons>

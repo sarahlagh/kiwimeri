@@ -823,6 +823,7 @@ msgid "Settings"
 msgstr "Settings"
 
 #: src/app/components2/pages/CollectionPage.tsx:45
+#: src/app/components2/pages/DocumentVersionPage.tsx:43
 msgid "show actions"
 msgstr "show actions"
 
