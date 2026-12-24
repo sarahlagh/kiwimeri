@@ -11,17 +11,17 @@ import {
 } from '@ionic/react';
 import {
   CSSProperties,
-  Dispatch,
   Fragment,
   ReactNode,
   RefObject,
-  SetStateAction,
   useImperativeHandle,
   useRef,
   useState
 } from 'react';
 
+import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import TabButton from '@/shared/buttons/TabButton';
+import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
 import { AppPage, useMenuNavItems } from '../hooks/useMenuNavItems';
@@ -147,14 +147,13 @@ export type MainMenuHandle = {
 };
 
 type MainMenuProps = {
-  minifiedState: [boolean, Dispatch<SetStateAction<boolean>>];
   menuContent: ReactNode;
   ref?: RefObject<MainMenuHandle | null>;
 };
 
-const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
+const MainMenu = ({ menuContent, ref }: MainMenuProps) => {
   const menuRef = useRef<HTMLIonMenuElement | null>(null);
-  const [isMinified, setIsMinified] = minifiedState;
+  const isMinified = useDeviceSetting('minifyMenu');
   const navItems = useMenuNavItems();
 
   const [modalNode, setModalNode] = useState<ReactNode | undefined>();
@@ -167,7 +166,8 @@ const MainMenu = ({ minifiedState, menuContent, ref }: MainMenuProps) => {
   };
 
   const props: MenuHeaderProps = {
-    setIsMinified,
+    setIsMinified: (minifyMenu: boolean) =>
+      deviceSettings.set('minifyMenu', minifyMenu),
     menuRef,
     modal,
     navItems

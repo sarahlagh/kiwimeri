@@ -22,7 +22,8 @@ const deviceSettings = [
   'resumeLastSelection',
   'enableFastWrite',
   'fastWriteMode',
-  'enableLexicalDebugTree'
+  'enableLexicalDebugTree',
+  'minifyMenu'
 ] as const;
 
 export type DeviceSetting = (typeof deviceSettings)[number];
@@ -48,5 +49,6 @@ export const deviceSettingsSchema = {
   resumeLastSelection: { type: 'boolean', default: true },
   enableFastWrite: { type: 'boolean', default: false },
   fastWriteMode: { enum: fastWriteModeValues, default: 'watch' },
-  enableLexicalDebugTree: { type: 'boolean', default: false }
+  enableLexicalDebugTree: { type: 'boolean', default: false },
+  minifyMenu: { type: 'boolean', default: false }
 } as const satisfies Record<DeviceSetting, ValueSchema>;

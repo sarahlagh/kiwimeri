@@ -1,6 +1,6 @@
 import { MAIN_CONTENT_ID } from '@/constants';
 import { IonPage, IonSplitPane } from '@ionic/react';
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import MainMenu, { MainMenuHandle } from './MainMenu';
 
 import { useQueryResults } from '@/core/db/queries-helper';
@@ -20,7 +20,7 @@ type MainLayoutProps = {
   menuContent?: ReactNode;
 };
 const MainLayout = ({ menuContent }: MainLayoutProps) => {
-  const [isMinified, setIsMinified] = useState(false);
+  const isMinified = useDeviceSetting('minifyMenu');
   useLoadQuery(fetchNotificationsQuery, { all: true });
   useLoadQuery(fetchRemotesQuery, {});
 
@@ -69,13 +69,7 @@ const MainLayout = ({ menuContent }: MainLayoutProps) => {
           when={'md'}
           contentId={MAIN_CONTENT_ID}
         >
-          {menuContent && (
-            <MainMenu
-              ref={menuRef}
-              minifiedState={[isMinified, setIsMinified]}
-              menuContent={menuContent}
-            />
-          )}
+          {menuContent && <MainMenu ref={menuRef} menuContent={menuContent} />}
           <IonPage id={MAIN_CONTENT_ID}>
             <Outlet />
           </IonPage>
