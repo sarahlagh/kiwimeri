@@ -1,11 +1,11 @@
 import { APPICONS } from '@/constants';
 import IconButton from '@/shared/buttons/IconButton';
-import Loading from '@/shared/components/Loading';
+import LazyComponent from '@/shared/modals/LazyComponent';
 import { NoOP } from '@/shared/utils';
 import { IonHeader, IonTitle, IonToolbar } from '@ionic/react';
 import { MessageDescriptor } from '@lingui/core';
 import { useLingui } from '@lingui/react/macro';
-import { lazy, ReactNode, Suspense, useState } from 'react';
+import { lazy, ReactNode, useState } from 'react';
 
 const Settings = lazy(() =>
   import('@/features/settings-ui').then(m => ({ default: m.Settings }))
@@ -91,9 +91,9 @@ function CloseableModal({
 export function ViewSettings(props: ViewProps) {
   return (
     <CloseableModal {...props}>
-      <Suspense fallback={<Loading top="50%" />}>
+      <LazyComponent>
         <Settings />
-      </Suspense>
+      </LazyComponent>
     </CloseableModal>
   );
 }
@@ -101,9 +101,9 @@ export function ViewSettings(props: ViewProps) {
 export function ViewSync(props: ViewProps) {
   return (
     <CloseableModal {...props}>
-      <Suspense fallback={<Loading top="50%" />}>
+      <LazyComponent>
         <SynchronizationSettings />
-      </Suspense>
+      </LazyComponent>
     </CloseableModal>
   );
 }
@@ -117,9 +117,9 @@ export function ViewTimedWriting(props: ViewProps) {
       canMoveLeft={canBeDismissed && props.canMoveLeft}
       canMoveRight={canBeDismissed && props.canMoveRight}
     >
-      <Suspense fallback={<Loading top="50%" />}>
+      <LazyComponent>
         <WritingSession setCanBeDismissed={setCanBeDismissed} />
-      </Suspense>
+      </LazyComponent>
     </CloseableModal>
   );
 }
@@ -127,9 +127,9 @@ export function ViewTimedWriting(props: ViewProps) {
 export function ViewDeepSearch(props: ViewProps) {
   return (
     <CloseableModal {...props}>
-      <Suspense fallback={<Loading top="50%" />}>
+      <LazyComponent>
         <DeepSearch dismiss={props.dismiss} />
-      </Suspense>
+      </LazyComponent>
     </CloseableModal>
   );
 }
@@ -137,9 +137,9 @@ export function ViewDeepSearch(props: ViewProps) {
 export function ViewDevTools(props: ViewProps) {
   return (
     <CloseableModal {...props}>
-      <Suspense fallback={<Loading top="50%" />}>
+      <LazyComponent>
         <DevTools />
-      </Suspense>
+      </LazyComponent>
     </CloseableModal>
   );
 }

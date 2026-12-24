@@ -69,7 +69,7 @@ describe('Notifications', () => {
   });
 
   test('renders an empty card', async () => {
-    const screen = await render(<Notifications />, {
+    const screen = await render(<Notifications dismiss={() => {}} />, {
       wrapper: TestingProvider
     });
     expect(screen.baseElement).toBeDefined();
@@ -83,7 +83,7 @@ describe('Notifications', () => {
     const notifs = fetchNotificationsQuery.getResults({ all: true });
     expect(notifs).toHaveLength(3);
 
-    const screen = await render(<Notifications />, {
+    const screen = await render(<Notifications dismiss={() => {}} />, {
       wrapper: TestingProvider
     });
     expect(screen.baseElement).toBeDefined();
@@ -118,7 +118,7 @@ describe('Notifications', () => {
       expect(notifs).toHaveLength(1);
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await expectInList(screen, notifs);
@@ -146,7 +146,7 @@ describe('Notifications', () => {
       const notifs = fetchNotificationsQuery.getResults({ all: true });
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await getInfoButton(screen, notif.id).click();
@@ -164,7 +164,7 @@ describe('Notifications', () => {
       const notifs = fetchNotificationsQuery.getResults({ all: true });
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await getInfoButton(screen, notif.id).click();
@@ -186,7 +186,7 @@ describe('Notifications', () => {
       const notifs = fetchNotificationsQuery.getResults({ all: true });
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await getInfoButton(screen, notif.id).click();
@@ -211,7 +211,7 @@ describe('Notifications', () => {
       const notifs = fetchNotificationsQuery.getResults({ all: true });
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await getInfoButton(screen, notif.id).click();
@@ -229,7 +229,7 @@ describe('Notifications', () => {
       const notifs = fetchNotificationsQuery.getResults({ all: true });
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await getInfoButton(screen, notif.id).click();
@@ -243,7 +243,7 @@ describe('Notifications', () => {
       const notifs = fetchNotificationsQuery.getResults({ all: true });
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await getInfoButton(screen, notif.id).click();
@@ -259,7 +259,7 @@ describe('Notifications', () => {
       const notifs = fetchNotificationsQuery.getResults({ all: true });
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await getInfoButton(screen, notif.id).click();
@@ -277,7 +277,7 @@ describe('Notifications', () => {
       const notifs = fetchNotificationsQuery.getResults({ all: true });
       const notif = notifs[0];
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
       await getInfoButton(screen, notif.id).click();
@@ -296,7 +296,7 @@ describe('Notifications', () => {
       expect(notifs).toHaveLength(1);
       const notifId = notifs[0].id;
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
 
@@ -319,7 +319,7 @@ describe('Notifications', () => {
       const notifId = notifsSvc.send('error', 'test error notif')!;
       notifsSvc.ack(notifId);
 
-      const screen = await render(<Notifications />, {
+      const screen = await render(<Notifications dismiss={() => {}} />, {
         wrapper: TestingProvider
       });
 

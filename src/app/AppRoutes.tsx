@@ -8,12 +8,10 @@ import { MenuBrowserList } from '@/features/collection-browser';
 import { NotebooksBrowserList } from '@/features/collection-notebooks-ui';
 import { lazy } from 'react';
 import { Route, Routes } from 'react-router';
-import MainLayout from './components2/MainLayout';
+import MainLayout from './components/MainLayout';
 
-const CollectionPage = lazy(() => import('./components2/pages/CollectionPage'));
-const DocumentVersionPage = lazy(
-  () => import('./components2/pages/DocumentVersionPage')
-);
+const CollectionPage = lazy(() => import('./pages/CollectionPage'));
+const DocumentVersionPage = lazy(() => import('./pages/DocumentVersionPage'));
 
 const AppRoutes = () => (
   <Routes>

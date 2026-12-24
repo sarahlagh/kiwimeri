@@ -24,8 +24,8 @@ import {
 import TabButton from '@/shared/buttons/TabButton';
 import useIsWideEnough from '@/shared/hooks/useIsWideEnough';
 import { useLingui } from '@lingui/react/macro';
+import { AppPage, useMenuNavItems } from '../hooks/useMenuNavItems';
 import './MainMenu.scss';
-import { AppPage, useMenuNavItems } from './useMenuNavItems';
 
 type MenuHeaderProps = {
   setIsMinified: (isMinified: boolean) => void;

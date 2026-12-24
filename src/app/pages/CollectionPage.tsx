@@ -8,7 +8,7 @@ import LazyComponent from '@/shared/modals/LazyComponent';
 import { IonButton, IonIcon } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';
 import { lazy, useRef, useState } from 'react';
-import PageTemplate from '../PageTemplate';
+import _PageTemplate from './_PageTemplate';
 
 const DocumentEditor = lazy(() =>
   import('@/features/document-editor').then(m => ({
@@ -30,13 +30,13 @@ const CollectionPage = () => {
 
   if (!routeCtx.document) {
     return (
-      <PageTemplate title={title}>
+      <_PageTemplate title={title}>
         <CollectionItemBrowserList parentId={folderId} />
-      </PageTemplate>
+      </_PageTemplate>
     );
   }
   return (
-    <PageTemplate
+    <_PageTemplate
       title={title}
       titleEditable={true}
       onTitleEdited={onTitleChange}
@@ -59,7 +59,7 @@ const CollectionPage = () => {
           setShowActions={setShowDocumentActions}
         />
       </LazyComponent>
-    </PageTemplate>
+    </_PageTemplate>
   );
 };
 

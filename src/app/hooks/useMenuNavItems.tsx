@@ -3,7 +3,6 @@ import { deviceSettings } from '@/domain/device-settings/device-settings.service
 import { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { ReactNode } from 'react';
-import useShowDevTools from '../hooks/useShowDevTools';
 import {
   ViewDeepSearch,
   ViewDevTools,
@@ -11,7 +10,8 @@ import {
   ViewSettings,
   ViewSync,
   ViewTimedWriting
-} from './MenuButtonViews';
+} from '../components/MenuButtonViews';
+import useShowDevTools from './useShowDevTools';
 
 export interface AppPage {
   key: string;

@@ -1,12 +1,11 @@
-import { MAIN_CONTENT_ID } from '@/constants';
-import { IonPage } from '@ionic/react';
-import NotFound from '../components/NotFound';
+import NotFound from '@/app/components/NotFound';
+import { IonContent } from '@ionic/react';
 
 const NotFoundPage = () => {
   return (
-    <IonPage id={MAIN_CONTENT_ID}>
+    <IonContent className="content-v-center">
       <NotFound />
-    </IonPage>
+    </IonContent>
   );
 };
 export default NotFoundPage;

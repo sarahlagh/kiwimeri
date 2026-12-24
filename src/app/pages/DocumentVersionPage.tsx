@@ -8,8 +8,8 @@ import { IonButton, IonIcon } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';
 import { lazy, useState } from 'react';
 import { Navigate } from 'react-router';
-import PageTemplate from '../PageTemplate';
 import NotFoundPage from './NotFoundPage';
+import _PageTemplate from './_PageTemplate';
 
 const DocumentVersionViewer = lazy(() =>
   import('@/features/collection-history-ui').then(m => ({
@@ -35,7 +35,7 @@ const DocumentVersionPage = () => {
     return <NotFoundPage />;
   }
   return (
-    <PageTemplate
+    <_PageTemplate
       title={title}
       headerColor={'tertiary'}
       headerEnd={
@@ -58,7 +58,7 @@ const DocumentVersionPage = () => {
           folder={parentFolder}
         />
       </LazyComponent>
-    </PageTemplate>
+    </_PageTemplate>
   );
 };
 

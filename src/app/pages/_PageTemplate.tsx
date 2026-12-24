@@ -10,7 +10,7 @@ import {
   IonToolbar
 } from '@ionic/react';
 import { ReactNode } from 'react';
-import NotificationsAlertButton from './NotificationsAlertButton';
+import NotificationsAlertButton from '../components/NotificationsAlertButton';
 
 type PageTemplateProps = {
   title: string;
