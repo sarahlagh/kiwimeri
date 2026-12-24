@@ -37,8 +37,10 @@ import { ph } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import MainSyncButton from '../components/MainSyncButton';
 import useLatestUpdatedAt from '../hooks/useLatestUpdatedAt';
 import usePrimaryLastRemoteChange from '../hooks/usePrimaryLastRemoteChange';
+import './LocalChangesCard.scss';
 import { closeLatestUpdateMetrics, initLatestUpdateMetrics } from './metrics';
 import fetchLocalChangesQuery from './queries/fetchLocalChangesQuery';
 
@@ -74,11 +76,14 @@ const LocalChangesCard = () => {
 
   return (
     <IonCard>
-      <IonCardHeader>
+      <IonCardHeader className="header-with-button-left">
         <IonCardTitle>
-          <Trans>
-            Local Changes ({ph({ nbOfChanges: localChanges.length })})
-          </Trans>
+          <IonLabel>
+            <Trans>
+              Local Changes ({ph({ nbOfChanges: localChanges.length })})
+            </Trans>
+          </IonLabel>
+          <MainSyncButton />
         </IonCardTitle>
       </IonCardHeader>
       <IonCardContent>

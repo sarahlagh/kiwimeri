@@ -155,7 +155,8 @@ export const APPMSG = {
   conflictsNotebookName: msg`Conflicts`,
   newDocTitle: msg`New document`,
   newFolderTitle: msg`New folder`,
-  defaultExportSpaceFilename: msg`collection`
+  defaultExportSpaceFilename: msg`collection`,
+  undefined: msg`undefined`
 } as const;
 
 export function tt(m: MessageDescriptor | keyof typeof APPMSG) {

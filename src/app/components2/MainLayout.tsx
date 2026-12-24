@@ -6,6 +6,7 @@ import MainMenu, { MainMenuHandle } from './MainMenu';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { getNotificationColor } from '@/core/notifications/notifications';
 import { notifsSvc } from '@/core/notifications/notifications.service';
+import fetchRemotesQuery from '@/domain/synchronization/queries/fetchRemotesQuery';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import fetchNotificationsQuery from '@/shared/queries/fetchNotificationsQuery';
@@ -21,6 +22,7 @@ type MainLayoutProps = {
 const MainLayout = ({ menuContent }: MainLayoutProps) => {
   const [isMinified, setIsMinified] = useState(false);
   useLoadQuery(fetchNotificationsQuery, { all: true });
+  useLoadQuery(fetchRemotesQuery, {});
 
   // menu ref
   const menuRef = useRef<MainMenuHandle | null>(null);

@@ -1,4 +1,4 @@
-import { APPICONS } from '@/constants';
+import { APPICONS, tt } from '@/constants';
 import { AnySerializableData, SerializableData } from '@/core/db/types';
 import IconButton from '@/shared/buttons/IconButton';
 import {
@@ -100,7 +100,10 @@ const ConfigValue = ({
   // string
   return (
     <IonInput
+      label={row.label}
+      labelPlacement={'stacked'}
       value={val as string}
+      placeholder={tt('undefined')} // should be i18n from useLingui
       disabled={disabled}
       onIonChange={e => {
         const newValue = e.detail.value as string;

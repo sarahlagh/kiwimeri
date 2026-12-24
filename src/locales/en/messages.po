@@ -59,7 +59,7 @@ msgstr "Acknowledged at: {ackAt} </br> Context: {contextStr}"
 msgid "add a note"
 msgstr "add a note"
 
-#: src/features/settings-ui/components/RemotesSettings.tsx:94
+#: src/features/settings-ui/components/RemotesSettings.tsx:98
 msgid "Add config"
 msgstr "Add config"
 
@@ -197,7 +197,7 @@ msgstr "Collection"
 msgid "Config"
 msgstr "Config"
 
-#: src/features/settings-ui/components/RemotesSettings.tsx:59
+#: src/features/settings-ui/components/RemotesSettings.tsx:63
 msgid "Configure where to synchronize your collection"
 msgstr "Configure where to synchronize your collection"
 
@@ -271,11 +271,11 @@ msgstr "Delete note"
 msgid "Delete profile"
 msgstr "Delete profile"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:170
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:175
 msgid "deleted comment"
 msgstr "deleted comment"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:165
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:170
 msgid "deleted item"
 msgstr "deleted item"
 
@@ -511,15 +511,15 @@ msgstr "Less dangerous mode (session is still timed but you will not lose progre
 msgid "Link"
 msgstr "Link"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:79
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:82
 msgid "Local Changes ({nbOfChanges})"
 msgstr "Local Changes ({nbOfChanges})"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:88
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:93
 msgid "Local:  {lastLocalChange}"
 msgstr "Local:  {lastLocalChange}"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:95
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:100
 msgid "Local: <0>never</0>"
 msgstr "Local: <0>never</0>"
 
@@ -733,15 +733,15 @@ msgstr "Redo"
 msgid "Remember last route"
 msgstr "Remember last route"
 
-#: src/features/settings-ui/components/RemotesSettings.tsx:56
+#: src/features/settings-ui/components/RemotesSettings.tsx:58
 msgid "Remote Configuration"
 msgstr "Remote Configuration"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:104
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:109
 msgid "Remote:  {lastRemoteChange}"
 msgstr "Remote:  {lastRemoteChange}"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:111
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:116
 msgid "Remote: <0>never</0>"
 msgstr "Remote: <0>never</0>"
 
@@ -749,11 +749,11 @@ msgstr "Remote: <0>never</0>"
 msgid "Remove format"
 msgstr "Remove format"
 
-#: src/features/settings-ui/components/RemotesSettings.tsx:102
+#: src/features/settings-ui/components/RemotesSettings.tsx:106
 msgid "Reorder"
 msgstr "Reorder"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:273
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:278
 msgid "Reset All"
 msgstr "Reset All"
 
@@ -866,7 +866,7 @@ msgstr "Sort items by..."
 msgid "sort notes"
 msgstr "sort notes"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:224
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:229
 msgid "Space setting modified:  "
 msgstr "Space setting modified:  "
 
@@ -942,11 +942,11 @@ msgstr "This will delete your existing data. Are you sure?"
 msgid "This will execute the task immediately"
 msgstr "This will execute the task immediately"
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:265
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:270
 msgid "This will reset all values that can be reset."
 msgstr "This will reset all values that can be reset."
 
-#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:278
+#: src/features/synchronization-ui/local-changes-ui/LocalChangesCard.tsx:283
 msgid "This will reset this change"
 msgstr "This will reset this change"
 
@@ -991,6 +991,10 @@ msgstr "Toggle link"
 #: src/domain/user-preferences/user-preferences.ts:41
 msgid "Track text statistics"
 msgstr "Track text statistics"
+
+#: src/constants.ts:159
+msgid "undefined"
+msgstr "undefined"
 
 #: src/features/rich-text-editor/toolbar/GlobalEditorSection.tsx:47
 msgid "Undo"
@@ -1055,7 +1059,7 @@ msgstr "Would you like to merge the content of your archive with your existing c
 msgid "yes"
 msgstr "yes"
 
-#: src/features/settings-ui/components/RemotesSettings.tsx:64
+#: src/features/settings-ui/components/RemotesSettings.tsx:68
 msgid "You have not configured any remote yet."
 msgstr "You have not configured any remote yet."
 

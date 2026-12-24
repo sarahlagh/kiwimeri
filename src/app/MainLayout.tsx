@@ -3,6 +3,7 @@ import { MAIN_CONTENT_ID } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { getNotificationColor } from '@/core/notifications/notifications';
 import { notifsSvc } from '@/core/notifications/notifications.service';
+import fetchRemotesQuery from '@/domain/synchronization/queries/fetchRemotesQuery';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import {
@@ -22,6 +23,7 @@ const MainLayout = () => {
   const appName = useAppInfo();
   const theme = useDeviceSetting('theme');
   const { setPersistentToast } = useToastContext();
+  useLoadQuery(fetchRemotesQuery, {});
   useLoadQuery(fetchNotificationsQuery, { all: true });
   const notifications = useQueryResults(fetchNotificationsQuery).filter(
     n => n.ackAt === undefined

@@ -1,0 +1,11 @@
+ion-card-header.header-with-button-left {
+  ion-card-title {
+    display: flex;
+    align-items: center;
+    ion-label {
+      line-height: 36px;
+      flex-grow: 10;
+    }
+  }
+  padding-right: 0px;
+}

@@ -24,7 +24,7 @@ type SyncRemoteButtonProps = {
   }) => void;
   showConflictsWarning?: boolean;
   showRemoteChangesWarning?: boolean;
-};
+} & React.HTMLAttributes<HTMLIonToolbarElement>;
 
 const SyncRemoteButton = ({
   remote,
@@ -36,7 +36,8 @@ const SyncRemoteButton = ({
   showConflictsWarning = false,
   showRemoteChangesWarning = false,
   onSyncStart,
-  onSyncEnd
+  onSyncEnd,
+  slot
 }: SyncRemoteButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const networkStatus = useNetworkStatus();
@@ -57,7 +58,7 @@ const SyncRemoteButton = ({
 
   if (!networkStatus.connected) {
     return (
-      <IonButton disabled={true}>
+      <IonButton slot={slot} disabled={true}>
         <IonIcon icon={APPICONS.cloudOffline}></IonIcon>
       </IonButton>
     );

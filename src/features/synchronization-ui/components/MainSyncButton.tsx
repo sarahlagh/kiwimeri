@@ -32,7 +32,7 @@ const MainSyncButton = ({
   if (!deviceSettings.isSyncEnabled()) return null;
 
   function getColor() {
-    if (!isPrimaryConnected) return undefined;
+    if (!isPrimaryConnected) return 'medium';
     if (isSyncing) return 'warning';
     if (hasChanges || hasConflicts) return 'danger';
     if (hasRemoteChanges) return 'tertiary';
@@ -53,6 +53,15 @@ const MainSyncButton = ({
     }
   }
 
+  console.debug({
+    isPrimaryConnected,
+    hasChanges,
+    hasRemoteChanges,
+    hasConflicts,
+    isSyncEnabled,
+    isSyncing,
+    enabled
+  });
   return (
     <SyncRemoteButton
       disabled={!enabled}
