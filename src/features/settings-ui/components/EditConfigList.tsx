@@ -13,6 +13,7 @@ import {
   IonSelect,
   IonSelectOption
 } from '@ionic/react';
+import { useLingui } from '@lingui/react/macro';
 import { ReactNode, useState } from 'react';
 import './EditConfigList.scss';
 
@@ -114,6 +115,7 @@ const ConfigValue = ({
 };
 
 const InfoBtn = ({ v }: { v: ConfigRowType }) => {
+  const { t } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
@@ -121,6 +123,7 @@ const InfoBtn = ({ v }: { v: ConfigRowType }) => {
         <>
           <IconButton
             color="primary"
+            aria-label={t`information`}
             icon={APPICONS.info}
             onClick={() => setIsOpen(true)}
           />

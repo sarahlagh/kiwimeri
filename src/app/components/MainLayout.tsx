@@ -18,8 +18,10 @@ import './MainLayout.scss';
 
 type MainLayoutProps = {
   menuContent?: ReactNode;
+} & {
+  readonly children?: ReactNode; // for tests
 };
-const MainLayout = ({ menuContent }: MainLayoutProps) => {
+const MainLayout = ({ menuContent, children }: MainLayoutProps) => {
   const isMinified = useDeviceSetting('minifyMenu');
   useLoadQuery(fetchNotificationsQuery, { all: true });
   useLoadQuery(fetchRemotesQuery, {});
@@ -72,6 +74,7 @@ const MainLayout = ({ menuContent }: MainLayoutProps) => {
           {menuContent && <MainMenu ref={menuRef} menuContent={menuContent} />}
           <IonPage id={MAIN_CONTENT_ID}>
             <Outlet />
+            {children}
           </IonPage>
         </IonSplitPane>
       </LayoutContext>

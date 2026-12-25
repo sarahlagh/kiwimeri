@@ -33,7 +33,6 @@ import { SpaceTables } from '@/core/db/store-constants';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import { conflictsService } from '@/domain/space-merging/conflicts.service';
 import * as reactRouter from 'react-router';
-import { NavigateOptions } from 'react-router';
 
 vi.mock('react-router', { spy: true });
 
@@ -41,7 +40,7 @@ const navigateToList: string[] = [];
 
 const mockNavigateFunction: reactRouter.NavigateFunction = (
   to: reactRouter.To | number,
-  options?: NavigateOptions
+  options?: reactRouter.NavigateOptions
 ) => {
   if (typeof to === 'string') {
     navigateToList.push(to);

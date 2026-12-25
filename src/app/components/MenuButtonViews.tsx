@@ -57,7 +57,7 @@ function CloseableModal({
   canBeDismissed?: boolean;
   readonly children?: ReactNode;
 } & ViewProps) {
-  const { i18n } = useLingui();
+  const { i18n, t } = useLingui();
   return (
     <>
       <IonHeader>
@@ -67,6 +67,7 @@ function CloseableModal({
             slot={'start'}
             icon={APPICONS.left}
             onClick={onMoveLeft}
+            aria-label={t`slide left`}
           />
           <IonTitle>{i18n._(title)}</IonTitle>
           <IconButton
@@ -74,12 +75,14 @@ function CloseableModal({
             slot={'end'}
             icon={APPICONS.right}
             onClick={onMoveRight}
+            aria-label={t`slide right`}
           />
           <IconButton
             disabled={!canBeDismissed}
             slot={'end'}
             icon={APPICONS.closeAction}
             onClick={onDismiss}
+            aria-label={t`close`}
           />
         </IonToolbar>
       </IonHeader>

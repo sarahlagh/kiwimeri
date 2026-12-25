@@ -73,6 +73,7 @@ const MenuButtonsList = ({
           onClick={() => {
             selectView(appPage, index);
             modal.present({
+              htmlAttributes: { role: 'dialog' },
               cssClass: 'fullscreen-modal'
             });
             menuRef.current?.close();
@@ -89,12 +90,14 @@ const MenuHeaderMinified = ({
   modal,
   menuRef
 }: MenuHeaderProps) => {
+  const { t } = useLingui();
   return (
     <IonToolbar>
       <IonButton
         color={'medium'}
         onClick={() => setIsMinified(false)}
         fill={'clear'}
+        aria-label={t`expand menu`}
       >
         <IonIcon icon={APPICONS.expandRight} />
       </IonButton>
@@ -114,6 +117,7 @@ const MenuHeaderExpanded = ({
   menuRef,
   modal
 }: MenuHeaderProps) => {
+  const { t } = useLingui();
   const isWideEnough = useIsWideEnough();
   return (
     <IonHeader>
@@ -131,7 +135,10 @@ const MenuHeaderExpanded = ({
 
         {isWideEnough && (
           <IonButtons slot="end">
-            <IonButton onClick={() => setIsMinified(true)}>
+            <IonButton
+              aria-label={t`minify menu`}
+              onClick={() => setIsMinified(true)}
+            >
               <IonIcon icon={APPICONS.collapseLeft} />
             </IonButton>
           </IonButtons>

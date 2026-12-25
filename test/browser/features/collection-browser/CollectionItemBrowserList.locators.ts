@@ -10,6 +10,7 @@ export function getFooter(screen: RenderResult) {
 
 export function getMainList(screen: RenderResult) {
   return screen.locator.getByRole('main').getByRole('list');
+  // return screen.locator.getByRole('list');
 }
 
 export function getListItems(screen: RenderResult) {

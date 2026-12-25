@@ -176,6 +176,7 @@ msgstr "Choose a session length"
 msgid "Choose where to save your work"
 msgstr "Choose where to save your work"
 
+#: src/app/components/MenuButtonViews.tsx:85
 #: src/features/dev-tools/components/TasksCard.tsx:164
 #: src/features/notifications-ui/components/Notifications.tsx:172
 msgid "close"
@@ -185,7 +186,7 @@ msgstr "close"
 msgid "Close"
 msgstr "Close"
 
-#: src/constants.ts:158
+#: src/constants.ts:159
 msgid "collection"
 msgstr "collection"
 
@@ -208,7 +209,7 @@ msgstr "Configure where to synchronize your collection"
 msgid "Confirm"
 msgstr "Confirm"
 
-#: src/constants.ts:155
+#: src/constants.ts:156
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:149
 msgid "Conflicts"
 msgstr "Conflicts"
@@ -247,7 +248,7 @@ msgstr "Current Folder Settings ({folderTitle})"
 msgid "Current profile"
 msgstr "Current profile"
 
-#: src/constants.ts:154
+#: src/constants.ts:155
 msgid "Default"
 msgstr "Default"
 
@@ -366,6 +367,10 @@ msgstr "Errors have been detected on the following files:"
 msgid "EU"
 msgstr "EU"
 
+#: src/app/components/MainMenu.tsx:100
+msgid "expand menu"
+msgstr "expand menu"
+
 #: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:59
 #: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:73
 #: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:87
@@ -413,7 +418,7 @@ msgstr "History Maintenance"
 msgid "History save time (min)"
 msgstr "History save time (min)"
 
-#: src/constants.ts:153
+#: src/constants.ts:154
 msgid "Home"
 msgstr "Home"
 
@@ -448,6 +453,10 @@ msgstr "Include metadata in zip"
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:91
 msgid "Incorrect Metadata"
 msgstr "Incorrect Metadata"
+
+#: src/features/settings-ui/components/EditConfigList.tsx:126
+msgid "information"
+msgstr "information"
 
 #: src/features/dev-tools/components/TasksCard.tsx:161
 msgid "Inputs: {inputsStr} </br> {errorMsg}"
@@ -563,6 +572,10 @@ msgstr "Markdown (Kiwimeri flavor)"
 msgid "Max log history"
 msgstr "Max log history"
 
+#: src/app/pages/_PageTemplate.tsx:44
+msgid "menu"
+msgstr "menu"
+
 #: src/features/timed-writing/components/SaveSessionModal.tsx:128
 msgid "Merge"
 msgstr "Merge"
@@ -574,6 +587,10 @@ msgstr "merged"
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:143
 msgid "Metadata found in the archive"
 msgstr "Metadata found in the archive"
+
+#: src/app/components/MainMenu.tsx:139
+msgid "minify menu"
+msgstr "minify menu"
 
 #: src/features/settings-ui/components/RemoteGenericSettings.tsx:119
 #: src/features/settings-ui/components/RemoteGenericSettings.tsx:122
@@ -596,11 +613,11 @@ msgstr "never"
 msgid "new"
 msgstr "new"
 
-#: src/constants.ts:156
+#: src/constants.ts:157
 msgid "New document"
 msgstr "New document"
 
-#: src/constants.ts:157
+#: src/constants.ts:158
 msgid "New folder"
 msgstr "New folder"
 
@@ -840,6 +857,14 @@ msgstr "Show Filters"
 msgid "show search sort filters"
 msgstr "show search sort filters"
 
+#: src/app/components/MenuButtonViews.tsx:70
+msgid "slide left"
+msgstr "slide left"
+
+#: src/app/components/MenuButtonViews.tsx:78
+msgid "slide right"
+msgstr "slide right"
+
 #: src/features/collection-browser/components/SortFilter.tsx:62
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:66
 msgid "Sort"
@@ -978,7 +1003,7 @@ msgstr "Toggle link"
 msgid "Track text statistics"
 msgstr "Track text statistics"
 
-#: src/constants.ts:159
+#: src/constants.ts:160
 msgid "undefined"
 msgstr "undefined"
 

@@ -9,6 +9,7 @@ import {
   IonTitle,
   IonToolbar
 } from '@ionic/react';
+import { useLingui } from '@lingui/react/macro';
 import { ReactNode } from 'react';
 import NotificationsAlertButton from '../components/NotificationsAlertButton';
 
@@ -33,13 +34,14 @@ const PageTemplate = ({
   children
 }: PageTemplateProps) => {
   const isWideEnough = useIsWideEnough();
+  const { t } = useLingui();
 
   return (
     <>
       <IonHeader>
         <IonToolbar color={headerColor}>
           <IonButtons slot="start">
-            <IonMenuButton />
+            <IonMenuButton aria-label={t`menu`} />
           </IonButtons>
 
           {!titleEditable && <IonTitle>{title}</IonTitle>}

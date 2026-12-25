@@ -65,6 +65,7 @@ import {
 
 export const MAIN_CONTENT_ID = 'main-content';
 
+/** @deprecated move to test */
 export const DEFAULT_NOTEBOOK_ID = '0';
 export const CONFLICTS_NOTEBOOK_ID = 'conflicts';
 

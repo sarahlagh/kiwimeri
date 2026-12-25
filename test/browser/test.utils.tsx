@@ -3,10 +3,16 @@ import { ToastProvider } from '@/app/providers/ToastProvider';
 import { IonApp } from '@ionic/react';
 import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
+import { ReactNode } from 'react';
 import { BrowserRouter } from 'react-router';
 import { RenderResult } from 'vitest-browser-react';
+import { page } from 'vitest/browser';
 
-export const TestingProvider = ({ children }: any) => (
+export const TestingProvider = ({
+  children
+}: {
+  readonly children?: ReactNode;
+}) => (
   <I18nProvider i18n={i18n}>
     <TinybaseProvider>
       <ToastProvider>
@@ -18,7 +24,7 @@ export const TestingProvider = ({ children }: any) => (
   </I18nProvider>
 );
 
-async function nextFrame() {
+export async function nextFrame() {
   await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
 }
 
@@ -43,4 +49,12 @@ export async function slideOpenByTestId(screen: RenderResult, testId: string) {
   }
 
   throw new Error(`Failed to open ${testId} after ${attempts} attempts`);
+}
+
+export async function setWideViewport() {
+  return page.viewport(1112, 711);
+}
+
+export async function setMobileViewport() {
+  return page.viewport(420, 711);
 }

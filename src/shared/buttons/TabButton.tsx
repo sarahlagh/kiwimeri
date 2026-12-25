@@ -11,6 +11,7 @@ const TabButton = (props: TabButtonProps) => {
   const hasLabel = props.label !== undefined;
   return (
     <button
+      aria-label={props.label}
       {...props}
       disabled={props.disabled}
       className={`tab-button ${props.className} ${hasLabel ? 'has-label' : ''}`}

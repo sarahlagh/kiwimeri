@@ -272,7 +272,7 @@ const CollectionItemList = ({
   return (
     <>
       {header && <IonHeader className="subheader">{header}</IonHeader>}
-      <IonContent>
+      <IonContent role="main">
         <SortableList
           items={finalItems}
           sortDisabled={
