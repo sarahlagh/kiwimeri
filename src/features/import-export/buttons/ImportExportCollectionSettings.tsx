@@ -1,3 +1,4 @@
+import { ROOT_COLLECTION } from '@/constants';
 import { plt } from '@/core/infra/platform.service';
 import { CollectionItemType } from '@/domain/collection/collection';
 import { storageService } from '@/domain/space-merging/storage.service';
@@ -82,7 +83,7 @@ const ImportExportCollectionSettings = () => {
             <Trans>Markdown (Kiwimeri flavor)</Trans>
             <IonButtons slot={'end'}>
               <ExportItemsButton
-                id={'space'}
+                id={ROOT_COLLECTION}
                 type={CollectionItemType.folder}
                 label={t`Export`}
                 icon={null}

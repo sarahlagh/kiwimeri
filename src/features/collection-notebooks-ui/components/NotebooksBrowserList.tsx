@@ -3,20 +3,24 @@ import { useCurrentFolder } from '@/app/context/RouteContext';
 import { GET_FOLDER_ROUTE } from '@/app/routes';
 import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
+import { CollectionItemType } from '@/domain/collection/collection';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import { CollectionItemList } from '@/features/collection-browser';
 import type { NotebookActionsToolbarProps } from '@/features/collection-item-actions';
+import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
+import IconButton from '@/shared/buttons/IconButton';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
+import useSpaceDefaultSettings from '@/shared/hooks/useSpaceDefaultSettings';
 import LazyComponent from '@/shared/modals/LazyComponent';
 import {
-  IonButton,
   IonButtons,
   IonFooter,
-  IonIcon,
+  IonItem,
   IonToolbar,
   useIonPopover
 } from '@ionic/react';
+import { useLingui } from '@lingui/react/macro';
 import { lazy, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { getUniqueId } from 'tinybase';
@@ -25,6 +29,7 @@ import useNearestNotebookId from '../hooks/useNearestNotebookId';
 import fetchNotebooksQuery, {
   NotebookResult
 } from '../queries/fetchNotebooksQuery';
+import SortFilterInlineList from './SortFilterInlineList';
 
 const NotebookActionsToolbar = lazy(() =>
   import('@/features/collection-item-actions').then(m => ({
@@ -38,6 +43,56 @@ const NotebookActionsToolbarWrapped = (props: NotebookActionsToolbarProps) => (
   </LazyComponent>
 );
 
+const FooterToolbar = ({
+  searchText,
+  setSearchText
+}: {
+  searchText?: string | null;
+  setSearchText: (searchText: string) => void;
+}) => {
+  const { t } = useLingui();
+  const [openFilters, setOpenFilters] = useState(false);
+
+  // SortFilter belongs to browser and sets sort on parent
+  // here we want to set sort not on ROOT_COLLECTION but space settings
+  return (
+    <SortFilterInlineList
+      sortEnabled={openFilters}
+      searchEnabled={openFilters}
+      searchText={searchText || ''}
+      onSearch={setSearchText}
+    >
+      <IonItem lines="none">
+        <IonToolbar>
+          <IonButtons slot="start">
+            <IconButton
+              icon={APPICONS.sortFilter}
+              aria-label={t`show search sort filters`}
+              onClick={() => setOpenFilters(!openFilters)}
+            />
+          </IonButtons>
+
+          <IonButtons slot="end">
+            <ExportItemsButton
+              id={ROOT_COLLECTION}
+              type={CollectionItemType.notebook}
+            />
+            <ImportItemsButton parent={ROOT_COLLECTION} createNotebook={true} />
+            <IconButton
+              icon={APPICONS.addGeneric}
+              aria-label={t`create new notebook`}
+              onClick={() => {
+                const uuid = getUniqueId();
+                notebooksService.addNotebook(`new notebook (${uuid})`);
+              }}
+            />
+          </IonButtons>
+        </IonToolbar>
+      </IonItem>
+    </SortFilterInlineList>
+  );
+};
+
 const NotebooksBrowserList = () => {
   useLoadQuery(fetchNotebooksQuery, {
     parentId: ROOT_COLLECTION
@@ -47,13 +102,19 @@ const NotebooksBrowserList = () => {
   const nearestNotebookId = useNearestNotebookId(folderId);
 
   const { closeMenu } = useLayoutContext();
-  const notebooks = useQueryResults(fetchNotebooksQuery, 'order', false);
+  const sort = useSpaceDefaultSettings().sort;
+  const notebooks = useQueryResults(
+    fetchNotebooksQuery,
+    sort.by,
+    sort.descending
+  );
 
   const [renamingItemId, setRenamingItemId] = useState<string | undefined>(
     undefined
   );
   const [activeItemId, setActiveItemId] = useState<Id>(nearestNotebookId);
   const [selectedItem, setSelectedItem] = useState<NotebookResult | null>();
+  const [searchText, setSearchText] = useState<string | null>();
 
   const [presentActions, dismissActions] = useIonPopover(
     NotebookActionsToolbarWrapped,
@@ -68,8 +129,9 @@ const NotebooksBrowserList = () => {
     <>
       <CollectionItemList
         items={notebooks}
-        reorderEnabled={true}
+        reorderEnabled={sort.by === 'order'}
         actionsIcon={APPICONS.itemActions}
+        searchText={searchText}
         selected={activeItemId}
         onSelectedItem={item => {
           setSelectedItem(item as NotebookResult);
@@ -101,24 +163,7 @@ const NotebooksBrowserList = () => {
       />
       <IonFooter>
         <IonToolbar>
-          <IonButtons slot="end">
-            {/* <ImportItemsButton parent={current} createNotebook={true} /> */}
-            <IonButton
-              onClick={() => {
-                const uuid = getUniqueId();
-                notebooksService.addNotebook(`new notebook (${uuid})`);
-              }}
-            >
-              <IonIcon icon={APPICONS.addGeneric}></IonIcon>
-            </IonButton>
-            {/* <IonButton
-              onClick={() => {
-                setItemRenaming(selected);
-              }}
-            >
-              <IonIcon icon={APPICONS.renameAction}></IonIcon>
-            </IonButton> */}
-          </IonButtons>
+          <FooterToolbar setSearchText={setSearchText} />
         </IonToolbar>
       </IonFooter>
     </>

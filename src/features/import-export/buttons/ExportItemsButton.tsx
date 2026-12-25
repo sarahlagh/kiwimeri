@@ -1,6 +1,5 @@
-import { APPMSG } from '@/constants';
+import { APPMSG, ROOT_COLLECTION } from '@/constants';
 import {
-  CollectionItemType,
   CollectionItemTypeValues,
   isDocument,
   isFolder,
@@ -40,7 +39,7 @@ const ExportItemsButton = ({
   const getFileMime = isDocument(type) ? 'text/markdown' : 'application/zip';
 
   const getFileTitle = useCallback(() => {
-    if (id === 'space') {
+    if (id === ROOT_COLLECTION) {
       return `${i18n._(APPMSG.defaultExportSpaceFilename)}.zip`;
     }
     const fileTitle = collectionService.getItemTitle(id);
@@ -60,11 +59,11 @@ const ExportItemsButton = ({
       includeMetadata: deviceSettings.get('exportIncludeMetadata')
     };
     const exportService = (await exportServiceModule).default;
-    if (id === 'space') {
-      return exportService.toZip(exportService.getSpaceContent(opts));
-    }
     if (isDocument(type)) {
       return exportService.getSingleDocumentContent(id);
+    }
+    if (id === ROOT_COLLECTION) {
+      return exportService.toZip(exportService.getSpaceContent(opts));
     }
     return exportService.toZip(exportService.getFolderContent(id, opts));
   };
@@ -74,7 +73,7 @@ const ExportItemsButton = ({
       includeMetadata: deviceSettings.get('exportIncludeMetadata')
     };
     return new Promise<boolean>(resolve => {
-      if (type !== CollectionItemType.document) {
+      if (id === ROOT_COLLECTION || isParent(type)) {
         alert({
           header: t`Export Options`,
           inputs: [

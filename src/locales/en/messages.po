@@ -115,7 +115,7 @@ msgstr "Apply dark theme"
 msgid "Archive is empty"
 msgstr "Archive is empty"
 
-#: src/features/collection-browser/components/CollectionItemList.tsx:76
+#: src/features/collection-browser/components/CollectionItemList.tsx:77
 #: src/features/collection-history-ui/components/ManageHistoryModal.tsx:153
 #: src/shared/modals/AreYouSureAlert.tsx:27
 msgid "Are you sure?"
@@ -131,7 +131,7 @@ msgstr "cancel"
 
 #: src/features/collection-history-ui/components/ManageHistoryModal.tsx:156
 #: src/features/document-editor/tags/ChooseTagsModal.tsx:145
-#: src/features/import-export/buttons/ExportItemsButton.tsx:94
+#: src/features/import-export/buttons/ExportItemsButton.tsx:93
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:57
 #: src/features/import-export/modals/ConfirmFileImportModal.tsx:75
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:338
@@ -199,9 +199,8 @@ msgid "Configure where to synchronize your collection"
 msgstr "Configure where to synchronize your collection"
 
 #: src/features/collection-history-ui/components/ManageHistoryModal.tsx:160
-#: src/features/collection-notebooks-ui/components/ManageNotebooksModal.tsx:105
 #: src/features/document-editor/tags/ChooseTagsModal.tsx:152
-#: src/features/import-export/buttons/ExportItemsButton.tsx:101
+#: src/features/import-export/buttons/ExportItemsButton.tsx:100
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:64
 #: src/features/import-export/modals/ConfirmFileImportModal.tsx:78
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:344
@@ -226,6 +225,10 @@ msgstr "Create a new profile"
 msgid "create a note"
 msgstr "create a note"
 
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:83
+msgid "create new notebook"
+msgstr "create new notebook"
+
 #: src/features/document-editor/components/DocumentGeneralInfo.tsx:18
 msgid "Created at"
 msgstr "Created at"
@@ -234,7 +237,7 @@ msgstr "Created at"
 msgid "Created at: {relativeCreatedAt}"
 msgstr "Created at: {relativeCreatedAt}"
 
-#: src/features/collection-browser/components/SortFilter.tsx:35
+#: src/features/search/components/SortFilter.tsx:35
 #: src/features/settings-ui/components/GenericCollectionSettings.tsx:35
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:46
 msgid "Creation Date"
@@ -371,14 +374,14 @@ msgstr "EU"
 msgid "expand menu"
 msgstr "expand menu"
 
-#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:59
-#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:73
-#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:87
+#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:60
+#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:74
+#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:88
 #: src/features/import-export/buttons/ImportExportStoreSettings.tsx:59
 msgid "Export"
 msgstr "Export"
 
-#: src/features/import-export/buttons/ExportItemsButton.tsx:79
+#: src/features/import-export/buttons/ExportItemsButton.tsx:78
 msgid "Export Options"
 msgstr "Export Options"
 
@@ -434,7 +437,7 @@ msgstr "Import {zipName}.zip in folder {parentName}"
 msgid "Import & export your app settings"
 msgstr "Import & export your app settings"
 
-#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:41
+#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:42
 msgid "Import & export your collection"
 msgstr "Import & export your collection"
 
@@ -446,7 +449,7 @@ msgstr "Import file in folder {folderName}"
 msgid "In descending order"
 msgstr "In descending order"
 
-#: src/features/import-export/buttons/ExportItemsButton.tsx:82
+#: src/features/import-export/buttons/ExportItemsButton.tsx:81
 msgid "Include metadata in zip"
 msgstr "Include metadata in zip"
 
@@ -482,11 +485,11 @@ msgstr "Insert Unordered List"
 msgid "Internal proxy"
 msgstr "Internal proxy"
 
-#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:68
+#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:69
 msgid "Kiwimeri format (content only)"
 msgstr "Kiwimeri format (content only)"
 
-#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:54
+#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:55
 msgid "Kiwimeri format (with history & stats)"
 msgstr "Kiwimeri format (with history & stats)"
 
@@ -494,7 +497,7 @@ msgstr "Kiwimeri format (with history & stats)"
 msgid "Last consulted documents"
 msgstr "Last consulted documents"
 
-#: src/features/collection-browser/components/SortFilter.tsx:36
+#: src/features/search/components/SortFilter.tsx:36
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:47
 msgid "Last Updated"
 msgstr "Last Updated"
@@ -539,7 +542,7 @@ msgstr "Logs"
 msgid "Manage your app profiles here."
 msgstr "Manage your app profiles here."
 
-#: src/features/collection-browser/components/SortFilter.tsx:38
+#: src/features/search/components/SortFilter.tsx:38
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:50
 msgid "Manual"
 msgstr "Manual"
@@ -552,7 +555,7 @@ msgstr "Manual Order"
 msgid "Manually backup or restore your app settings"
 msgstr "Manually backup or restore your app settings"
 
-#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:44
+#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:45
 msgid "Manually backup or restore your collection in the format of your choice"
 msgstr "Manually backup or restore your collection in the format of your choice"
 
@@ -564,7 +567,7 @@ msgstr "Mark read"
 msgid "Mark unread"
 msgstr "Mark unread"
 
-#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:82
+#: src/features/import-export/buttons/ImportExportCollectionSettings.tsx:83
 msgid "Markdown (Kiwimeri flavor)"
 msgstr "Markdown (Kiwimeri flavor)"
 
@@ -633,7 +636,7 @@ msgstr "New notebook name: "
 msgid "New tag"
 msgstr "New tag"
 
-#: src/features/collection-browser/components/CollectionItemList.tsx:87
+#: src/features/collection-browser/components/CollectionItemList.tsx:88
 msgid "no"
 msgstr "no"
 
@@ -653,10 +656,6 @@ msgstr "none"
 #: src/app/components/NotFound.tsx:7
 msgid "Not Found"
 msgstr "Not Found"
-
-#: src/features/collection-notebooks-ui/components/ManageNotebooksModal.tsx:44
-msgid "Notebook Selection"
-msgstr "Notebook Selection"
 
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:153
 msgid "Notebooks found in the archive, they will be converted to folders"
@@ -854,6 +853,7 @@ msgid "Show Filters"
 msgstr "Show Filters"
 
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:100
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:70
 msgid "show search sort filters"
 msgstr "show search sort filters"
 
@@ -865,7 +865,7 @@ msgstr "slide left"
 msgid "slide right"
 msgstr "slide right"
 
-#: src/features/collection-browser/components/SortFilter.tsx:62
+#: src/features/search/components/SortFilter.tsx:63
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:66
 msgid "Sort"
 msgstr "Sort"
@@ -978,7 +978,7 @@ msgstr "Timed Writing"
 msgid "Timer"
 msgstr "Timer"
 
-#: src/features/collection-browser/components/SortFilter.tsx:37
+#: src/features/search/components/SortFilter.tsx:37
 #: src/shared/misc/sort-filter/GenericSortFilter.tsx:48
 msgid "Title"
 msgstr "Title"
@@ -1066,7 +1066,7 @@ msgstr "words"
 msgid "Would you like to merge the content of your archive with your existing collection? If yes, folders will be merged, and documents will be overwritten. If no, new items will be created."
 msgstr "Would you like to merge the content of your archive with your existing collection? If yes, folders will be merged, and documents will be overwritten. If no, new items will be created."
 
-#: src/features/collection-browser/components/CollectionItemList.tsx:84
+#: src/features/collection-browser/components/CollectionItemList.tsx:85
 msgid "yes"
 msgstr "yes"
 

@@ -38,6 +38,7 @@ const sortLabels = defineI18nMap<CollectionItemSortType>([
   ['order', msg`Manual`]
 ]);
 
+// if no change from browser one, make it shared
 const SortFilter = ({
   currentSort,
   onSortChange,

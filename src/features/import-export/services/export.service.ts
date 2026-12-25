@@ -162,6 +162,8 @@ class ExportService {
       opts = { ...this.opts, ...opts };
     }
     const fileTree: ZipFileTree = {};
+    // fill-in notebooks separately
+    // to avoid a top-level meta.json file
     const notebooks = notebooksService.getNotebooks();
     notebooks.forEach((notebook, idx) => {
       let key = notebook.title;

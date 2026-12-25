@@ -3,10 +3,10 @@ import {
   CollectionItemSortType
 } from '@/domain/collection/collection-settings';
 import { settingsService } from '@/domain/collection/collection-settings.service';
+import { SortFilter } from '@/features/search';
 import { ReactNode } from 'react';
 import { Id } from 'tinybase/with-schemas';
 import useFolderEffectiveSort from '../hooks/useFolderEffectiveSort';
-import SortFilter from './SortFilter';
 
 type SortFilterInlineListProps = {
   id: Id;
