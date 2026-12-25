@@ -1,10 +1,12 @@
 import { APPMSG } from '@/constants';
 import {
   CollectionItemType,
-  CollectionItemTypeValues
+  CollectionItemTypeValues,
+  isDocument,
+  isFolder,
+  isParent
 } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
-import notebooksService from '@/domain/collection/notebooks.service';
 import { deviceSettings } from '@/domain/device-settings/device-settings.service';
 import GenericExportFileButton from '@/shared/buttons/GenericExportFileButton';
 import { useIonAlert } from '@ionic/react';
@@ -23,6 +25,8 @@ type ExportItemsButtonProps = {
   React.HTMLAttributes<HTMLIonButtonElement> &
   React.HTMLAttributes<HTMLIonIconElement>;
 
+const exportServiceModule = import('../services/export.service');
+
 const ExportItemsButton = ({
   id,
   type,
@@ -33,26 +37,21 @@ const ExportItemsButton = ({
 }: ExportItemsButtonProps) => {
   const { t, i18n } = useLingui();
   const [alert] = useIonAlert();
-
-  const notebookId =
-    id !== 'space' ? notebooksService.getNearestNotebookId(id) : undefined;
-
-  const getFileMime =
-    type !== CollectionItemType.folder ? 'text/markdown' : 'application/zip';
+  const getFileMime = isDocument(type) ? 'text/markdown' : 'application/zip';
 
   const getFileTitle = useCallback(() => {
     if (id === 'space') {
       return `${i18n._(APPMSG.defaultExportSpaceFilename)}.zip`;
     }
-    if (id === notebookId) {
-      return `${collectionService.getItemTitle(notebookId)}.zip`;
-    }
     const fileTitle = collectionService.getItemTitle(id);
-    if (type === CollectionItemType.folder) {
+    if (isFolder(type)) {
+      return `${fileTitle}.zip`;
+    }
+    if (isParent(type)) {
       return `${fileTitle}.zip`;
     }
     return `${fileTitle}.md`;
-  }, [i18n, id, notebookId, type]);
+  }, [i18n, id, type]);
 
   const getFileContent: () => Promise<
     string | Uint8Array<ArrayBufferLike>
@@ -60,16 +59,12 @@ const ExportItemsButton = ({
     const opts: ZipExportOptions = {
       includeMetadata: deviceSettings.get('exportIncludeMetadata')
     };
-    const exportService = (await import('../services/export.service')).default;
+    const exportService = (await exportServiceModule).default;
     if (id === 'space') {
       return exportService.toZip(exportService.getSpaceContent(opts));
     }
-    if (type !== CollectionItemType.folder) {
-      const docResp = exportService.getSingleDocumentContent(id);
-      if (typeof docResp === 'string') {
-        return docResp;
-      }
-      return exportService.toZip(docResp);
+    if (isDocument(type)) {
+      return exportService.getSingleDocumentContent(id);
     }
     return exportService.toZip(exportService.getFolderContent(id, opts));
   };

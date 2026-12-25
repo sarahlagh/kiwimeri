@@ -50,6 +50,7 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
       resumeService.setRootLastDocument(documentId);
     } else if (isHomeRoute(route)) {
       resumeService.setRootLastFolder(folderId);
+      resumeService.setRootLastDocument(null);
     }
   }, [route, folderId, documentId]);
 

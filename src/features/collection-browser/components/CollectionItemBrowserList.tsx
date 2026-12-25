@@ -269,20 +269,9 @@ const PrivateCollectionItemBrowserList = ({
   );
 };
 
-export const CollectionItemBrowserList = ({
-  parentId,
-  documentId,
-  onSelected,
-  showRoot
-}: CollectionItemBrowserListProps) => {
-  return (
-    <PrivateCollectionItemBrowserList
-      key={parentId}
-      parentId={parentId}
-      documentId={documentId}
-      showRoot={showRoot}
-      onSelected={onSelected}
-    />
-  );
+export const CollectionItemBrowserList = (
+  props: CollectionItemBrowserListProps
+) => {
+  return <PrivateCollectionItemBrowserList key={props.parentId} {...props} />;
 };
 export default CollectionItemBrowserList;

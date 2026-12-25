@@ -1,10 +1,14 @@
 import { useLayoutContext } from '@/app/context/LayoutContext';
+import { useCurrentFolder } from '@/app/context/RouteContext';
 import { GET_FOLDER_ROUTE } from '@/app/routes';
 import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import notebooksService from '@/domain/collection/notebooks.service';
+import { resumeService } from '@/domain/collection/resume-state.service';
 import { CollectionItemList } from '@/features/collection-browser';
+import type { NotebookActionsToolbarProps } from '@/features/collection-item-actions';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
+import LazyComponent from '@/shared/modals/LazyComponent';
 import {
   IonButton,
   IonButtons,
@@ -13,31 +17,49 @@ import {
   IonToolbar,
   useIonPopover
 } from '@ionic/react';
-import { useState } from 'react';
+import { lazy, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { getUniqueId } from 'tinybase';
+import { Id } from 'tinybase/with-schemas';
+import useNearestNotebookId from '../hooks/useNearestNotebookId';
 import fetchNotebooksQuery, {
   NotebookResult
 } from '../queries/fetchNotebooksQuery';
-import NotebookActionsToolbar from './NotebookActionsToolbar';
+
+const NotebookActionsToolbar = lazy(() =>
+  import('@/features/collection-item-actions').then(m => ({
+    default: m.NotebookActionsToolbar
+  }))
+);
+
+const NotebookActionsToolbarWrapped = (props: NotebookActionsToolbarProps) => (
+  <LazyComponent>
+    <NotebookActionsToolbar {...props} />
+  </LazyComponent>
+);
 
 const NotebooksBrowserList = () => {
-  const navigate = useNavigate();
   useLoadQuery(fetchNotebooksQuery, {
     parentId: ROOT_COLLECTION
   });
+  const navigate = useNavigate();
+  const folderId = useCurrentFolder() || resumeService.getRootLastFolder();
+  const nearestNotebookId = useNearestNotebookId(folderId);
+
   const { closeMenu } = useLayoutContext();
   const notebooks = useQueryResults(fetchNotebooksQuery, 'order', false);
 
   const [renamingItemId, setRenamingItemId] = useState<string | undefined>(
     undefined
   );
-  const [selectedItem, setSelectedItem] = useState<NotebookResult | null>(null);
+  const [activeItemId, setActiveItemId] = useState<Id>(nearestNotebookId);
+  const [selectedItem, setSelectedItem] = useState<NotebookResult | null>();
 
   const [presentActions, dismissActions] = useIonPopover(
-    NotebookActionsToolbar,
+    NotebookActionsToolbarWrapped,
     {
       id: selectedItem?.id || '',
+      canDelete: notebooks.length > 1,
       onClose: (role?: string, data?: unknown) => dismissActions(data, role)
     }
   );
@@ -48,20 +70,19 @@ const NotebooksBrowserList = () => {
         items={notebooks}
         reorderEnabled={true}
         actionsIcon={APPICONS.itemActions}
-        selected={selectedItem?.id}
+        selected={activeItemId}
         onSelectedItem={item => {
           setSelectedItem(item as NotebookResult);
+          setActiveItemId(item.id);
           setRenamingItemId(undefined);
           // get the last selected folder in it?
           navigate(GET_FOLDER_ROUTE(item.id));
           closeMenu();
         }}
-        //   itemRenaming={itemRenaming}
-        //   onRenamingDone={() => {
-        //     setItemRenaming(undefined);
-        //   }}
-        //   actionVisible={item => item.id !== current}
-        //   actionsIcon={APPICONS.deleteAction}
+        itemRenaming={renamingItemId}
+        onRenamingDone={() => {
+          setRenamingItemId(undefined);
+        }}
         onClickActions={(event, item) => {
           setSelectedItem(item as NotebookResult);
           setRenamingItemId(undefined);
@@ -71,14 +92,8 @@ const NotebooksBrowserList = () => {
             onDidDismiss(e) {
               const { role, data } = e.detail;
               if (role === 'rename') {
-                setRenamingItemId(e.detail.data);
+                setRenamingItemId(data);
               }
-              //   if (role === 'delete') {
-              //     navigate(data!);
-              //   }
-              //   if (role === 'group') {
-              //     navigate(data!);
-              //   }
               setSelectedItem(null);
             }
           });

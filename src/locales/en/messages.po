@@ -131,7 +131,7 @@ msgstr "cancel"
 
 #: src/features/collection-history-ui/components/ManageHistoryModal.tsx:156
 #: src/features/document-editor/tags/ChooseTagsModal.tsx:145
-#: src/features/import-export/buttons/ExportItemsButton.tsx:99
+#: src/features/import-export/buttons/ExportItemsButton.tsx:94
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:57
 #: src/features/import-export/modals/ConfirmFileImportModal.tsx:75
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:338
@@ -201,7 +201,7 @@ msgstr "Configure where to synchronize your collection"
 #: src/features/collection-history-ui/components/ManageHistoryModal.tsx:160
 #: src/features/collection-notebooks-ui/components/ManageNotebooksModal.tsx:105
 #: src/features/document-editor/tags/ChooseTagsModal.tsx:152
-#: src/features/import-export/buttons/ExportItemsButton.tsx:106
+#: src/features/import-export/buttons/ExportItemsButton.tsx:101
 #: src/features/import-export/buttons/RestoreCollectionButton.tsx:64
 #: src/features/import-export/modals/ConfirmFileImportModal.tsx:78
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:344
@@ -378,7 +378,7 @@ msgstr "expand menu"
 msgid "Export"
 msgstr "Export"
 
-#: src/features/import-export/buttons/ExportItemsButton.tsx:84
+#: src/features/import-export/buttons/ExportItemsButton.tsx:79
 msgid "Export Options"
 msgstr "Export Options"
 
@@ -446,7 +446,7 @@ msgstr "Import file in folder {folderName}"
 msgid "In descending order"
 msgstr "In descending order"
 
-#: src/features/import-export/buttons/ExportItemsButton.tsx:87
+#: src/features/import-export/buttons/ExportItemsButton.tsx:82
 msgid "Include metadata in zip"
 msgstr "Include metadata in zip"
 

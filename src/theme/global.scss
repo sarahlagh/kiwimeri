@@ -114,6 +114,9 @@ ion-modal.auto-height {
   --height: auto;
 }
 
+ion-popover {
+  --width: fit-content;
+}
 ion-popover.larger-width {
   --width: 70%;
 }

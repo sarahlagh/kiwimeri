@@ -1,0 +1,24 @@
+{
+  "Single Cell Tinybase React Hook": {
+    "prefix": "chk",
+    "body": [
+      "import { SID, SpaceTables } from '@/core/db/store-constants';",
+      "import { useSpaceCell } from '@/core/db/ui-hooks';",
+      "import { Id } from 'tinybase/with-schemas';",
+      " ",
+      "const table = SpaceTables.TABLE as const;",
+      " ",
+      "function ${TM_FILENAME_BASE}(rowId: Id) {",
+      "  return useSpaceCell<typeof table, 'CELL'>(",
+      "   table,",
+      "   rowId,",
+      "   'CELL',",
+      "   SID.space",
+      "  );",
+      "}",
+      " ",
+      "export default ${TM_FILENAME_BASE};"
+    ],
+    "description": "Single Cell Tinybase React Hook"
+  }
+}
