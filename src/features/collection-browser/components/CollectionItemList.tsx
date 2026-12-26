@@ -66,6 +66,7 @@ export type CollectionItemListProps = {
   items: BrowsableItemResult[];
   searchText?: string | null;
   reorderEnabled?: boolean;
+  dropInParentEnabled?: boolean;
   header?: ReactNode;
   footer?: ReactNode;
 } & Omit<CollectionItemListSingleItemProps, 'item' | 'confirm'>;
@@ -218,6 +219,7 @@ const CollectionItemList = ({
   onRenamingDone,
   selected,
   reorderEnabled = false,
+  dropInParentEnabled = true,
   header,
   footer,
   searchText
@@ -294,20 +296,28 @@ const CollectionItemList = ({
             (item as BrowsableItemResult).type === CollectionItemType.folder ||
             (item as BrowsableItemResult).type === CollectionItemType.notebook
           }
-          onContainerOver={id => {
-            setOverId(id as string);
-          }}
-          onContainerDrop={(rowId, parentId) => {
-            const callback: ConfirmCallback = ok => {
-              if (ok) {
-                collectionService.setItemParent(
-                  rowId as string,
-                  parentId as string
-                );
-              }
-            };
-            setToConfirm({ id: parentId as string, callback });
-          }}
+          onContainerOver={
+            dropInParentEnabled
+              ? id => {
+                  setOverId(id as string);
+                }
+              : undefined
+          }
+          onContainerDrop={
+            dropInParentEnabled
+              ? (rowId, parentId) => {
+                  const callback: ConfirmCallback = ok => {
+                    if (ok) {
+                      collectionService.setItemParent(
+                        rowId as string,
+                        parentId as string
+                      );
+                    }
+                  };
+                  setToConfirm({ id: parentId as string, callback });
+                }
+              : undefined
+          }
         >
           {finalItems.map(item => {
             return (

@@ -130,6 +130,7 @@ const NotebooksBrowserList = () => {
       <CollectionItemList
         items={notebooks}
         reorderEnabled={sort.by === 'order'}
+        dropInParentEnabled={false}
         actionsIcon={APPICONS.itemActions}
         searchText={searchText}
         selected={activeItemId}

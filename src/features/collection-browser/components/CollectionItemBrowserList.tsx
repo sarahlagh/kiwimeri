@@ -217,6 +217,7 @@ const PrivateCollectionItemBrowserList = ({
       }
       searchText={searchText}
       reorderEnabled={sort.by === 'order'}
+      dropInParentEnabled={true}
       items={items}
       selected={openedDocument}
       getUrl={item =>
