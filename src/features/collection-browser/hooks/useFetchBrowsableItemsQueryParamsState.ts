@@ -19,13 +19,13 @@ export default function useFetchBrowsableItemsQueryParamsState<
   restrictTypes?: CollectionItemTypeValues[]
 ): [string, (p: string) => void] {
   const [params, setParams] = useGenericQueryParamsState(query);
-  const setParent = (parent: string) => {
+  const setParentId = (parentId: string) => {
     setParams({
-      parentId: parent,
+      parentId,
       recursive: false,
       restrictTypes
     });
   };
 
-  return [params.parentId, setParent];
+  return [params.parentId, setParentId];
 }

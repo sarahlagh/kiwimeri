@@ -1,6 +1,9 @@
 import { useLayoutContext } from '@/app/context/LayoutContext';
-import { useCurrentFolder } from '@/app/context/RouteContext';
-import { GET_FOLDER_ROUTE } from '@/app/routes';
+import {
+  useCurrentDocument,
+  useCurrentFolder
+} from '@/app/context/RouteContext';
+import { GET_FOLDER_ROUTE, GET_ITEM_ROUTE } from '@/app/routes';
 import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { CollectionItemType } from '@/domain/collection/collection';
@@ -10,6 +13,7 @@ import { CollectionItemList } from '@/features/collection-browser';
 import type { NotebookActionsToolbarProps } from '@/features/collection-item-actions';
 import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
 import IconButton from '@/shared/buttons/IconButton';
+import useItemParentId from '@/shared/hooks/useItemParent';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import useSpaceDefaultSettings from '@/shared/hooks/useSpaceDefaultSettings';
 import LazyComponent from '@/shared/modals/LazyComponent';
@@ -44,14 +48,21 @@ const NotebookActionsToolbarWrapped = (props: NotebookActionsToolbarProps) => (
 );
 
 const FooterToolbar = ({
+  parentId,
   searchText,
-  setSearchText
+  setSearchText,
+  showGoToParent
 }: {
+  parentId: string;
+  showGoToParent: boolean;
   searchText?: string | null;
   setSearchText: (searchText: string) => void;
 }) => {
   const { t } = useLingui();
+  const navigate = useNavigate();
   const [openFilters, setOpenFilters] = useState(false);
+  const documentId = useCurrentDocument();
+  const documentParentId = useItemParentId(documentId);
 
   // SortFilter belongs to browser and sets sort on parent
   // here we want to set sort not on ROOT_COLLECTION but space settings
@@ -65,6 +76,18 @@ const FooterToolbar = ({
       <IonItem lines="none">
         <IonToolbar>
           <IonButtons slot="start">
+            {showGoToParent && (
+              <IconButton
+                icon={APPICONS.goToCurrentFolder}
+                aria-label={t`go to current folder`}
+                disabled={parentId === documentParentId || !documentId}
+                onClick={() => {
+                  if (documentParentId) {
+                    navigate(GET_ITEM_ROUTE(documentParentId, documentId));
+                  }
+                }}
+              />
+            )}
             <IconButton
               icon={APPICONS.sortFilter}
               aria-label={t`show search sort filters`}
@@ -79,7 +102,7 @@ const FooterToolbar = ({
             />
             <ImportItemsButton parent={ROOT_COLLECTION} createNotebook={true} />
             <IconButton
-              icon={APPICONS.addGeneric}
+              icon={APPICONS.addFolder}
               aria-label={t`create new notebook`}
               onClick={() => {
                 const uuid = getUniqueId();
@@ -93,7 +116,13 @@ const FooterToolbar = ({
   );
 };
 
-const NotebooksBrowserList = () => {
+const NotebooksBrowserList = ({
+  showGoToParent = false,
+  onSelected
+}: {
+  showGoToParent?: boolean;
+  onSelected?: (itemId: Id) => void;
+}) => {
   useLoadQuery(fetchNotebooksQuery, {
     parentId: ROOT_COLLECTION
   });
@@ -139,7 +168,12 @@ const NotebooksBrowserList = () => {
           setActiveItemId(item.id);
           setRenamingItemId(undefined);
           // get the last selected folder in it?
-          navigate(GET_FOLDER_ROUTE(item.id));
+          if (onSelected) {
+            onSelected(item.id);
+          } else {
+            // default behavior
+            navigate(GET_FOLDER_ROUTE(item.id));
+          }
           closeMenu();
         }}
         itemRenaming={renamingItemId}
@@ -164,7 +198,11 @@ const NotebooksBrowserList = () => {
       />
       <IonFooter>
         <IonToolbar>
-          <FooterToolbar setSearchText={setSearchText} />
+          <FooterToolbar
+            parentId={folderId}
+            showGoToParent={showGoToParent}
+            setSearchText={setSearchText}
+          />
         </IonToolbar>
       </IonFooter>
     </>

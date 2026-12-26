@@ -1,16 +1,19 @@
 import { SID, SpaceTables } from '@/core/db/store-constants';
 import { useSpaceCell } from '@/core/db/ui-hooks';
+import { isRoot } from '@/domain/collection/collection';
 import { Id } from 'tinybase/with-schemas';
 
 const table = SpaceTables.ProjectedState as const;
 
 function useNotebookId(rowId: Id): string {
-  return useSpaceCell<typeof table, 'fullPath'>(
+  const fullPath = useSpaceCell<typeof table, 'fullPath'>(
     table,
     rowId,
     'fullPath',
     SID.space
-  )![0] as string;
+  );
+  if (isRoot(rowId)) return rowId;
+  return fullPath![0] as string;
 }
 
 export default useNotebookId;

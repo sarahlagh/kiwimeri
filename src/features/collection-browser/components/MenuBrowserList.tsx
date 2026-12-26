@@ -4,10 +4,12 @@ import {
   useCurrentFolder
 } from '@/app/context/RouteContext';
 import { GET_DOCUMENT_ROUTE, GET_ITEM_ROUTE } from '@/app/routes';
-import { isDocument } from '@/domain/collection/collection';
+import { isDocument, isRoot } from '@/domain/collection/collection';
 import { resumeService } from '@/domain/collection/resume-state.service';
+import { NotebooksBrowserList } from '@/features/collection-notebooks-ui';
 import { useNavigate } from 'react-router';
 import CollectionItemBrowserList from './CollectionItemBrowserList';
+import ListWithBrowserBreadcrumb from './ListWithBrowserBreadcrumb';
 
 const MenuBrowserList = () => {
   const navigate = useNavigate();
@@ -17,20 +19,37 @@ const MenuBrowserList = () => {
 
   const { closeMenu } = useLayoutContext();
 
+  // TODO breadcrumb reset when root :/
+
   return (
-    <CollectionItemBrowserList
+    <ListWithBrowserBreadcrumb
       parentId={parentId}
       documentId={documentId}
       showRoot={true}
-      onSelected={item => {
-        if (isDocument(item)) {
-          navigate(GET_DOCUMENT_ROUTE(parentId, item.id));
-          closeMenu();
-        } else {
-          navigate(GET_ITEM_ROUTE(item.id, documentId));
-        }
-      }}
-    />
+    >
+      {!isRoot(parentId) && (
+        <CollectionItemBrowserList
+          parentId={parentId}
+          documentId={documentId}
+          onSelected={item => {
+            if (isDocument(item)) {
+              navigate(GET_DOCUMENT_ROUTE(parentId, item.id));
+              closeMenu();
+            } else {
+              navigate(GET_ITEM_ROUTE(item.id, documentId));
+            }
+          }}
+        />
+      )}
+      {isRoot(parentId) && (
+        <NotebooksBrowserList
+          showGoToParent={true}
+          onSelected={itemId => {
+            navigate(GET_ITEM_ROUTE(itemId, documentId));
+          }}
+        />
+      )}
+    </ListWithBrowserBreadcrumb>
   );
 };
 

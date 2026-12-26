@@ -1,6 +1,9 @@
 import { useCurrentFolder, useRouteContext } from '@/app/context/RouteContext';
 import { APPICONS } from '@/constants';
-import { CollectionItemBrowserList } from '@/features/collection-browser';
+import {
+  CollectionItemBrowserList,
+  ListWithBrowserBreadcrumb
+} from '@/features/collection-browser';
 import { DocumentEditorHandle } from '@/features/document-editor';
 import useItemTitle from '@/shared/hooks/useItemTitle';
 import { onTitleChangeFn } from '@/shared/misc/onTitleChangeFn';
@@ -21,17 +24,23 @@ const CollectionPage = () => {
   const editorRef = useRef<DocumentEditorHandle | null>(null);
   const routeCtx = useRouteContext();
   const folderId = useCurrentFolder()!;
-  const docId = routeCtx.document || folderId;
+  const titleItemId = routeCtx.document || folderId;
 
   const [showDocumentActions, setShowDocumentActions] = useState(false);
 
-  const title = useItemTitle(docId);
-  const onTitleChange = onTitleChangeFn(docId);
+  const title = useItemTitle(titleItemId);
+  const onTitleChange = onTitleChangeFn(titleItemId);
 
   if (!routeCtx.document) {
     return (
       <_PageTemplate title={title}>
-        <CollectionItemBrowserList parentId={folderId} />
+        <ListWithBrowserBreadcrumb
+          parentId={folderId}
+          documentId={routeCtx.document}
+          showRoot={false}
+        >
+          <CollectionItemBrowserList parentId={folderId} />
+        </ListWithBrowserBreadcrumb>
       </_PageTemplate>
     );
   }
@@ -54,7 +63,7 @@ const CollectionPage = () => {
       <LazyComponent>
         <DocumentEditor
           ref={editorRef}
-          docId={docId}
+          docId={titleItemId}
           showActions={showDocumentActions}
           setShowActions={setShowDocumentActions}
         />

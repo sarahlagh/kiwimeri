@@ -12,8 +12,6 @@ import {
   IonButton,
   IonButtons,
   IonContent,
-  IonFooter,
-  IonHeader,
   IonIcon,
   IonInput,
   IonItem,
@@ -21,7 +19,7 @@ import {
 } from '@ionic/react';
 import { IonicReactProps } from '@ionic/react/dist/types/components/IonicReactProps';
 import { Trans } from '@lingui/react/macro';
-import { Fragment, ReactNode, useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { BrowsableItemResult } from '../browsable-item';
 import useItemsConflictMixIn from '../hooks/useItemsConflictMixIn';
@@ -67,8 +65,6 @@ export type CollectionItemListProps = {
   searchText?: string | null;
   reorderEnabled?: boolean;
   dropInParentEnabled?: boolean;
-  header?: ReactNode;
-  footer?: ReactNode;
 } & Omit<CollectionItemListSingleItemProps, 'item' | 'confirm'>;
 
 const AreYouSure = ({ onClick }: { onClick: (ok: boolean) => void }) => {
@@ -220,8 +216,6 @@ const CollectionItemList = ({
   selected,
   reorderEnabled = false,
   dropInParentEnabled = true,
-  header,
-  footer,
   searchText
 }: CollectionItemListProps) => {
   const [isDragging, setIsDragging] = useState(false);
@@ -273,7 +267,6 @@ const CollectionItemList = ({
 
   return (
     <>
-      {header && <IonHeader className="subheader">{header}</IonHeader>}
       <IonContent role="main">
         <SortableList
           items={finalItems}
@@ -359,7 +352,6 @@ const CollectionItemList = ({
           })}
         </SortableList>
       </IonContent>
-      {footer && <IonFooter>{footer}</IonFooter>}
     </>
   );
 };

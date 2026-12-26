@@ -15,7 +15,7 @@ type CollectionItemBreadcrumbProps = {
   minBreadcrumb?: number;
   showRoot?: boolean;
 } & {
-  readonly children?: ReactNode;
+  readonly left?: ReactNode;
 };
 
 const CollectionItemBreadcrumb = ({
@@ -23,7 +23,7 @@ const CollectionItemBreadcrumb = ({
   onClick,
   minBreadcrumb = 2,
   showRoot = false,
-  children
+  left
 }: CollectionItemBreadcrumbProps) => {
   // TODO if rename folder, component not rerendered
   const [maxBreadcrumbs, setMaxBreadcrumbs] = useState<number | undefined>(3);
@@ -86,7 +86,7 @@ const CollectionItemBreadcrumb = ({
           </IonButton>
         </IonBreadcrumb>
       ))}
-      <IonButtons style={{ marginLeft: 'auto' }}>{children}</IonButtons>
+      <IonButtons style={{ marginLeft: 'auto' }}>{left}</IonButtons>
     </IonBreadcrumbs>
   );
 };

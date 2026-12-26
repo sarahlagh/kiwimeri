@@ -13,6 +13,7 @@ import {
 import {
   IonButton,
   IonButtons,
+  IonFooter,
   IonHeader,
   IonIcon,
   IonTitle,
@@ -20,6 +21,7 @@ import {
 } from '@ionic/react';
 import { Trans } from '@lingui/react/macro';
 import React, { useState } from 'react';
+
 const Toolbar = ({
   selected,
   folderId,
@@ -100,7 +102,7 @@ const ChooseFolderModal = ({
     currentParent,
     restrictTypes
   );
-  const [parent, setParent] = useFetchBrowsableItemsQueryParamsState(
+  const [parentId, setParentId] = useFetchBrowsableItemsQueryParamsState(
     query,
     restrictTypes
   );
@@ -122,17 +124,17 @@ const ChooseFolderModal = ({
           </IonButtons>
         </IonToolbar>
       </IonHeader>
+      <IonHeader className="browser-breadcrumb">
+        <CollectionItemBreadcrumb
+          folderId={parentId}
+          onClick={itemId => {
+            setParentId(itemId);
+            setSelected(null);
+            setItemRenaming(undefined);
+          }}
+        />
+      </IonHeader>
       <CollectionItemList
-        header={
-          <CollectionItemBreadcrumb
-            folderId={parent}
-            onClick={itemId => {
-              setParent(itemId);
-              setSelected(null);
-              setItemRenaming(undefined);
-            }}
-          />
-        }
         items={finalItems}
         selected={selected?.id}
         itemProps={item =>
@@ -152,7 +154,7 @@ const ChooseFolderModal = ({
         }}
         onClickActions={(e, item) => {
           // this is the 'go into' click
-          setParent(item.id);
+          setParentId(item.id);
           setSelected(null);
           setItemRenaming(undefined);
         }}
@@ -160,26 +162,26 @@ const ChooseFolderModal = ({
           setItemRenaming(undefined);
         }}
         actionsIcon={APPICONS.goIntoAction}
-        footer={
-          <Toolbar
-            selected={selected?.id}
-            folderId={parent}
-            onClick={(role, newFolderId) => {
-              if (role === 'gotonotebooks') {
-                setParent(newFolderId);
-                setSelected(null);
-                setItemRenaming(undefined);
-              }
-              if (role === 'rename') {
-                setItemRenaming(itemRenaming ? undefined : newFolderId);
-              }
-              if (role === 'choose') {
-                onClose(newFolderId, newFolderId);
-              }
-            }}
-          />
-        }
       />
+      <IonFooter>
+        <Toolbar
+          selected={selected?.id}
+          folderId={parentId}
+          onClick={(role, newFolderId) => {
+            if (role === 'gotonotebooks') {
+              setParentId(newFolderId);
+              setSelected(null);
+              setItemRenaming(undefined);
+            }
+            if (role === 'rename') {
+              setItemRenaming(itemRenaming ? undefined : newFolderId);
+            }
+            if (role === 'choose') {
+              onClose(newFolderId, newFolderId);
+            }
+          }}
+        />
+      </IonFooter>
     </>
   );
 };

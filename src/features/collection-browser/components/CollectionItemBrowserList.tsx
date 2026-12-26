@@ -1,9 +1,9 @@
 import {
   IonButton,
   IonButtons,
+  IonFooter,
   IonIcon,
   IonItem,
-  IonLabel,
   IonToolbar,
   useIonPopover
 } from '@ionic/react';
@@ -18,8 +18,6 @@ import { useSearchQuery } from '@/app/context/RouteContext';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import type { ActionsFromBrowserToolbarProps } from '@/features/collection-item-actions';
 import { useHasLocalConflicts } from '@/features/synchronization-ui';
-import { defineI18nMap } from '@/shared/misc/i18n-utils';
-import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
 import { Dispatch, lazy, SetStateAction, Suspense, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -30,7 +28,6 @@ import useCollectionItemBrowserListResults, {
   BrowserQueryMode
 } from '../hooks/useCollectionItemBrowserListResults';
 import useFolderEffectiveSort from '../hooks/useFolderEffectiveSort';
-import CollectionItemBreadcrumb from './CollectionItemBreadcrumb';
 import CollectionItemList, {
   CollectionItemListProps
 } from './CollectionItemList';
@@ -143,26 +140,17 @@ const CollectionItemBrowserListToolbar = ({
   );
 };
 
-const modeLabels = defineI18nMap<BrowserQueryMode>([
-  ['lastActivityAt', msg`Last updated documents`],
-  ['lastOpenedAt', msg`Last consulted documents`],
-  ['conflicts', msg`Conflicts`]
-]);
-
 type CollectionItemBrowserListProps = {
   parentId: string;
   documentId?: string;
-  showRoot?: boolean;
   onSelected?: CollectionItemListProps['onSelectedItem'];
 };
 const PrivateCollectionItemBrowserList = ({
   parentId: folderId,
   documentId: openedDocument,
-  showRoot = false,
   onSelected
 }: CollectionItemBrowserListProps) => {
   const navigate = useNavigate();
-  const { i18n } = useLingui();
   const hasConflicts = useHasLocalConflicts();
 
   const sort = useFolderEffectiveSort(folderId);
@@ -196,63 +184,47 @@ const PrivateCollectionItemBrowserList = ({
     searchText && searchText.length > 0 ? searchText : queryFromDocument;
 
   return (
-    <CollectionItemList
-      header={
-        <>
-          {currentMode === 'browser' ? (
-            <CollectionItemBreadcrumb
-              minBreadcrumb={showRoot ? 1 : 2}
-              showRoot={showRoot}
-              folderId={folderId}
-              onClick={item => {
-                navigate(GET_ITEM_ROUTE(item, openedDocument, query));
-              }}
-            />
-          ) : (
-            <IonLabel style={{ lineHeight: '36px', marginLeft: '18px' }}>
-              <i>{modeLabels.get(i18n, currentMode)}</i>
-            </IonLabel>
-          )}
-        </>
-      }
-      searchText={searchText}
-      reorderEnabled={sort.by === 'order'}
-      dropInParentEnabled={true}
-      items={items}
-      selected={openedDocument}
-      getUrl={item =>
-        item.type === CollectionItemType.document
-          ? GET_ITEM_ROUTE(item.parentId, item.id, query)
-          : GET_ITEM_ROUTE(item.id, openedDocument, query)
-      }
-      onSelectedItem={onSelected}
-      actionsIcon={APPICONS.itemActions}
-      itemRenaming={renamingItemId}
-      onClickActions={(event, item) => {
-        setSelectedItem(item);
-        setRenamingItemId(undefined);
-        presentActions({
-          event,
-          alignment: 'end',
-          onDidDismiss(e) {
-            const { role, data } = e.detail;
-            if (role === 'rename') {
-              setRenamingItemId(e.detail.data);
+    <>
+      <CollectionItemList
+        searchText={searchText}
+        reorderEnabled={sort.by === 'order'}
+        dropInParentEnabled={true}
+        items={items}
+        selected={openedDocument}
+        getUrl={item =>
+          item.type === CollectionItemType.document
+            ? GET_ITEM_ROUTE(item.parentId, item.id, query)
+            : GET_ITEM_ROUTE(item.id, openedDocument, query)
+        }
+        onSelectedItem={onSelected}
+        actionsIcon={APPICONS.itemActions}
+        itemRenaming={renamingItemId}
+        onClickActions={(event, item) => {
+          setSelectedItem(item);
+          setRenamingItemId(undefined);
+          presentActions({
+            event,
+            alignment: 'end',
+            onDidDismiss(e) {
+              const { role, data } = e.detail;
+              if (role === 'rename') {
+                setRenamingItemId(e.detail.data);
+              }
+              if (role === 'delete') {
+                navigate(data!);
+              }
+              if (role === 'group') {
+                navigate(data!);
+              }
+              setSelectedItem(null);
             }
-            if (role === 'delete') {
-              navigate(data!);
-            }
-            if (role === 'group') {
-              navigate(data!);
-            }
-            setSelectedItem(null);
-          }
-        });
-      }}
-      onRenamingDone={() => {
-        setRenamingItemId(undefined);
-      }}
-      footer={
+          });
+        }}
+        onRenamingDone={() => {
+          setRenamingItemId(undefined);
+        }}
+      />
+      <IonFooter>
         <CollectionItemBrowserListToolbar
           folderId={folderId}
           openedDocument={openedDocument}
@@ -265,8 +237,8 @@ const PrivateCollectionItemBrowserList = ({
             resumeService.setRootBrowserMode(idx);
           }}
         />
-      }
-    />
+      </IonFooter>
+    </>
   );
 };
 

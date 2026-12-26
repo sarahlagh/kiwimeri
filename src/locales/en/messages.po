@@ -63,11 +63,11 @@ msgstr "add a note"
 msgid "Add config"
 msgstr "Add config"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:132
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:129
 msgid "Add document"
 msgstr "Add document"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:124
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:121
 msgid "Add folder"
 msgstr "Add folder"
 
@@ -115,7 +115,7 @@ msgstr "Apply dark theme"
 msgid "Archive is empty"
 msgstr "Archive is empty"
 
-#: src/features/collection-browser/components/CollectionItemList.tsx:77
+#: src/features/collection-browser/components/CollectionItemList.tsx:73
 #: src/features/collection-history-ui/components/ManageHistoryModal.tsx:153
 #: src/shared/modals/AreYouSureAlert.tsx:27
 msgid "Are you sure?"
@@ -156,7 +156,7 @@ msgstr "Character Count (Max)"
 msgid "characters"
 msgstr "characters"
 
-#: src/features/collection-item-actions/modals/ChooseFolderModal.tsx:71
+#: src/features/collection-item-actions/modals/ChooseFolderModal.tsx:73
 msgid "Choose"
 msgstr "Choose"
 
@@ -164,7 +164,7 @@ msgstr "Choose"
 msgid "Choose a length for your writing session. Once you start, you must keep writing or all progress will be lost. You will have the option to save your work in a new document once you finish. This feature is inspired by Squibler's Most Dangerous Writing App (https://www.squibler.io/dangerous-writing-prompt-app)."
 msgstr "Choose a length for your writing session. Once you start, you must keep writing or all progress will be lost. You will have the option to save your work in a new document once you finish. This feature is inspired by Squibler's Most Dangerous Writing App (https://www.squibler.io/dangerous-writing-prompt-app)."
 
-#: src/features/collection-item-actions/modals/ChooseFolderModal.tsx:115
+#: src/features/collection-item-actions/modals/ChooseFolderModal.tsx:117
 msgid "Choose a new folder"
 msgstr "Choose a new folder"
 
@@ -209,7 +209,7 @@ msgid "Confirm"
 msgstr "Confirm"
 
 #: src/constants.ts:156
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:149
+#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:24
 msgid "Conflicts"
 msgstr "Conflicts"
 
@@ -225,7 +225,7 @@ msgstr "Create a new profile"
 msgid "create a note"
 msgstr "create a note"
 
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:83
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:106
 msgid "create new notebook"
 msgstr "create new notebook"
 
@@ -397,7 +397,8 @@ msgstr "File not supported"
 msgid "Format {formatType}"
 msgstr "Format {formatType}"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:87
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:84
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:82
 msgid "go to current folder"
 msgstr "go to current folder"
 
@@ -493,7 +494,7 @@ msgstr "Kiwimeri format (content only)"
 msgid "Kiwimeri format (with history & stats)"
 msgstr "Kiwimeri format (with history & stats)"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:148
+#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:23
 msgid "Last consulted documents"
 msgstr "Last consulted documents"
 
@@ -502,7 +503,7 @@ msgstr "Last consulted documents"
 msgid "Last Updated"
 msgstr "Last Updated"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:147
+#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:22
 msgid "Last updated documents"
 msgstr "Last updated documents"
 
@@ -636,7 +637,7 @@ msgstr "New notebook name: "
 msgid "New tag"
 msgstr "New tag"
 
-#: src/features/collection-browser/components/CollectionItemList.tsx:88
+#: src/features/collection-browser/components/CollectionItemList.tsx:84
 msgid "no"
 msgstr "no"
 
@@ -838,7 +839,7 @@ msgstr "Session Mode"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/app/pages/CollectionPage.tsx:45
+#: src/app/pages/CollectionPage.tsx:54
 #: src/app/pages/DocumentVersionPage.tsx:43
 msgid "show actions"
 msgstr "show actions"
@@ -852,8 +853,8 @@ msgstr "Show details"
 msgid "Show Filters"
 msgstr "Show Filters"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:100
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:70
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:97
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:93
 msgid "show search sort filters"
 msgstr "show search sort filters"
 
@@ -991,7 +992,7 @@ msgstr "Toggle"
 msgid "Toggle actions"
 msgstr "Toggle actions"
 
-#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:108
+#: src/features/collection-browser/components/CollectionItemBrowserList.tsx:105
 msgid "toggle browser mode"
 msgstr "toggle browser mode"
 
@@ -1066,7 +1067,7 @@ msgstr "words"
 msgid "Would you like to merge the content of your archive with your existing collection? If yes, folders will be merged, and documents will be overwritten. If no, new items will be created."
 msgstr "Would you like to merge the content of your archive with your existing collection? If yes, folders will be merged, and documents will be overwritten. If no, new items will be created."
 
-#: src/features/collection-browser/components/CollectionItemList.tsx:85
+#: src/features/collection-browser/components/CollectionItemList.tsx:81
 msgid "yes"
 msgstr "yes"
 

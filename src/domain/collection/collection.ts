@@ -1,7 +1,7 @@
-import { APPICONS } from '@/constants';
+import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import { MetaField, metaSchemaDefault, WithId } from '@/core/db/types';
 import { CollectionItemSettings } from '@/domain/collection/collection-settings';
-import { CellSchema } from 'tinybase/with-schemas';
+import { CellSchema, Id } from 'tinybase/with-schemas';
 import { LastActivityAt } from './derived-item-state';
 import { ContentAddition } from './document-content';
 
@@ -163,6 +163,8 @@ export const isNotebook = (item?: isTypeArg) =>
 
 export const isDocument = (item?: isTypeArg) =>
   isA(CollectionItemType.document, item);
+
+export const isRoot = (itemId: Id) => itemId === ROOT_COLLECTION;
 
 export const APPICONS_PER_TYPE = new Map<CollectionItemTypeValues, string>();
 APPICONS_PER_TYPE.set(CollectionItemType.document, APPICONS.document);
