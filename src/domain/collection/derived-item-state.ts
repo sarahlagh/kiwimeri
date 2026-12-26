@@ -9,12 +9,10 @@ export type LastActivityAt = {
 
 export type ProjectedItemStateRow = LastActivityAt & {
   fullPath: string[];
-  nearestNotebookId: string;
   effectiveSettings: CollectionItemSettings;
 };
 export const projectedItemStateSchema = {
   fullPath: { type: 'array', required: true },
-  nearestNotebookId: { type: 'string', required: true },
   lastActivityAt: { type: 'number', required: true },
   effectiveSettings: { type: 'object', required: true }
 } as const satisfies Record<keyof ProjectedItemStateRow, CellSchema>;

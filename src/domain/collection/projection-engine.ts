@@ -9,13 +9,7 @@ import {
   userPreferenceDefinitions,
   UserPreferenceRow
 } from '../user-preferences/user-preferences';
-import {
-  BaseRow,
-  CollectionItemRow,
-  CollectionItemType,
-  CollectionItemTypeValues,
-  isDocument
-} from './collection';
+import { BaseRow, CollectionItemRow, isDocument } from './collection';
 import {
   CollectionItemSettings,
   EffectiveSettings,
@@ -130,20 +124,20 @@ export class ProjectionEngine {
   }
 
   public $setAncestryPathAndEffectiveSettings(rowId: Id) {
-    const { fullPath, nearestNotebookId, effectiveSettings } =
-      this.computeProjection(rowId, this._nextCollection);
+    const { fullPath, effectiveSettings } = this.computeProjection(
+      rowId,
+      this._nextCollection
+    );
     if (!this._nextProjection[rowId]) this._nextProjection[rowId] = {};
     this._nextProjection[rowId].fullPath = fullPath;
-    this._nextProjection[rowId].nearestNotebookId = nearestNotebookId;
     this._nextProjection[rowId].effectiveSettings = effectiveSettings;
 
     space.setPartialRow(P, rowId, {
       fullPath,
-      nearestNotebookId,
       effectiveSettings
     });
 
-    return { fullPath, nearestNotebookId, effectiveSettings };
+    return { fullPath, effectiveSettings };
   }
 
   public $rebuildDescendants() {
@@ -368,27 +362,18 @@ export class ProjectionEngine {
 
   private computeProjection(rowId: string, nextCollection: CollectionTable) {
     let fullPath: string[] = [];
-    let nearestNotebookId: string | undefined = undefined;
     let parentId = rowId;
     while (parentId !== ROOT_COLLECTION) {
       if (!nextCollection[parentId]) {
         break;
       }
       fullPath = [parentId, ...fullPath];
-      const parentType = nextCollection[parentId]
-        .type as CollectionItemTypeValues;
-      if (parentType === CollectionItemType.notebook && !nearestNotebookId) {
-        nearestNotebookId = parentId;
-      }
       const parentParent =
         (nextCollection[parentId].parentId as string) || ROOT_COLLECTION;
       if (fullPath.includes(parentParent) && parentId !== ROOT_COLLECTION) {
         throw new Error('circular parent reference: ' + rowId);
       }
       parentId = parentParent;
-    }
-    if (!nearestNotebookId) {
-      throw new Error("couln't find nearestNotebookId: " + rowId);
     }
 
     let effectiveSettings: CollectionItemSettings = this.spaceDefaultSettings;
@@ -399,7 +384,7 @@ export class ProjectionEngine {
       }
     });
 
-    return { fullPath, nearestNotebookId, effectiveSettings };
+    return { fullPath, effectiveSettings };
   }
 
   private $getDescendants(rowId: Id) {

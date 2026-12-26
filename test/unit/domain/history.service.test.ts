@@ -572,7 +572,6 @@ describe('collection history service', () => {
       updatedAt: init,
       lastActivityAt: beforeTs,
       fullPath: ['0', fol1],
-      nearestNotebookId: '0',
       effectiveSettings
     });
     expect(projectedStates[docId]).toEqual({
@@ -580,7 +579,6 @@ describe('collection history service', () => {
       updatedAt: beforeTs,
       lastActivityAt: beforeTs,
       fullPath: ['0', fol1, docId],
-      nearestNotebookId: '0',
       effectiveSettings,
       previewText: 'test 2'
     });
@@ -597,7 +595,6 @@ describe('collection history service', () => {
       updatedAt: init,
       lastActivityAt: afterTs,
       fullPath: ['0', fol1],
-      nearestNotebookId: '0',
       effectiveSettings
     });
     expect(projectedStates[docId]).toEqual({
@@ -605,7 +602,6 @@ describe('collection history service', () => {
       updatedAt: afterTs,
       lastActivityAt: afterTs,
       fullPath: ['0', fol1, docId],
-      nearestNotebookId: '0',
       effectiveSettings,
       previewText: 'test 1'
     });

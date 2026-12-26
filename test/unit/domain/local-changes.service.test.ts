@@ -641,7 +641,6 @@ describe('local changes listeners', () => {
             if ('parentId' in fakeRow) {
               space.setRow(SpaceTables.ProjectedState, 'testId1', {
                 fullPath: ['testId1'],
-                nearestNotebookId: '0',
                 lastActivityAt: 0,
                 effectiveSettings: {}
               });

@@ -25,7 +25,7 @@ import { lazy, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { getUniqueId } from 'tinybase';
 import { Id } from 'tinybase/with-schemas';
-import useNearestNotebookId from '../hooks/useNearestNotebookId';
+import useNotebookId from '../hooks/useNotebookId';
 import fetchNotebooksQuery, {
   NotebookResult
 } from '../queries/fetchNotebooksQuery';
@@ -99,7 +99,7 @@ const NotebooksBrowserList = () => {
   });
   const navigate = useNavigate();
   const folderId = useCurrentFolder() || resumeService.getRootLastFolder();
-  const nearestNotebookId = useNearestNotebookId(folderId);
+  const notebookId = useNotebookId(folderId);
 
   const { closeMenu } = useLayoutContext();
   const sort = useSpaceDefaultSettings().sort;
@@ -112,7 +112,7 @@ const NotebooksBrowserList = () => {
   const [renamingItemId, setRenamingItemId] = useState<string | undefined>(
     undefined
   );
-  const [activeItemId, setActiveItemId] = useState<Id>(nearestNotebookId);
+  const [activeItemId, setActiveItemId] = useState<Id>(notebookId);
   const [selectedItem, setSelectedItem] = useState<NotebookResult | null>();
   const [searchText, setSearchText] = useState<string | null>();
 

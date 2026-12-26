@@ -41,7 +41,6 @@ class NotebooksService {
     space.transaction(() => {
       space.setRow(P, id, {
         fullPath: [id],
-        nearestNotebookId: id,
         lastActivityAt: item.updatedAt,
         effectiveSettings: settings
       });
@@ -96,8 +95,8 @@ class NotebooksService {
     );
   }
 
-  public getNearestNotebookId(itemId: Id) {
-    return space.getCell(P, itemId, 'nearestNotebookId');
+  public getNotebookId(itemId: Id): string {
+    return space.getCell(P, itemId, 'fullPath')[0] as string;
   }
 }
 

@@ -55,12 +55,10 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   }, [route, folderId, documentId]);
 
   const state = resumeService.getRootResumeState();
-  const nearestNotebookId = notebooksService.getNearestNotebookId(
-    state.lastFolder
-  );
+  const notebookId = notebooksService.getNotebookId(state.lastFolder);
 
   if (route === INIT_ROUTE) {
-    let target = GET_FOLDER_ROUTE(nearestNotebookId);
+    let target = GET_FOLDER_ROUTE(notebookId);
     if (rememberLastRoute) {
       const document = state.lastDocument;
       const folder = state.lastFolder;
@@ -76,8 +74,8 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   if (isDocumentRoute(route)) {
     // if no folder, or if folder but doesn't exist
     if (!folderId || !collectionService.itemExists(folderId)) {
-      if (collectionService.itemExists(nearestNotebookId)) {
-        return <Navigate to={GET_FOLDER_ROUTE(nearestNotebookId)} replace />;
+      if (collectionService.itemExists(notebookId)) {
+        return <Navigate to={GET_FOLDER_ROUTE(notebookId)} replace />;
       }
       // current notebook doesn't exist, fallback to first
       const newNotebookId =

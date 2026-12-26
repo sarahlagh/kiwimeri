@@ -538,14 +538,10 @@ class CollectionService {
     return allDocs.keys();
   }
 
-  public getBreadcrumb(rowId: string, includeAllNotebooks = false): string[] {
+  public getBreadcrumb(rowId: string): string[] {
     if (rowId === ROOT_COLLECTION) return [];
     const fullPath = space.getCell(P, rowId, 'fullPath') as string[];
     if (!fullPath) return [];
-    if (!includeAllNotebooks) {
-      const nearestNotebookId = space.getCell(P, rowId, 'nearestNotebookId');
-      return fullPath.slice(fullPath.indexOf(nearestNotebookId));
-    }
     return fullPath;
   }
 

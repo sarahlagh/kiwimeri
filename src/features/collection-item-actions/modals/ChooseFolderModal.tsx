@@ -32,7 +32,7 @@ const Toolbar = ({
     newFolderId: string
   ) => void;
 }) => {
-  const notebookId = notebooksService.getNearestNotebookId(folderId);
+  const notebookId = notebooksService.getNotebookId(folderId);
   return (
     <IonToolbar>
       <IonButtons slot="start">

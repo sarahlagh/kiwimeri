@@ -4,13 +4,13 @@ import { Id } from 'tinybase/with-schemas';
 
 const table = SpaceTables.ProjectedState as const;
 
-function useNearestNotebookId(rowId: Id) {
-  return useSpaceCell<typeof table, 'nearestNotebookId'>(
+function useNotebookId(rowId: Id): string {
+  return useSpaceCell<typeof table, 'fullPath'>(
     table,
     rowId,
-    'nearestNotebookId',
+    'fullPath',
     SID.space
-  )!;
+  )![0] as string;
 }
 
-export default useNearestNotebookId;
+export default useNotebookId;

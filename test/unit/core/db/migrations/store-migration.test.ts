@@ -15,6 +15,8 @@ import { storageService } from '@/domain/space-merging/storage.service';
 import { readFile, writeFile } from 'fs/promises';
 import { createStore } from 'tinybase/with-schemas';
 
+const current = '0.6.0';
+
 const spaceMigrationFilename = (v: string) => `${v}.space-content.json`;
 const storeMigrationFilename = (v: string) => `${v}.store-content.json`;
 const spaceArchiveMigrationFilename = (v: string) =>
@@ -59,7 +61,7 @@ async function migrateRawStore(
   const space = rawSpace.setSchema(spaceTablesSchema, spaceValuesSchema);
   postInitMigrationService['enabled'] = true;
   await postInitMigrationService.start(store, space);
-  space.setValue('appVersion', '0.5.0');
+  space.setValue('appVersion', current);
 
   const spaceDocContent = rawSpaceDocContent.setTablesSchema(
     spaceDocContentTablesSchema
@@ -76,11 +78,11 @@ async function migrateRawStore(
   };
 }
 
-describe('0.5.0 migration', () => {
+describe('current migration', () => {
   // eslint-disable-next-line vitest/no-disabled-tests
-  test.skip('regenerate 0.5.0 migration expected file', async () => {
+  test.skip(`regenerate ${current} migration expected file`, async () => {
     const fromVersion = '0.4.0';
-    const toVersion = '0.5.0';
+    const toVersion = current;
     const preMigrationSpaceContent = await getFileContent(
       spaceMigrationFilename(fromVersion)
     );
@@ -108,9 +110,9 @@ describe('0.5.0 migration', () => {
     );
   });
 
-  test('0.4.0 to 0.5.0 migration should be successful', async () => {
+  test(`0.4.0 to ${current} migration should be successful`, async () => {
     const fromVersion = '0.4.0';
-    const toVersion = '0.5.0';
+    const toVersion = '0.6.0';
     const preMigrationSpaceContent = await getFileContent(
       spaceMigrationFilename(fromVersion)
     );
@@ -166,9 +168,9 @@ describe('0.5.0 migration', () => {
     expect(spaceArchiveContent2).toEqual(expectedSpaceArchiveContent);
   });
 
-  test('0.4.3 to 0.5.0 migration should be successful', async () => {
+  test(`0.4.3 to ${current} migration should be successful`, async () => {
     const fromVersion = '0.4.3';
-    const toVersion = '0.5.0';
+    const toVersion = '0.6.0';
     const preMigrationSpaceContent = await getFileContent(
       spaceMigrationFilename(fromVersion)
     );
@@ -184,6 +186,70 @@ describe('0.5.0 migration', () => {
         preMigrationStoreContent,
         preMigrationSpaceArchiveContent,
         null,
+        fromVersion
+      );
+    const expectedSpaceContent = await getFileContent(
+      spaceMigrationFilename(toVersion)
+    );
+    expect(spaceContent).toEqual(expectedSpaceContent);
+
+    const expectedStoreContent = await getFileContent(
+      storeMigrationFilename(toVersion)
+    );
+    delete storeContent[0].migrations;
+    expect(storeContent).toEqual(expectedStoreContent);
+
+    const expectedSpaceArchiveContent = await getFileContent(
+      spaceArchiveMigrationFilename(toVersion)
+    );
+    expect(spaceArchiveContent).toEqual(expectedSpaceArchiveContent);
+
+    const expectedSpaceDocContentContent = await getFileContent(
+      spaceDocContentMigrationFilename(toVersion)
+    );
+    expect(spaceDocContent).toEqual(expectedSpaceDocContentContent);
+
+    // should run a second time
+    const {
+      spaceContent: spaceContent2,
+      storeContent: storeContent2,
+      spaceDocContent: spaceDocContent2,
+      spaceArchiveContent: spaceArchiveContent2
+    } = await migrateRawStore(
+      spaceContent,
+      storeContent,
+      spaceArchiveContent,
+      spaceDocContent,
+      fromVersion
+    );
+    delete storeContent2[0].migrations;
+    expect(spaceContent2).toEqual(expectedSpaceContent);
+    expect(storeContent2).toEqual(expectedStoreContent);
+    expect(spaceDocContent2).toEqual(expectedSpaceDocContentContent);
+    expect(spaceArchiveContent2).toEqual(expectedSpaceArchiveContent);
+  });
+
+  test(`0.5.0 to ${current} migration should be successful`, async () => {
+    const fromVersion = '0.5.0';
+    const toVersion = current;
+    const preMigrationSpaceContent = await getFileContent(
+      spaceMigrationFilename(fromVersion)
+    );
+    const preMigrationStoreContent = await getFileContent(
+      storeMigrationFilename(fromVersion)
+    );
+    const preMigrationSpaceArchiveContent = await getFileContent(
+      spaceArchiveMigrationFilename(fromVersion)
+    );
+    const preMigrationSpaceDocContentContent = await getFileContent(
+      spaceDocContentMigrationFilename(fromVersion)
+    );
+    const { spaceContent, storeContent, spaceDocContent, spaceArchiveContent } =
+      await migrateRawStore(
+        preMigrationSpaceContent,
+        preMigrationStoreContent,
+        preMigrationSpaceArchiveContent,
+        preMigrationSpaceDocContentContent,
         fromVersion
       );
     const expectedSpaceContent = await getFileContent(

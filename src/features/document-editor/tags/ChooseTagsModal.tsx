@@ -56,7 +56,7 @@ const ChooseTagsModal = ({ id, onClose }: ChooseTagsModalProps) => {
   const [inputValue, setInputValue] = useState<string>();
 
   function initializeTags(itemTags: Set<string>) {
-    const notebookId = notebooksService.getNearestNotebookId(id);
+    const notebookId = notebooksService.getNotebookId(id);
     tagsService.reBuildTags(notebookId);
     const allTags = tagsService.getTags();
     return [...allTags].map(tag => ({ tag, checked: itemTags.has(tag) }));

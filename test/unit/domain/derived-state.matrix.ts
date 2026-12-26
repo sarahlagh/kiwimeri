@@ -80,7 +80,6 @@ export function getLocalSpaceDataForDerivedStateMatrix() {
     result[rowId] = {
       ...result[rowId],
       fullPath: projectedState[rowId].fullPath,
-      nearestNotebookId: projectedState[rowId].nearestNotebookId,
       lastActivityAt: projectedState[rowId].lastActivityAt,
       effectiveSettings: projectedState[rowId].effectiveSettings
     };
@@ -182,7 +181,7 @@ export function initData() {
 
 /**
  * derived states:
- * collection's projected state: fullPath, nearestNotebookId, lastActivityAt, effectiveSettings
+ * collection's projected state: fullPath, lastActivityAt, effectiveSettings
  * collection's view: previewText
  * annotation's view: previewText
  * see derived-state.matrix.md
@@ -193,7 +192,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 1),
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0'],
-    nearestNotebookId: '0',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   N1: {
@@ -201,7 +199,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 2),
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0', 'N1'],
-    nearestNotebookId: 'N1',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   N2: {
@@ -209,7 +206,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 3),
     lastActivityAt: ts(bulk, 10),
     fullPath: ['0', 'N2'],
-    nearestNotebookId: 'N2',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   fol1: {
@@ -217,7 +213,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 4),
     lastActivityAt: ts(bulk, 4),
     fullPath: ['0', 'N2', 'fol1'],
-    nearestNotebookId: 'N2',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   fol2: {
@@ -225,7 +220,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 5),
     lastActivityAt: ts(bulk, 9),
     fullPath: ['0', 'N2', 'fol2'],
-    nearestNotebookId: 'N2',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   doc1: {
@@ -233,7 +227,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 6),
     lastActivityAt: ts(bulk, 7),
     fullPath: ['0', 'N2', 'fol2', 'doc1'],
-    nearestNotebookId: 'N2',
     previewText: 'doc1 preview',
     effectiveSettings: { ...spaceDefaultSettings }
   },
@@ -247,7 +240,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 8),
     lastActivityAt: ts(bulk, 8),
     fullPath: ['0', 'N2', 'fol2', 'doc2'],
-    nearestNotebookId: 'N2',
     previewText: 'doc2 preview',
     effectiveSettings: { ...spaceDefaultSettings }
   },
@@ -256,7 +248,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 9),
     lastActivityAt: ts(bulk, 9),
     fullPath: ['0', 'N2', 'fol2', 'doc3'],
-    nearestNotebookId: 'N2',
     previewText: 'doc3 preview',
     effectiveSettings: { ...spaceDefaultSettings }
   },
@@ -265,7 +256,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 10),
     lastActivityAt: ts(bulk, 10),
     fullPath: ['0', 'N2', 'fol3'],
-    nearestNotebookId: 'N2',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   N3: {
@@ -273,7 +263,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 11),
     lastActivityAt: ts(bulk, 12),
     fullPath: ['0', 'N3'],
-    nearestNotebookId: 'N3',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   doc4: {
@@ -281,7 +270,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 12),
     lastActivityAt: ts(bulk, 12),
     fullPath: ['0', 'N3', 'doc4'],
-    nearestNotebookId: 'N3',
     previewText: 'doc4 preview',
     effectiveSettings: { ...spaceDefaultSettings }
   },
@@ -290,7 +278,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 13),
     lastActivityAt: ts(bulk, 13),
     fullPath: ['0', 'N1', 'N4'],
-    nearestNotebookId: 'N4',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   N5: {
@@ -298,7 +285,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 14),
     lastActivityAt: ts(bulk, 14),
     fullPath: ['N5'],
-    nearestNotebookId: 'N5',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   N6: {
@@ -306,7 +292,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 15),
     lastActivityAt: ts(bulk, 23),
     fullPath: ['N6'],
-    nearestNotebookId: 'N6',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   fol4: {
@@ -314,7 +299,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 16),
     lastActivityAt: ts(bulk, 23),
     fullPath: ['N6', 'fol4'],
-    nearestNotebookId: 'N6',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   fol5: {
@@ -322,7 +306,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 17),
     lastActivityAt: ts(bulk, 20),
     fullPath: ['N6', 'fol5'],
-    nearestNotebookId: 'N6',
     effectiveSettings: { ...spaceDefaultSettings }
   },
   doc5: {
@@ -330,7 +313,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 18),
     lastActivityAt: ts(bulk, 20),
     fullPath: ['N6', 'fol5', 'doc5'],
-    nearestNotebookId: 'N6',
     previewText: 'doc5 preview',
     effectiveSettings: { ...spaceDefaultSettings }
   },
@@ -339,7 +321,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 19),
     lastActivityAt: ts(bulk, 19),
     fullPath: ['N6', 'fol5', 'doc6'],
-    nearestNotebookId: 'N6',
     previewText: 'doc6 preview',
     effectiveSettings: { ...spaceDefaultSettings }
   },
@@ -353,7 +334,6 @@ export const baseData = (bulk: number) => ({
     updatedAt: ts(bulk, 21),
     lastActivityAt: ts(bulk, 23),
     fullPath: ['N6', 'fol4', 'doc7'],
-    nearestNotebookId: 'N6',
     previewText: 'doc7 preview',
     effectiveSettings: { ...spaceDefaultSettings }
   },
@@ -518,7 +498,6 @@ const documentScenarios: Scenario[] = [
     expected(bulk) {
       const base = baseData(bulk);
       base['doc2'].fullPath = ['0', 'N3', 'doc2'];
-      base['doc2'].nearestNotebookId = 'N3';
       return base;
     }
   },
@@ -573,7 +552,6 @@ const documentScenarios: Scenario[] = [
     expected(bulk) {
       const base = baseData(bulk);
       base['doc3'].fullPath = ['0', 'N3', 'doc3'];
-      base['doc3'].nearestNotebookId = 'N3';
       base['fol2'].lastActivityAt = base['doc2'].createdAt;
       return base;
     }
@@ -804,9 +782,7 @@ const folderScenarios: Scenario[] = [
     expected(bulk) {
       const base = baseData(bulk);
       base['fol4'].fullPath = ['N5', 'fol4'];
-      base['fol4'].nearestNotebookId = 'N5';
       base['doc7'].fullPath = ['N5', 'fol4', 'doc7'];
-      base['doc7'].nearestNotebookId = 'N5';
       base['N5'].lastActivityAt = base['fol4'].lastActivityAt;
       base['N6'].lastActivityAt = base['fol5'].lastActivityAt;
       return base;
@@ -835,7 +811,6 @@ const folderScenarios: Scenario[] = [
     expected(bulk) {
       const base = baseData(bulk);
       base['fol3'].fullPath = ['0', 'N3', 'fol3'];
-      base['fol3'].nearestNotebookId = 'N3';
       base['N2'].lastActivityAt = base['fol2'].lastActivityAt;
       return base;
     }
@@ -1628,7 +1603,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 25),
       lastActivityAt: ts(bulk, 31),
       fullPath: ['N6', 'fol4', 'fol6'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings4
     },
     doc8: {
@@ -1636,7 +1610,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 26),
       lastActivityAt: ts(bulk, 27),
       fullPath: ['N6', 'fol4', 'fol6', 'doc8'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings4,
 
       previewText: 'doc8 preview'
@@ -1651,7 +1624,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 28),
       lastActivityAt: ts(bulk, 31),
       fullPath: ['N6', 'fol4', 'fol6', 'fol8'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings8
     },
     fol9: {
@@ -1659,7 +1631,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 29),
       lastActivityAt: ts(bulk, 31),
       fullPath: ['N6', 'fol4', 'fol6', 'fol8', 'fol9'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings8
     },
     doc9: {
@@ -1667,7 +1638,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 30),
       lastActivityAt: ts(bulk, 30),
       fullPath: ['N6', 'fol4', 'fol6', 'fol8', 'fol9', 'doc9'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings8,
 
       previewText: 'doc9 preview'
@@ -1677,7 +1647,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 31),
       lastActivityAt: ts(bulk, 31),
       fullPath: ['N6', 'fol4', 'fol6', 'fol8', 'fol9', 'doc10'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings8,
 
       previewText: 'doc10 preview'
@@ -1687,7 +1656,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 32),
       lastActivityAt: ts(bulk, 35),
       fullPath: ['N6', 'fol4', 'fol10'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings4
     },
     doc11: {
@@ -1695,7 +1663,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 33),
       lastActivityAt: ts(bulk, 33),
       fullPath: ['N6', 'fol4', 'fol10', 'doc11'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings4,
 
       previewText: 'doc11 preview'
@@ -1705,7 +1672,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 34),
       lastActivityAt: ts(bulk, 35),
       fullPath: ['N6', 'fol4', 'fol10', 'fol11'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings4
     },
     fol12: {
@@ -1713,7 +1679,6 @@ function extendedData(bulk: number) {
       updatedAt: ts(bulk, 35),
       lastActivityAt: ts(bulk, 35),
       fullPath: ['N6', 'fol4', 'fol10', 'fol11', 'fol12'],
-      nearestNotebookId: 'N6',
       effectiveSettings: effectiveSettings4
     }
   };
@@ -2234,13 +2199,9 @@ const effectiveSettingsScenarios: Scenario[] = [
       base['N5'].lastActivityAt = base['fol8'].lastActivityAt;
       base['fol6'].lastActivityAt = base['annot5'].createdAt;
       base['fol8'].fullPath = ['N5', 'fol8'];
-      base['fol8'].nearestNotebookId = 'N5';
       base['fol9'].fullPath = ['N5', 'fol8', 'fol9'];
-      base['fol9'].nearestNotebookId = 'N5';
       base['doc9'].fullPath = ['N5', 'fol8', 'fol9', 'doc9'];
-      base['doc9'].nearestNotebookId = 'N5';
       base['doc10'].fullPath = ['N5', 'fol8', 'fol9', 'doc10'];
-      base['doc10'].nearestNotebookId = 'N5';
       return base;
     }
   },
@@ -2413,11 +2374,8 @@ const effectiveSettingsScenarios: Scenario[] = [
       const base = extendedData(bulk);
       base['N5'].lastActivityAt = base['fol5'].lastActivityAt;
       base['fol5'].fullPath = ['N5', 'fol5'];
-      base['fol5'].nearestNotebookId = 'N5';
       base['doc5'].fullPath = ['N5', 'fol5', 'doc5'];
-      base['doc5'].nearestNotebookId = 'N5';
       base['doc6'].fullPath = ['N5', 'fol5', 'doc6'];
-      base['doc6'].nearestNotebookId = 'N5';
       return base;
     }
   }
