@@ -6,7 +6,6 @@ import { Id } from 'tinybase/with-schemas';
 type AddNotebookAction = {
   code: 'add-notebook';
   data: {
-    parentId: Id;
     id: Id;
   };
 };

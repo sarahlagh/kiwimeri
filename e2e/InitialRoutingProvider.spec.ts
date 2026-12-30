@@ -16,7 +16,7 @@ test('init route redirects to non default notebook if lastFolder is set to it', 
   page
 }) => {
   await setE2EFixture(page, [
-    { code: 'add-notebook', data: { parentId: 'root', id: '1' } },
+    { code: 'add-notebook', data: { id: '1' } },
     { code: 'set-root-last-folder', data: { id: '1' } }
   ]);
 
@@ -28,9 +28,7 @@ test('init route redirects to non default notebook if lastFolder is set to it', 
 test('init route redirects to non default notebook even if lastFolder missing', async ({
   page
 }) => {
-  await setE2EFixture(page, [
-    { code: 'add-notebook', data: { parentId: 'root', id: '1' } }
-  ]);
+  await setE2EFixture(page, [{ code: 'add-notebook', data: { id: '1' } }]);
 
   await page.goto('/');
 
@@ -41,7 +39,7 @@ test(`init route redirects to ${HOME_ROUTE} last route if rememberLastRoute=true
   page
 }) => {
   await setE2EFixture(page, [
-    { code: 'add-notebook', data: { parentId: 'root', id: '1' } },
+    { code: 'add-notebook', data: { id: '1' } },
     { code: 'add-folder', data: { parentId: '1', id: 'f1' } },
     { code: 'set-root-last-folder', data: { id: 'f1' } }
   ]);
@@ -55,7 +53,7 @@ test(`init route redirects to ${DOCUMENTS_ROUTE} last route if rememberLastRoute
   page
 }) => {
   await setE2EFixture(page, [
-    { code: 'add-notebook', data: { parentId: 'root', id: '1' } },
+    { code: 'add-notebook', data: { id: '1' } },
     { code: 'add-folder', data: { parentId: '1', id: 'f1' } },
     { code: 'add-document', data: { parentId: 'f1', id: 'doc1' } },
     { code: 'set-root-last-folder', data: { id: 'f1' } },
@@ -71,7 +69,7 @@ test('init route redirects to nearest notebook if rememberLastRoute=false (non-d
   page
 }) => {
   await setE2EFixture(page, [
-    { code: 'add-notebook', data: { parentId: 'root', id: '1' } },
+    { code: 'add-notebook', data: { id: '1' } },
     { code: 'add-folder', data: { parentId: '1', id: 'f1' } },
     {
       code: 'set-device-setting',
@@ -88,7 +86,7 @@ test('init route redirects to nearest notebook if rememberLastRoute=false (non-d
   page
 }) => {
   await setE2EFixture(page, [
-    { code: 'add-notebook', data: { parentId: 'root', id: '1' } },
+    { code: 'add-notebook', data: { id: '1' } },
     { code: 'add-folder', data: { parentId: '1', id: 'f1' } },
     { code: 'add-document', data: { parentId: 'f1', id: 'doc1' } },
     { code: 'set-root-last-folder', data: { id: 'f1' } },

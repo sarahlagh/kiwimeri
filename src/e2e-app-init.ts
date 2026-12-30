@@ -15,9 +15,7 @@ if (import.meta.env.DEV) {
       switch (action.code) {
         case 'add-notebook':
           {
-            const { item } = notebooksService.getNewNotebookObj(
-              action.data.parentId
-            );
+            const { item } = notebooksService.getNewNotebookObj();
             collectionService.saveItem(item, action.data.id);
           }
           break;
