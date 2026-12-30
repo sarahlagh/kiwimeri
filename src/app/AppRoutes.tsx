@@ -5,7 +5,7 @@ import {
   VERSION_ROUTE
 } from '@/app/routes';
 import { MenuBrowserList } from '@/features/collection-browser';
-import { NotebooksBrowserList } from '@/features/collection-notebooks-ui';
+import { MenuNotebooksList } from '@/features/collection-notebooks-ui';
 import { lazy } from 'react';
 import { Route, Routes } from 'react-router';
 import MainLayout from './components/MainLayout';
@@ -17,9 +17,7 @@ const AppRoutes = () => (
   <Routes>
     <Route
       path={'/'}
-      element={
-        <MainLayout menuContent={<NotebooksBrowserList showHeader={true} />} />
-      }
+      element={<MainLayout menuContent={<MenuNotebooksList />} />}
     >
       <Route path={INIT_ROUTE} Component={CollectionPage} />
       <Route path={HOME_ROUTE} Component={CollectionPage} />

@@ -117,15 +117,15 @@ const FooterToolbar = ({
   );
 };
 
-const NotebooksBrowserList = ({
-  onSelected,
-  showGoToParent = false,
-  showHeader = false
-}: {
+type NotebooksBrowserListProps = {
   showGoToParent?: boolean;
   onSelected?: (itemId: Id) => void;
-  showHeader?: boolean;
-}) => {
+};
+
+const NotebooksBrowserList = ({
+  onSelected,
+  showGoToParent = false
+}: NotebooksBrowserListProps) => {
   useLoadQuery(fetchNotebooksQuery, {
     parentId: ROOT_COLLECTION
   });
@@ -164,7 +164,6 @@ const NotebooksBrowserList = ({
 
   return (
     <>
-      {showHeader && <ListTopLabel>{<Trans>Notebooks</Trans>}</ListTopLabel>}
       <CollectionItemList
         items={notebooks}
         reorderEnabled={sort.by === 'order'}

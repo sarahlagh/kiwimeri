@@ -6,6 +6,8 @@ import MainMenu, { MainMenuHandle } from './MainMenu';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { getNotificationColor } from '@/core/notifications/notifications';
 import { notifsSvc } from '@/core/notifications/notifications.service';
+import fetchAnnotsConflictsQuery from '@/domain/space-merging/queries/fetchAnnotsConflictsQuery';
+import fetchItemsConflictsQuery from '@/domain/space-merging/queries/fetchItemsConflictsQuery';
 import fetchRemotesQuery from '@/domain/synchronization/queries/fetchRemotesQuery';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
@@ -25,6 +27,8 @@ const MainLayout = ({ menuContent, children }: MainLayoutProps) => {
   const isMinified = useDeviceSetting('minifyMenu');
   useLoadQuery(fetchNotificationsQuery, { all: true });
   useLoadQuery(fetchRemotesQuery, {});
+  useLoadQuery(fetchItemsConflictsQuery, {});
+  useLoadQuery(fetchAnnotsConflictsQuery, {});
 
   // menu ref
   const menuRef = useRef<MainMenuHandle | null>(null);
