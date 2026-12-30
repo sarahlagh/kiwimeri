@@ -2,52 +2,36 @@ import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { CollectionItemType } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
-import notebooksService from '@/domain/collection/notebooks.service';
 import {
-  BrowsableItemResult,
-  CollectionItemBreadcrumb,
   CollectionItemList,
+  ListWithBrowserBreadcrumb,
   useFetchBrowsableItemsQuery,
   useFetchBrowsableItemsQueryParamsState
 } from '@/features/collection-browser';
+import CloseableModal from '@/shared/modals/CloseableModal';
 import {
   IonButton,
   IonButtons,
   IonFooter,
-  IonHeader,
   IonIcon,
-  IonTitle,
   IonToolbar
 } from '@ionic/react';
+import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import React, { useState } from 'react';
+import { Id } from 'tinybase/with-schemas';
 
 const Toolbar = ({
   selected,
   folderId,
   onClick
 }: {
-  selected?: string;
+  selected?: string | null;
   folderId: string;
-  onClick: (
-    role: 'gotonotebooks' | 'rename' | 'choose',
-    newFolderId: string
-  ) => void;
+  onClick: (role: 'rename' | 'choose', newFolderId: string) => void;
 }) => {
-  const notebookId = notebooksService.getNotebookId(folderId);
   return (
     <IonToolbar>
-      <IonButtons slot="start">
-        {/* go to home button */}
-        <IonButton
-          disabled={folderId === ROOT_COLLECTION}
-          onClick={() => {
-            onClick('gotonotebooks', ROOT_COLLECTION);
-          }}
-        >
-          <IonIcon icon={APPICONS.library}></IonIcon>
-        </IonButton>
-      </IonButtons>
       <IonButtons slot="end">
         <IonButton
           onClick={() => {
@@ -57,7 +41,7 @@ const Toolbar = ({
           <IonIcon aria-hidden="true" icon={APPICONS.addGeneric} />
         </IonButton>
         <IonButton
-          disabled={selected === notebookId || !selected}
+          disabled={!selected || selected === folderId}
           onClick={() => {
             onClick('rename', selected!);
           }}
@@ -65,7 +49,8 @@ const Toolbar = ({
           <IonIcon icon={APPICONS.renameAction}></IonIcon>
         </IonButton>
         <IonButton
-          disabled={!selected}
+          // can't promote folder as notebook
+          disabled={!selected || folderId === ROOT_COLLECTION}
           onClick={() => {
             onClick('choose', selected!);
           }}
@@ -80,26 +65,24 @@ const Toolbar = ({
 const restrictTypes = [CollectionItemType.folder, CollectionItemType.notebook];
 
 type ChooseFolderModalProps = {
-  id: string;
-  currentParent: string;
-  currentType: string;
+  itemId: string;
+  initialFolderId: string;
   onClose: (parentId?: string, notebookId?: string) => void;
 } & React.HTMLAttributes<HTMLIonModalElement>;
 
 const ChooseFolderModal = ({
-  id,
-  currentParent,
-  currentType,
+  itemId: id,
+  initialFolderId,
   onClose
 }: ChooseFolderModalProps) => {
-  const [selected, setSelected] = useState<BrowsableItemResult | null>(null);
-  const [itemRenaming, setItemRenaming] = useState<string | undefined>(
+  const [selectedId, setSelectedId] = useState<Id | null>(null);
+  const [renamingItemId, setRenamingItemId] = useState<Id | undefined>(
     undefined
   );
 
   const query = useFetchBrowsableItemsQuery(
     'ChooseFolderModal',
-    currentParent,
+    initialFolderId,
     restrictTypes
   );
   const [parentId, setParentId] = useFetchBrowsableItemsQueryParamsState(
@@ -109,80 +92,59 @@ const ChooseFolderModal = ({
   const finalItems = useQueryResults(query);
 
   return (
-    <>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>
-            {/* TODO allow bigger title even for android*/}
-            <Trans>Choose a new folder</Trans>
-          </IonTitle>
-
-          <IonButtons slot="end">
-            <IonButton onClick={() => onClose()}>
-              <IonIcon icon={APPICONS.closeAction} />
-            </IonButton>
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
-      <IonHeader className="browser-breadcrumb">
-        <CollectionItemBreadcrumb
-          folderId={parentId}
-          onClick={itemId => {
-            setParentId(itemId);
-            setSelected(null);
-            setItemRenaming(undefined);
-          }}
-        />
-      </IonHeader>
-      <CollectionItemList
-        items={finalItems}
-        selected={selected?.id}
-        itemProps={item =>
-          item.id === currentParent
-            ? { style: { fontWeight: 'bold' } }
-            : undefined
-        }
-        itemRenaming={itemRenaming}
-        itemDisabled={item =>
-          currentType === CollectionItemType.folder ? item.id === id : false
-        }
-        onSelectedItem={item => {
-          if (item.id !== currentParent) {
-            setSelected(selected?.id === item.id ? null : item);
-            setItemRenaming(undefined);
+    <CloseableModal title={msg`Choose a new folder`} dismiss={onClose}>
+      <ListWithBrowserBreadcrumb
+        folderId={parentId}
+        showRoot={true}
+        showGoBackBtns={false}
+        onSelected={itemId => {
+          setParentId(itemId);
+          setSelectedId(itemId);
+          setRenamingItemId(undefined);
+        }}
+      >
+        <CollectionItemList
+          items={finalItems}
+          selected={selectedId || undefined}
+          itemProps={item =>
+            item.id === initialFolderId
+              ? { style: { fontWeight: 'bold' } }
+              : undefined
           }
-        }}
-        onClickActions={(e, item) => {
-          // this is the 'go into' click
-          setParentId(item.id);
-          setSelected(null);
-          setItemRenaming(undefined);
-        }}
-        onRenamingDone={() => {
-          setItemRenaming(undefined);
-        }}
-        actionsIcon={APPICONS.goIntoAction}
-      />
-      <IonFooter>
-        <Toolbar
-          selected={selected?.id}
-          folderId={parentId}
-          onClick={(role, newFolderId) => {
-            if (role === 'gotonotebooks') {
-              setParentId(newFolderId);
-              setSelected(null);
-              setItemRenaming(undefined);
-            }
-            if (role === 'rename') {
-              setItemRenaming(itemRenaming ? undefined : newFolderId);
-            }
-            if (role === 'choose') {
-              onClose(newFolderId, newFolderId);
-            }
+          itemRenaming={renamingItemId}
+          itemDisabled={item => item.id === id}
+          onSelectedItem={item => {
+            // 'go into' click
+            setParentId(item.id);
+            setSelectedId(item.id);
+            setRenamingItemId(undefined);
           }}
+          onClickActions={(e, item) => {
+            // 'select' click
+            setSelectedId(selectedId === item.id ? parentId : item.id);
+            setRenamingItemId(undefined);
+          }}
+          onRenamingDone={() => {
+            setRenamingItemId(undefined);
+          }}
+          actionsIcon={APPICONS.goIntoAction}
         />
-      </IonFooter>
-    </>
+        <IonFooter>
+          <Toolbar
+            selected={selectedId}
+            folderId={parentId}
+            onClick={(role, newFolderId) => {
+              if (role === 'rename') {
+                setRenamingItemId(renamingItemId ? undefined : newFolderId);
+              }
+              if (role === 'choose') {
+                onClose(newFolderId, newFolderId);
+              }
+            }}
+          />
+        </IonFooter>
+      </ListWithBrowserBreadcrumb>
+    </CloseableModal>
   );
 };
 export default ChooseFolderModal;

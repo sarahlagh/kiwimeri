@@ -10,15 +10,13 @@ type MoveFolderButtonProps = {
 };
 
 const MoveFolderButton = ({ id, onClose }: MoveFolderButtonProps) => {
-  const currentParent = collectionService.getItemParent(id);
-  const currentType = collectionService.getItemType(id);
+  const itemParentId = collectionService.getItemParent(id);
 
   const [present, dismiss] = useIonModal(ChooseFolderModal, {
-    id,
-    currentType,
-    currentParent,
+    itemId: id,
+    initialFolderId: itemParentId,
     onClose: (parentId?: string) => {
-      if (parentId && parentId !== currentParent) {
+      if (parentId && parentId !== itemParentId) {
         collectionService.setItemParent(id, parentId);
       }
       dismiss(parentId, parentId === undefined ? 'cancel' : 'choose');

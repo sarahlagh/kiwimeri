@@ -61,6 +61,7 @@ const CollectionItemBreadcrumb = ({
       <IonBreadcrumbs
         style={{
           margin: '0',
+          marginLeft: onGoBack ? '0' : '18px',
           marginRight: onGoForward && canGoForward ? '0' : '18px',
           overflowX: 'auto',
           flexWrap: 'nowrap',
