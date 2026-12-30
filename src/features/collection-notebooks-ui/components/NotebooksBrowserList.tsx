@@ -13,6 +13,7 @@ import { CollectionItemList } from '@/features/collection-browser';
 import type { NotebookActionsToolbarProps } from '@/features/collection-item-actions';
 import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
 import IconButton from '@/shared/buttons/IconButton';
+import ListTopLabel from '@/shared/components/ListTopLabel';
 import useItemParentId from '@/shared/hooks/useItemParent';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import useSpaceDefaultSettings from '@/shared/hooks/useSpaceDefaultSettings';
@@ -24,8 +25,8 @@ import {
   IonToolbar,
   useIonPopover
 } from '@ionic/react';
-import { useLingui } from '@lingui/react/macro';
-import { lazy, useState } from 'react';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { lazy, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { getUniqueId } from 'tinybase';
 import { Id } from 'tinybase/with-schemas';
@@ -117,11 +118,13 @@ const FooterToolbar = ({
 };
 
 const NotebooksBrowserList = ({
+  onSelected,
   showGoToParent = false,
-  onSelected
+  showHeader = false
 }: {
   showGoToParent?: boolean;
   onSelected?: (itemId: Id) => void;
+  showHeader?: boolean;
 }) => {
   useLoadQuery(fetchNotebooksQuery, {
     parentId: ROOT_COLLECTION
@@ -145,6 +148,11 @@ const NotebooksBrowserList = ({
   const [selectedItem, setSelectedItem] = useState<NotebookResult | null>();
   const [searchText, setSearchText] = useState<string | null>();
 
+  useEffect(() => {
+    const t = setTimeout(() => setActiveItemId(notebookId));
+    return () => clearTimeout(t);
+  }, [notebookId, setActiveItemId]);
+
   const [presentActions, dismissActions] = useIonPopover(
     NotebookActionsToolbarWrapped,
     {
@@ -156,6 +164,7 @@ const NotebooksBrowserList = ({
 
   return (
     <>
+      {showHeader && <ListTopLabel>{<Trans>Notebooks</Trans>}</ListTopLabel>}
       <CollectionItemList
         items={notebooks}
         reorderEnabled={sort.by === 'order'}
@@ -167,14 +176,13 @@ const NotebooksBrowserList = ({
           setSelectedItem(item as NotebookResult);
           setActiveItemId(item.id);
           setRenamingItemId(undefined);
-          // get the last selected folder in it?
           if (onSelected) {
             onSelected(item.id);
           } else {
             // default behavior
             navigate(GET_FOLDER_ROUTE(item.id));
+            closeMenu();
           }
-          closeMenu();
         }}
         itemRenaming={renamingItemId}
         onRenamingDone={() => {

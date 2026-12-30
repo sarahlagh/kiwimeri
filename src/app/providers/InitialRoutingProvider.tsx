@@ -1,6 +1,7 @@
 import {
   GET_DOCUMENT_ROUTE,
   GET_FOLDER_ROUTE,
+  GET_ITEM_ROUTE,
   INIT_ROUTE,
   isDocumentRoute,
   isHomeRoute
@@ -10,13 +11,43 @@ import collectionService from '@/domain/collection/collection.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import useDeviceSetting from '@/shared/hooks/useDeviceSetting';
-import { ReactNode, useEffect, useMemo } from 'react';
-import { Navigate, useLocation } from 'react-router';
+import { AnyActionArg, ReactNode, useEffect, useMemo, useReducer } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router';
 import RouteContext from '../context/RouteContext';
 
 type InitialRoutingProviderProps = {
   readonly children?: ReactNode;
 };
+
+type UndoRedoStack = [string[], string[]];
+
+// handles history stack but only for folderId
+function folderUndoRedoStackReducer(
+  prevState: UndoRedoStack,
+  ...args: AnyActionArg
+): UndoRedoStack {
+  const [undoStack, redoStack] = prevState;
+  if (args[0] == -1) {
+    if (undoStack.length <= 1) return [...prevState];
+    const poppedEl = undoStack[undoStack.length - 1];
+    return [
+      [...undoStack.toSpliced(undoStack.length - 1, 1)],
+      [...redoStack, poppedEl]
+    ];
+  }
+  if (args[0] == 1) {
+    if (redoStack.length === 0) return [...prevState];
+    const poppedEl = redoStack[redoStack.length - 1];
+    return [
+      [...undoStack, poppedEl],
+      [...redoStack.toSpliced(redoStack.length - 1, 1)]
+    ];
+  }
+  if (args[0] === undoStack[undoStack.length - 1]) {
+    return [...prevState];
+  }
+  return [[...undoStack, ...args], []];
+}
 
 // disables react-compiler here
 // component relies on calling tinybase without hooks (resumeService.getNotebookResumeState(), itemExists...)
@@ -24,6 +55,7 @@ type InitialRoutingProviderProps = {
 const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   'use no memo';
 
+  const navigate = useNavigate();
   const location = useLocation();
   const rememberLastRoute = useDeviceSetting('rememberLastRoute');
 
@@ -33,14 +65,36 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   const documentId = searchParams.get('document') || undefined;
   const docVersionId = searchParams.get('docVersion') || undefined;
 
+  const [[undoStack, redoStack], dispatch] = useReducer(
+    folderUndoRedoStackReducer,
+    [[], []]
+  );
+
+  useEffect(() => {
+    if (!folderId) return;
+    dispatch(folderId);
+  }, [folderId, dispatch]);
+
   const routeContext = useMemo(
     () => ({
       route,
       folder: folderId,
       document: documentId,
-      docVersion: docVersionId
+      docVersion: docVersionId,
+      canGoBack: undoStack.length > 1,
+      canGoForward: redoStack.length > 0,
+      goBack: () => {
+        const lastFolderId = undoStack[undoStack.length - 2];
+        dispatch(-1);
+        navigate(GET_ITEM_ROUTE(lastFolderId, documentId));
+      },
+      goForward: () => {
+        const lastFolderId = redoStack[redoStack.length - 1];
+        dispatch(1);
+        navigate(GET_ITEM_ROUTE(lastFolderId, documentId));
+      }
     }),
-    [route, folderId, documentId, docVersionId]
+    [route, folderId, documentId, docVersionId, undoStack, redoStack, navigate]
   );
 
   useEffect(() => {

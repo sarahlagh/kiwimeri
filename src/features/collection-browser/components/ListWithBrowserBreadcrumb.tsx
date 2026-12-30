@@ -1,9 +1,13 @@
-import { IonHeader, IonLabel } from '@ionic/react';
+import { IonHeader } from '@ionic/react';
 
 import { GET_ITEM_ROUTE } from '@/app/routes';
 
-import { useSearchQuery } from '@/app/context/RouteContext';
+import {
+  useFolderHistoryStack,
+  useSearchQuery
+} from '@/app/context/RouteContext';
 import { useHasLocalConflicts } from '@/features/synchronization-ui';
+import ListTopLabel from '@/shared/components/ListTopLabel';
 import { defineI18nMap } from '@/shared/misc/i18n-utils';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
@@ -25,14 +29,14 @@ const modeLabels = defineI18nMap<BrowserQueryMode>([
 ]);
 
 type ListWithBrowserBreadcrumbProps = {
-  parentId: string;
+  folderId: string;
   documentId?: string;
   showRoot?: boolean;
   onSelected?: CollectionItemListProps['onSelectedItem'];
   readonly children?: ReactNode;
 };
 const ListWithBrowserBreadcrumb = ({
-  parentId: folderId,
+  folderId,
   documentId,
   showRoot = false,
   children
@@ -43,6 +47,9 @@ const ListWithBrowserBreadcrumb = ({
   const query = useSearchQuery();
   const modeIdx = useBrowserMode();
 
+  const { canGoBack, goBack, canGoForward, goForward } =
+    useFolderHistoryStack();
+
   const currentMode = hasConflicts ? 'conflicts' : browserModes[modeIdx];
 
   return (
@@ -51,17 +58,20 @@ const ListWithBrowserBreadcrumb = ({
         <>
           {currentMode === 'browser' ? (
             <CollectionItemBreadcrumb
+              key={folderId}
               minBreadcrumb={0}
               showRoot={showRoot}
               folderId={folderId}
               onClick={item => {
                 navigate(GET_ITEM_ROUTE(item, documentId, query));
               }}
+              canGoBack={canGoBack}
+              canGoForward={canGoForward}
+              onGoBack={goBack}
+              onGoForward={goForward}
             />
           ) : (
-            <IonLabel style={{ lineHeight: '36px', marginLeft: '18px' }}>
-              <i>{modeLabels.get(i18n, currentMode)}</i>
-            </IonLabel>
+            <ListTopLabel>{modeLabels.get(i18n, currentMode)}</ListTopLabel>
           )}
         </>
       </IonHeader>

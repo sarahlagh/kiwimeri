@@ -1,5 +1,6 @@
 import { APPICONS, ROOT_COLLECTION } from '@/constants';
 import collectionService from '@/domain/collection/collection.service';
+import IconButton from '@/shared/buttons/IconButton';
 import {
   IonBreadcrumb,
   IonBreadcrumbs,
@@ -11,6 +12,10 @@ import { ReactNode, useMemo, useState } from 'react';
 
 type CollectionItemBreadcrumbProps = {
   folderId: string;
+  onGoBack?: () => void;
+  canGoBack?: boolean;
+  onGoForward?: () => void;
+  canGoForward?: boolean;
   onClick?: (item: string) => void;
   minBreadcrumb?: number;
   showRoot?: boolean;
@@ -20,74 +25,91 @@ type CollectionItemBreadcrumbProps = {
 
 const CollectionItemBreadcrumb = ({
   folderId,
+  onGoBack,
+  canGoBack,
+  onGoForward,
+  canGoForward,
   onClick,
   minBreadcrumb = 2,
   showRoot = false,
   left
 }: CollectionItemBreadcrumbProps) => {
   // TODO if rename folder, component not rerendered
-  const [maxBreadcrumbs, setMaxBreadcrumbs] = useState<number | undefined>(3);
+  const [maxBreadcrumbs, setMaxBreadcrumbs] = useState<number | undefined>(4);
 
   const breadcrumb = useMemo(
-    () => collectionService.getBreadcrumb(folderId),
+    () =>
+      collectionService
+        .getBreadcrumb(folderId)
+        .filter(id => collectionService.itemExists(id)),
     [folderId]
   );
 
-  const checkedBreadcrumb = breadcrumb.filter(id =>
-    collectionService.itemExists(id)
-  );
-
-  if (checkedBreadcrumb.length < minBreadcrumb) {
+  if (breadcrumb.length < minBreadcrumb) {
     return <></>;
   }
 
   return (
-    <IonBreadcrumbs
-      style={{
-        marginLeft: '18px',
-        overflowX: 'auto',
-        flexWrap: 'nowrap',
-        padding: '0'
-      }}
-      maxItems={maxBreadcrumbs}
-      itemsBeforeCollapse={0}
-      itemsAfterCollapse={2}
-      onIonCollapsedClick={e => {
-        e.stopImmediatePropagation();
-        setMaxBreadcrumbs(undefined);
-      }}
-    >
-      {showRoot && (
-        <IonBreadcrumb>
-          <IonButton
-            fill="clear"
-            onClick={() => {
-              if (onClick) onClick(ROOT_COLLECTION);
-            }}
-          >
-            <IonIcon icon={APPICONS.library} />
-          </IonButton>
-        </IonBreadcrumb>
+    <>
+      {onGoBack && (
+        <IconButton
+          disabled={!canGoBack}
+          icon={APPICONS.left}
+          onClick={onGoBack}
+        />
       )}
-      {checkedBreadcrumb.map((itemId, idx) => (
-        <IonBreadcrumb key={itemId}>
-          {/* bug (?) with routerLink where onIonCollapsedClick doesn't prevent propagation to link
-          so, using onClick on inner button instead
-          and anyway, I don't always want links */}
-          <IonButton
-            fill="clear"
-            color={itemId === folderId ? 'dark' : 'medium'}
-            onClick={() => {
-              if (onClick) onClick(itemId);
-            }}
-          >
-            {idx === 0 && <IonIcon icon={APPICONS.home} />}
-            {idx > 0 && <>{collectionService.getItemTitle(itemId)}</>}
-          </IonButton>
-        </IonBreadcrumb>
-      ))}
-      <IonButtons style={{ marginLeft: 'auto' }}>{left}</IonButtons>
-    </IonBreadcrumbs>
+      <IonBreadcrumbs
+        style={{
+          margin: '0',
+          marginRight: onGoForward && canGoForward ? '0' : '18px',
+          overflowX: 'auto',
+          flexWrap: 'nowrap',
+          padding: '0'
+        }}
+        maxItems={maxBreadcrumbs}
+        itemsBeforeCollapse={1}
+        itemsAfterCollapse={2}
+        onIonCollapsedClick={e => {
+          e.stopImmediatePropagation();
+          setMaxBreadcrumbs(undefined);
+        }}
+      >
+        {showRoot && (
+          <IonBreadcrumb>
+            <IconButton
+              icon={APPICONS.library}
+              onClick={() => {
+                if (onClick) onClick(ROOT_COLLECTION);
+              }}
+            />
+          </IonBreadcrumb>
+        )}
+        {breadcrumb.map((itemId, idx) => (
+          <IonBreadcrumb key={itemId}>
+            <IonButton
+              fill="clear"
+              color={itemId === folderId ? 'dark' : 'medium'}
+              onClick={() => {
+                if (onClick) onClick(itemId);
+              }}
+            >
+              {!showRoot && idx === 0 ? (
+                <IonIcon icon={APPICONS.home} />
+              ) : (
+                <>{collectionService.getItemTitle(itemId)}</>
+              )}
+            </IonButton>
+          </IonBreadcrumb>
+        ))}
+      </IonBreadcrumbs>
+      <IonButtons style={{ marginLeft: 'auto' }}>
+        {onGoForward && canGoForward && (
+          <IconButton icon={APPICONS.right} onClick={onGoForward} />
+        )}
+
+        {left}
+      </IonButtons>
+    </>
   );
 };
 

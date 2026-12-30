@@ -35,7 +35,7 @@ const CollectionPage = () => {
     return (
       <_PageTemplate title={title}>
         <ListWithBrowserBreadcrumb
-          parentId={folderId}
+          folderId={folderId}
           documentId={routeCtx.document}
           showRoot={false}
         >

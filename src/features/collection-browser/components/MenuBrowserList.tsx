@@ -23,7 +23,7 @@ const MenuBrowserList = () => {
 
   return (
     <ListWithBrowserBreadcrumb
-      parentId={parentId}
+      folderId={parentId}
       documentId={documentId}
       showRoot={true}
     >

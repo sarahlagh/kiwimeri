@@ -209,7 +209,7 @@ msgid "Confirm"
 msgstr "Confirm"
 
 #: src/constants.ts:156
-#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:24
+#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:28
 msgid "Conflicts"
 msgstr "Conflicts"
 
@@ -225,7 +225,7 @@ msgstr "Create a new profile"
 msgid "create a note"
 msgstr "create a note"
 
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:106
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:107
 msgid "create new notebook"
 msgstr "create new notebook"
 
@@ -398,7 +398,7 @@ msgid "Format {formatType}"
 msgstr "Format {formatType}"
 
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:84
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:82
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:83
 msgid "go to current folder"
 msgstr "go to current folder"
 
@@ -494,7 +494,7 @@ msgstr "Kiwimeri format (content only)"
 msgid "Kiwimeri format (with history & stats)"
 msgstr "Kiwimeri format (with history & stats)"
 
-#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:23
+#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:27
 msgid "Last consulted documents"
 msgstr "Last consulted documents"
 
@@ -503,7 +503,7 @@ msgstr "Last consulted documents"
 msgid "Last Updated"
 msgstr "Last Updated"
 
-#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:22
+#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:26
 msgid "Last updated documents"
 msgstr "Last updated documents"
 
@@ -657,6 +657,10 @@ msgstr "none"
 #: src/app/components/NotFound.tsx:7
 msgid "Not Found"
 msgstr "Not Found"
+
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:167
+msgid "Notebooks"
+msgstr "Notebooks"
 
 #: src/features/import-export/modals/ConfirmMultipleImportModal.tsx:153
 msgid "Notebooks found in the archive, they will be converted to folders"
@@ -854,7 +858,7 @@ msgid "Show Filters"
 msgstr "Show Filters"
 
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:97
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:93
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:94
 msgid "show search sort filters"
 msgstr "show search sort filters"
 

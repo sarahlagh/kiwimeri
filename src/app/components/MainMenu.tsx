@@ -163,6 +163,7 @@ const MainMenu = ({ menuContent, ref }: MainMenuProps) => {
   const isMinified = useDeviceSetting('minifyMenu');
   const navItems = useMenuNavItems();
 
+  const [isOpen, setIsOpen] = useState(false);
   const [modalNode, setModalNode] = useState<ReactNode | undefined>();
   const [present, dismiss] = useIonModal(Fragment, { children: modalNode });
 
@@ -199,7 +200,10 @@ const MainMenu = ({ menuContent, ref }: MainMenuProps) => {
       className={isMinified ? 'minified-menu' : ''}
       contentId={MAIN_CONTENT_ID}
       type="overlay"
+      swipeGesture={!isOpen}
       ref={menuRef}
+      onIonDidOpen={() => setIsOpen(true)}
+      onIonDidClose={() => setIsOpen(false)}
     >
       {isMinified && <MenuHeaderMinified {...props} />}
       {!isMinified && <MenuHeaderExpanded {...props} />}

@@ -97,7 +97,8 @@ class NotebooksService {
 
   public getNotebookId(itemId: Id): string {
     if (!itemId || itemId === ROOT_COLLECTION) return ROOT_COLLECTION;
-    return space.getCell(P, itemId, 'fullPath')[0] as string;
+    const cell = space.getCell(P, itemId, 'fullPath');
+    return cell ? (cell[0] as string) : itemId;
   }
 }
 

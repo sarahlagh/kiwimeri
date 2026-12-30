@@ -1,7 +1,11 @@
+import type { JSX } from '@ionic/core/components';
 import { IonButton, IonIcon } from '@ionic/react';
 
-type IconButtonProps = { icon: string; disabled?: boolean } & React.HTMLAttributes<HTMLButtonElement> &
-  React.HTMLAttributes<HTMLIonButtonElement>;
+type IconButtonProps = {
+  icon: string;
+} & React.HTMLAttributes<HTMLButtonElement> &
+  React.HTMLAttributes<HTMLIonButtonElement> &
+  JSX.IonButton;
 
 const IconButton = (props: IconButtonProps) => {
   return (

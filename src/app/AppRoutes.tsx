@@ -17,7 +17,9 @@ const AppRoutes = () => (
   <Routes>
     <Route
       path={'/'}
-      element={<MainLayout menuContent={<NotebooksBrowserList />} />}
+      element={
+        <MainLayout menuContent={<NotebooksBrowserList showHeader={true} />} />
+      }
     >
       <Route path={INIT_ROUTE} Component={CollectionPage} />
       <Route path={HOME_ROUTE} Component={CollectionPage} />
