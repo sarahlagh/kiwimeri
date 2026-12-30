@@ -2,26 +2,22 @@ import { useQueryResults } from '@/core/db/queries-helper';
 import { store } from '@/core/db/store';
 import {
   CollectionItem,
-  CollectionItemType
+  isParent,
+  isRoot
 } from '@/domain/collection/collection';
 import collectionService from '@/domain/collection/collection.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import {
   BrowsableItemResult,
-  CollectionItemBreadcrumb,
   CollectionItemList,
+  ListWithBrowserBreadcrumb,
   useFetchBrowsableItemsQuery,
   useFetchBrowsableItemsQueryParamsState
 } from '@/features/collection-browser';
 import { dateToStr } from '@/shared/misc/date-utils';
-import {
-  IonButton,
-  IonButtons,
-  IonFooter,
-  IonHeader,
-  IonTitle,
-  IonToolbar
-} from '@ionic/react';
+import CloseableModal from '@/shared/modals/CloseableModal';
+import { IonButton, IonButtons, IonFooter, IonToolbar } from '@ionic/react';
+import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { SerializedEditorState } from 'lexical';
 import { useMemo, useState } from 'react';
@@ -65,47 +61,37 @@ const SaveSessionModal = ({ onClose }: SaveSessionModalProps) => {
       ];
 
   return (
-    <>
-      <IonHeader>
-        <IonTitle>
-          <Trans>Choose where to save your work</Trans>
-        </IonTitle>
-        <CollectionItemBreadcrumb
-          minBreadcrumb={0}
-          folderId={parentId}
-          onClick={item => {
-            setParentId(item);
+    <CloseableModal
+      title={msg`Choose where to save your work`}
+      dismiss={onClose}
+    >
+      <ListWithBrowserBreadcrumb
+        folderId={parentId}
+        showRoot={true}
+        showGoBackBtns={false}
+        onSelected={itemId => setParentId(itemId)}
+      >
+        <CollectionItemList
+          items={finalItems}
+          onSelectedItem={selected => {
+            if (isParent(selected.type)) {
+              setParentId(selected.id);
+            } else if (selected.id === selectedItem?.id) {
+              // unselect document -> the temp document will be created
+              setSelectedItem(null);
+            } else {
+              setSelectedItem(selected);
+            }
           }}
+          selected={selectedItem?.id}
         />
-      </IonHeader>
-      <CollectionItemList
-        items={finalItems}
-        onSelectedItem={selected => {
-          if (selected.type === CollectionItemType.folder) {
-            setParentId(selected.id);
-          } else if (selected.id === selectedItem?.id) {
-            // unselect document -> the temp document will be created
-            setSelectedItem(null);
-          } else {
-            setSelectedItem(selected);
-          }
-        }}
-        selected={selectedItem?.id}
-      />
+      </ListWithBrowserBreadcrumb>
 
       <IonFooter>
         <IonToolbar>
-          <IonButtons slot="start">
-            <IonButton
-              onClick={() => {
-                onClose();
-              }}
-            >
-              <Trans>Close</Trans>
-            </IonButton>
-          </IonButtons>
           <IonButtons slot="end">
             <IonButton
+              disabled={isRoot(parentId)}
               color={'primary'}
               onClick={() => {
                 const payload: SavePayload = {
@@ -130,7 +116,7 @@ const SaveSessionModal = ({ onClose }: SaveSessionModalProps) => {
           </IonButtons>
         </IonToolbar>
       </IonFooter>
-    </>
+    </CloseableModal>
   );
 };
 

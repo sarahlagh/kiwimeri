@@ -2,7 +2,7 @@ import { settingsService } from '@/domain/collection/collection-settings.service
 import collectionService from '@/domain/collection/collection.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import { statsService } from '@/domain/stats/stats-service';
-import useFolderEffectiveSettings from '@/shared/hooks/useFolderEffectiveSettings';
+import { useFolderEffectiveSettings } from '@/features/collection-shared';
 import {
   IonCard,
   IonCardContent,

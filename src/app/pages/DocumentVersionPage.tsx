@@ -2,7 +2,7 @@ import { useRouteContext } from '@/app/context/RouteContext';
 import { GET_DOCUMENT_ROUTE, VERSION_ROUTE } from '@/app/routes';
 import { APPICONS } from '@/constants';
 import { historyService } from '@/domain/history/history.service';
-import useItemTitle from '@/shared/hooks/useItemTitle';
+import { useItemTitle } from '@/features/collection-shared';
 import LazyComponent from '@/shared/modals/LazyComponent';
 import { IonButton, IonIcon } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';

@@ -1,15 +1,9 @@
 import { APPICONS } from '@/constants';
-import {
-  IonButton,
-  IonButtons,
-  IonHeader,
-  IonIcon,
-  IonTitle,
-  IonToolbar
-} from '@ionic/react';
+import { IonButtons, IonHeader, IonTitle, IonToolbar } from '@ionic/react';
 import { MessageDescriptor } from '@lingui/core';
 import { useLingui } from '@lingui/react/macro';
 import { ReactNode } from 'react';
+import IconButton from '../buttons/IconButton';
 import { NoOP } from '../utils';
 
 type CloseableModalProps = {
@@ -26,9 +20,7 @@ const CloseableModal = ({ title, dismiss, children }: CloseableModalProps) => {
         <IonToolbar>
           <IonTitle>{i18n._(title)}</IonTitle>
           <IonButtons slot="end">
-            <IonButton onClick={() => dismiss()}>
-              <IonIcon icon={APPICONS.closeAction} />
-            </IonButton>
+            <IconButton icon={APPICONS.closeAction} onClick={dismiss} />
           </IonButtons>
         </IonToolbar>
       </IonHeader>

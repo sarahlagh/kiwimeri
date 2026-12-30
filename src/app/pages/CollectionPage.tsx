@@ -4,9 +4,8 @@ import {
   CollectionItemBrowserList,
   ListWithBrowserBreadcrumb
 } from '@/features/collection-browser';
+import { onTitleChangeFn, useItemTitle } from '@/features/collection-shared';
 import { DocumentEditorHandle } from '@/features/document-editor';
-import useItemTitle from '@/shared/hooks/useItemTitle';
-import { onTitleChangeFn } from '@/shared/misc/onTitleChangeFn';
 import LazyComponent from '@/shared/modals/LazyComponent';
 import { IonButton, IonIcon } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';
