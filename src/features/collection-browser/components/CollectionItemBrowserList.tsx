@@ -15,16 +15,16 @@ import collectionService from '@/domain/collection/collection.service';
 import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
 
 import { useSearchQuery } from '@/app/context/RouteContext';
+import { browserModes } from '@/domain/collection/resume-state';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import type { ActionsFromBrowserToolbarProps } from '@/features/collection-item-actions';
+import { useBrowserMode } from '@/features/collection-shared';
 import { useHasLocalConflicts } from '@/features/synchronization-ui';
 import { useLingui } from '@lingui/react/macro';
 import { Dispatch, lazy, SetStateAction, Suspense, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { BrowsableItemResult } from '../browsable-item';
-import useBrowserMode from '../hooks/useBrowserMode';
 import useCollectionItemBrowserListResults, {
-  browserModes,
   BrowserQueryMode
 } from '../hooks/useCollectionItemBrowserListResults';
 import useFolderEffectiveSort from '../hooks/useFolderEffectiveSort';
@@ -232,9 +232,7 @@ const PrivateCollectionItemBrowserList = ({
           setSearchText={setSearchText}
           mode={currentMode}
           nextMode={() => {
-            let idx = modeIdx + 1;
-            if (idx === browserModes.length) idx = 0;
-            resumeService.setRootBrowserMode(idx);
+            resumeService.setNextRootBrowserMode(modeIdx);
           }}
         />
       </IonFooter>

@@ -11,10 +11,13 @@ import notebooksService from '@/domain/collection/notebooks.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
 import { CollectionItemList } from '@/features/collection-browser';
 import type { NotebookActionsToolbarProps } from '@/features/collection-item-actions';
+import {
+  useBrowserMode,
+  useItemParentId,
+  useNotebookId
+} from '@/features/collection-shared';
 import { ExportItemsButton, ImportItemsButton } from '@/features/import-export';
 import IconButton from '@/shared/buttons/IconButton';
-import ListTopLabel from '@/shared/components/ListTopLabel';
-import useItemParentId from '@/shared/hooks/useItemParent';
 import useLoadQuery from '@/shared/hooks/useLoadQuery';
 import useSpaceDefaultSettings from '@/shared/hooks/useSpaceDefaultSettings';
 import LazyComponent from '@/shared/modals/LazyComponent';
@@ -25,12 +28,11 @@ import {
   IonToolbar,
   useIonPopover
 } from '@ionic/react';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 import { lazy, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { getUniqueId } from 'tinybase';
 import { Id } from 'tinybase/with-schemas';
-import useNotebookId from '../hooks/useNotebookId';
 import fetchNotebooksQuery, {
   NotebookResult
 } from '../queries/fetchNotebooksQuery';
@@ -64,6 +66,7 @@ const FooterToolbar = ({
   const [openFilters, setOpenFilters] = useState(false);
   const documentId = useCurrentDocument();
   const documentParentId = useItemParentId(documentId);
+  const modeIdx = useBrowserMode();
 
   // SortFilter belongs to browser and sets sort on parent
   // here we want to set sort not on ROOT_COLLECTION but space settings
@@ -94,6 +97,16 @@ const FooterToolbar = ({
               aria-label={t`show search sort filters`}
               onClick={() => setOpenFilters(!openFilters)}
             />
+            {showGoToParent && (
+              <IconButton
+                icon={APPICONS.circleOptions}
+                aria-label={t`toggle browser mode`}
+                onClick={() => {
+                  setOpenFilters(false);
+                  resumeService.setNextRootBrowserMode(modeIdx);
+                }}
+              />
+            )}
           </IonButtons>
 
           <IonButtons slot="end">

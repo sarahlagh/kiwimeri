@@ -6,6 +6,7 @@ import {
 } from '@/features/collection-browser';
 import { onTitleChangeFn, useItemTitle } from '@/features/collection-shared';
 import { DocumentEditorHandle } from '@/features/document-editor';
+import { useHasLocalConflicts } from '@/features/synchronization-ui';
 import LazyComponent from '@/shared/modals/LazyComponent';
 import { IonButton, IonIcon } from '@ionic/react';
 import { useLingui } from '@lingui/react/macro';
@@ -24,11 +25,14 @@ const CollectionPage = () => {
   const routeCtx = useRouteContext();
   const folderId = useCurrentFolder()!;
   const titleItemId = routeCtx.document || folderId;
+  const hasConflicts = useHasLocalConflicts();
 
   const [showDocumentActions, setShowDocumentActions] = useState(false);
 
-  const title = useItemTitle(titleItemId);
+  const itemTitle = useItemTitle(titleItemId);
   const onTitleChange = onTitleChangeFn(titleItemId);
+
+  const title = hasConflicts ? t`Conflicts` : itemTitle;
 
   if (!routeCtx.document) {
     return (
@@ -37,6 +41,7 @@ const CollectionPage = () => {
           folderId={folderId}
           documentId={routeCtx.document}
           showRoot={false}
+          showTopLabel={hasConflicts ? false : true}
         >
           <CollectionItemBrowserList parentId={folderId} />
         </ListWithBrowserBreadcrumb>
@@ -45,7 +50,7 @@ const CollectionPage = () => {
   }
   return (
     <_PageTemplate
-      title={title}
+      title={itemTitle}
       titleEditable={true}
       onTitleEdited={onTitleChange}
       headerEnd={

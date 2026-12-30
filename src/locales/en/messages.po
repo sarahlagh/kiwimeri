@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/features/timed-writing/components/SaveSessionModal.tsx:63
+#: src/features/timed-writing/components/SaveSessionModal.tsx:59
 msgid " (new)"
 msgstr " (new)"
 
@@ -156,7 +156,7 @@ msgstr "Character Count (Max)"
 msgid "characters"
 msgstr "characters"
 
-#: src/features/collection-item-actions/modals/ChooseFolderModal.tsx:73
+#: src/features/collection-item-actions/modals/ChooseFolderModal.tsx:58
 msgid "Choose"
 msgstr "Choose"
 
@@ -164,7 +164,7 @@ msgstr "Choose"
 msgid "Choose a length for your writing session. Once you start, you must keep writing or all progress will be lost. You will have the option to save your work in a new document once you finish. This feature is inspired by Squibler's Most Dangerous Writing App (https://www.squibler.io/dangerous-writing-prompt-app)."
 msgstr "Choose a length for your writing session. Once you start, you must keep writing or all progress will be lost. You will have the option to save your work in a new document once you finish. This feature is inspired by Squibler's Most Dangerous Writing App (https://www.squibler.io/dangerous-writing-prompt-app)."
 
-#: src/features/collection-item-actions/modals/ChooseFolderModal.tsx:117
+#: src/features/collection-item-actions/modals/ChooseFolderModal.tsx:95
 msgid "Choose a new folder"
 msgstr "Choose a new folder"
 
@@ -172,7 +172,7 @@ msgstr "Choose a new folder"
 msgid "Choose a session length"
 msgstr "Choose a session length"
 
-#: src/features/timed-writing/components/SaveSessionModal.tsx:71
+#: src/features/timed-writing/components/SaveSessionModal.tsx:65
 msgid "Choose where to save your work"
 msgstr "Choose where to save your work"
 
@@ -181,10 +181,6 @@ msgstr "Choose where to save your work"
 #: src/features/notifications-ui/components/Notifications.tsx:172
 msgid "close"
 msgstr "close"
-
-#: src/features/timed-writing/components/SaveSessionModal.tsx:104
-msgid "Close"
-msgstr "Close"
 
 #: src/constants.ts:159
 msgid "collection"
@@ -208,8 +204,8 @@ msgstr "Configure where to synchronize your collection"
 msgid "Confirm"
 msgstr "Confirm"
 
+#: src/app/pages/CollectionPage.tsx:35
 #: src/constants.ts:156
-#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:28
 msgid "Conflicts"
 msgstr "Conflicts"
 
@@ -225,7 +221,7 @@ msgstr "Create a new profile"
 msgid "create a note"
 msgstr "create a note"
 
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:107
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:120
 msgid "create new notebook"
 msgstr "create new notebook"
 
@@ -398,7 +394,7 @@ msgid "Format {formatType}"
 msgstr "Format {formatType}"
 
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:84
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:83
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:86
 msgid "go to current folder"
 msgstr "go to current folder"
 
@@ -494,7 +490,7 @@ msgstr "Kiwimeri format (content only)"
 msgid "Kiwimeri format (with history & stats)"
 msgstr "Kiwimeri format (with history & stats)"
 
-#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:27
+#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:25
 msgid "Last consulted documents"
 msgstr "Last consulted documents"
 
@@ -503,7 +499,7 @@ msgstr "Last consulted documents"
 msgid "Last Updated"
 msgstr "Last Updated"
 
-#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:26
+#: src/features/collection-browser/components/ListWithBrowserBreadcrumb.tsx:24
 msgid "Last updated documents"
 msgstr "Last updated documents"
 
@@ -580,7 +576,7 @@ msgstr "Max log history"
 msgid "menu"
 msgstr "menu"
 
-#: src/features/timed-writing/components/SaveSessionModal.tsx:128
+#: src/features/timed-writing/components/SaveSessionModal.tsx:114
 msgid "Merge"
 msgstr "Merge"
 
@@ -658,7 +654,7 @@ msgstr "none"
 msgid "Not Found"
 msgstr "Not Found"
 
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:167
+#: src/features/collection-notebooks-ui/components/MenuNotebooksList.tsx:13
 msgid "Notebooks"
 msgstr "Notebooks"
 
@@ -793,7 +789,7 @@ msgstr "Rich text editor"
 msgid "Run Now"
 msgstr "Run Now"
 
-#: src/features/timed-writing/components/SaveSessionModal.tsx:128
+#: src/features/timed-writing/components/SaveSessionModal.tsx:114
 msgid "Save"
 msgstr "Save"
 
@@ -843,7 +839,7 @@ msgstr "Session Mode"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/app/pages/CollectionPage.tsx:54
+#: src/app/pages/CollectionPage.tsx:58
 #: src/app/pages/DocumentVersionPage.tsx:43
 msgid "show actions"
 msgstr "show actions"
@@ -858,7 +854,7 @@ msgid "Show Filters"
 msgstr "Show Filters"
 
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:97
-#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:94
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:97
 msgid "show search sort filters"
 msgstr "show search sort filters"
 
@@ -971,7 +967,7 @@ msgstr "This will reset all values that can be reset."
 msgid "This will reset this change"
 msgstr "This will reset this change"
 
-#: src/features/timed-writing/components/SaveSessionModal.tsx:56
+#: src/features/timed-writing/components/SaveSessionModal.tsx:52
 msgid "timed session "
 msgstr "timed session "
 
@@ -997,6 +993,7 @@ msgid "Toggle actions"
 msgstr "Toggle actions"
 
 #: src/features/collection-browser/components/CollectionItemBrowserList.tsx:105
+#: src/features/collection-notebooks-ui/components/NotebooksBrowserList.tsx:103
 msgid "toggle browser mode"
 msgstr "toggle browser mode"
 

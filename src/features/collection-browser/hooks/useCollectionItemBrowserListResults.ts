@@ -2,18 +2,15 @@ import { ROOT_COLLECTION } from '@/constants';
 import { useQueryResults } from '@/core/db/queries-helper';
 import { CollectionItemType } from '@/domain/collection/collection';
 import { settingsService } from '@/domain/collection/collection-settings.service';
+import { browserModes } from '@/domain/collection/resume-state';
 import { conflictsService } from '@/domain/space-merging/conflicts.service';
 import fetchAnnotsConflictsQuery from '@/domain/space-merging/queries/fetchAnnotsConflictsQuery';
 import fetchItemsConflictsQuery from '@/domain/space-merging/queries/fetchItemsConflictsQuery';
+import { useNotebookId } from '@/features/collection-shared';
 import { useEffect } from 'react';
 import { BrowsableItemResult, BrowsableItemSort } from '../browsable-item';
 import fetchBrowsableItemsQuery from '../queries/fetchBrowsableItemsQuery';
 
-export const browserModes = [
-  'browser',
-  'lastActivityAt',
-  'lastOpenedAt'
-] as const;
 export type BrowserQueryMode = (typeof browserModes)[number] | 'conflicts';
 
 export default function useCollectionItemBrowserListResults(
@@ -24,6 +21,7 @@ export default function useCollectionItemBrowserListResults(
 ): BrowsableItemResult[] {
   const itemsConflicts = useQueryResults(fetchItemsConflictsQuery);
   const annotsConflicts = useQueryResults(fetchAnnotsConflictsQuery);
+  const notebookId = useNotebookId(parentId);
   useEffect(() => {
     let opts;
     if (mode === 'browser') {
@@ -37,7 +35,7 @@ export default function useCollectionItemBrowserListResults(
         annotsConflicts
       );
       opts = {
-        parentId: mode === 'conflicts' ? ROOT_COLLECTION : parentId,
+        parentId: mode !== 'conflicts' ? notebookId : ROOT_COLLECTION,
         recursive: true,
         restrictType: CollectionItemType.document,
         itemsConflicts:
@@ -48,7 +46,7 @@ export default function useCollectionItemBrowserListResults(
       };
     }
     fetchBrowsableItemsQuery.loadParams(opts);
-  }, [mode, parentId, itemsConflicts, annotsConflicts]);
+  }, [mode, parentId, itemsConflicts, annotsConflicts, notebookId]);
 
   let sort: BrowsableItemSort;
   //   let limit;

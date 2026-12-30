@@ -54,7 +54,7 @@ class NotebooksService {
     return id;
   }
 
-  public getNewNotebookObj(_parentId: string, title?: string) {
+  public getNewNotebookObj(_parentId?: string, title?: string) {
     const now = Date.now();
     const id = getUniqueId();
     const parentId = _parentId ? _parentId : ROOT_COLLECTION;

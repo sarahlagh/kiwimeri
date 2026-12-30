@@ -7,6 +7,7 @@ import fetchAnnotsConflictsQuery from './queries/fetchAnnotsConflictsQuery';
 import fetchItemsConflictsQuery from './queries/fetchItemsConflictsQuery';
 
 class ConflictsService {
+  // only for tests
   public initConflictQueries() {
     fetchItemsConflictsQuery.initQuery();
     fetchAnnotsConflictsQuery.initQuery();

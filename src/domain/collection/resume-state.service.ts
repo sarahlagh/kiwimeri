@@ -3,6 +3,7 @@ import { space } from '@/core/db/store';
 import { SpaceTables } from '@/core/db/store-constants';
 import { Id } from 'tinybase/with-schemas';
 import {
+  browserModes,
   DocumentResumeState,
   RootResumeState,
   SerializedSelection
@@ -44,6 +45,12 @@ class ResumeStateService {
 
   public setRootBrowserMode(browserMode: number) {
     space.setCell(RS, ROOT_COLLECTION, 'browserMode', browserMode);
+  }
+
+  public setNextRootBrowserMode(modeIdx: number) {
+    let idx = modeIdx + 1;
+    if (idx === browserModes.length) idx = 0;
+    space.setCell(RS, ROOT_COLLECTION, 'browserMode', idx);
   }
 
   public getDocumentResumeState(docId: Id): DocumentResumeState | null {

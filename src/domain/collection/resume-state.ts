@@ -39,3 +39,9 @@ export const resumeStateSchema = {
   lastDocument: { type: 'string' },
   browserMode: { type: 'number' }
 } as const satisfies Record<keyof CollectionResumeStateRow, CellSchema>;
+
+export const browserModes = [
+  'browser',
+  'lastActivityAt',
+  'lastOpenedAt'
+] as const;

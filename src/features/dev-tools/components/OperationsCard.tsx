@@ -1,5 +1,14 @@
+import {
+  CONFLICTS_NOTEBOOK_ID,
+  DEFAULT_NOTEBOOK_ID,
+  ROOT_COLLECTION,
+  tt
+} from '@/constants';
 import { getNativePersisters, space, store } from '@/core/db/store';
+import { SpaceTables } from '@/core/db/store-constants';
 import { notifsSvc } from '@/core/notifications/notifications.service';
+import collectionService from '@/domain/collection/collection.service';
+import notebooksService from '@/domain/collection/notebooks.service';
 import { storageService } from '@/domain/space-merging/storage.service';
 import GenericExportFileButton from '@/shared/buttons/GenericExportFileButton';
 import GenericImportFileButton from '@/shared/buttons/GenericImportFileButton';
@@ -103,6 +112,30 @@ const OperationsCard = () => {
         </IonButton>
         <IonButton onClick={() => notifsSvc.send('info', 'test notif')}>
           send notif
+        </IonButton>
+        <IonButton
+          onClick={() => {
+            if (!collectionService.itemExists(CONFLICTS_NOTEBOOK_ID)) {
+              console.debug('creating conflicts notebook');
+              const { item } = notebooksService.getNewNotebookObj(
+                ROOT_COLLECTION,
+                tt(`conflictsNotebookName`)
+              );
+              collectionService.saveItem(item, CONFLICTS_NOTEBOOK_ID);
+            }
+            collectionService.addDocument(CONFLICTS_NOTEBOOK_ID);
+            const docId = collectionService.addDocument(DEFAULT_NOTEBOOK_ID);
+            const conflictId =
+              collectionService.addDocument(DEFAULT_NOTEBOOK_ID);
+            space.setCell(
+              SpaceTables.Collection,
+              docId,
+              'conflictId',
+              conflictId
+            );
+          }}
+        >
+          create conflicts
         </IonButton>
       </IonButtons>
     </IonCard>
