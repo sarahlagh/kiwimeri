@@ -2,11 +2,13 @@ import {
   GET_DOCUMENT_ROUTE,
   GET_FOLDER_ROUTE,
   GET_ITEM_ROUTE,
-  INIT_ROUTE,
   isDocumentRoute,
-  isHomeRoute
+  isHomeRoute,
+  isInitRoute
 } from '@/app/routes';
 import { ROOT_COLLECTION } from '@/constants';
+import { isRoot } from '@/domain/collection/collection';
+import { settingsService } from '@/domain/collection/collection-settings.service';
 import collectionService from '@/domain/collection/collection.service';
 import notebooksService from '@/domain/collection/notebooks.service';
 import { resumeService } from '@/domain/collection/resume-state.service';
@@ -43,10 +45,18 @@ function folderUndoRedoStackReducer(
       [...redoStack.toSpliced(redoStack.length - 1, 1)]
     ];
   }
-  if (args[0] === undoStack[undoStack.length - 1]) {
+  if (
+    args[0] === undoStack[undoStack.length - 1] ||
+    args[0] === ROOT_COLLECTION
+  ) {
     return [...prevState];
   }
   return [[...undoStack, ...args], []];
+}
+
+function getFallbackNotebook() {
+  const sort = settingsService.getSpaceDefaultSort();
+  return notebooksService.getNotebooks(sort)[0]?.id || ROOT_COLLECTION;
 }
 
 // disables react-compiler here
@@ -109,38 +119,46 @@ const InitialRoutingProvider = ({ children }: InitialRoutingProviderProps) => {
   }, [route, folderId, documentId]);
 
   const state = resumeService.getRootResumeState();
-  const notebookId = notebooksService.getNotebookId(state.lastFolder);
 
-  if (route === INIT_ROUTE) {
-    let target = GET_FOLDER_ROUTE(notebookId);
+  if (isInitRoute(route)) {
+    let target;
     if (rememberLastRoute) {
       const document = state.lastDocument;
       const folder = state.lastFolder;
 
-      if (document && collectionService.itemExists(document)) {
+      if (collectionService.itemExists(document)) {
         target = GET_DOCUMENT_ROUTE(folder, document);
-      } else if (folder && collectionService.itemExists(folder)) {
+      } else if (collectionService.itemExists(folder) && !isRoot(folder)) {
         target = GET_FOLDER_ROUTE(folder);
       }
     }
+    if (!target) {
+      let lastStateNotebookId = notebooksService.getNotebookId(
+        state.lastFolder
+      );
+      if (isRoot(lastStateNotebookId)) {
+        lastStateNotebookId = getFallbackNotebook();
+      }
+      target = GET_FOLDER_ROUTE(lastStateNotebookId);
+    }
     return <Navigate to={target} replace />;
   }
+
   if (isDocumentRoute(route)) {
-    // if no folder, or if folder but doesn't exist
-    if (!folderId || !collectionService.itemExists(folderId)) {
-      if (collectionService.itemExists(notebookId)) {
-        return <Navigate to={GET_FOLDER_ROUTE(notebookId)} replace />;
-      }
-      // current notebook doesn't exist, fallback to first
-      const newNotebookId =
-        notebooksService.getNotebooks()[0]?.id || ROOT_COLLECTION;
-      return <Navigate to={GET_FOLDER_ROUTE(newNotebookId)} replace />;
+    let newFolderId = folderId || ROOT_COLLECTION;
+    if (!collectionService.itemExists(folderId)) {
+      newFolderId = getFallbackNotebook();
     }
-    // if document but doesn't exist
-    if (documentId && !collectionService.itemExists(documentId)) {
-      return <Navigate to={GET_FOLDER_ROUTE(folderId)} replace />;
+    if (!collectionService.itemExists(documentId)) {
+      return <Navigate to={GET_FOLDER_ROUTE(newFolderId)} replace />;
+    }
+    if (newFolderId !== folderId) {
+      return (
+        <Navigate to={GET_DOCUMENT_ROUTE(newFolderId, documentId)} replace />
+      );
     }
   }
+
   return <RouteContext value={routeContext}>{children}</RouteContext>;
 };
 

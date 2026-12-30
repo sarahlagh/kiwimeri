@@ -1,3 +1,4 @@
+import { ROOT_COLLECTION } from '@/constants';
 import { SID, SpaceTables } from '@/core/db/store-constants';
 import { useSpaceCell } from '@/core/db/ui-hooks';
 import { isRoot } from '@/domain/collection/collection';
@@ -12,8 +13,9 @@ function useNotebookId(rowId: Id): string {
     'fullPath',
     SID.space
   );
+  if (!fullPath) return ROOT_COLLECTION;
   if (isRoot(rowId)) return rowId;
-  return fullPath![0] as string;
+  return fullPath[0] as string;
 }
 
 export default useNotebookId;

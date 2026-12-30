@@ -22,7 +22,7 @@ describe('notebooks service', () => {
     const n1 = notebooksService.addNotebook('non default notebook 1');
     const n2 = notebooksService.addNotebook('non default notebook 2', n1);
     expect(notebooksService.getNotebooks()).toHaveLength(2);
-    expect(notebooksService.getNotebooks(n1)).toHaveLength(1);
+    expect(notebooksService.getNotebooks(undefined, n1)).toHaveLength(1);
     expect(collectionService.itemExists(n1!)).toBe(true);
     expect(collectionService.itemExists(n2!)).toBe(true);
   });

@@ -164,7 +164,7 @@ export const isNotebook = (item?: isTypeArg) =>
 export const isDocument = (item?: isTypeArg) =>
   isA(CollectionItemType.document, item);
 
-export const isRoot = (itemId: Id) => itemId === ROOT_COLLECTION;
+export const isRoot = (itemId?: Id) => itemId === ROOT_COLLECTION;
 
 export const APPICONS_PER_TYPE = new Map<CollectionItemTypeValues, string>();
 APPICONS_PER_TYPE.set(CollectionItemType.document, APPICONS.document);

@@ -18,11 +18,11 @@ export const GET_FOLDER_ROUTE = (parent: string, query?: string | null) =>
   `${HOME_ROUTE}?folder=${parent}${query ? '&query=' + encodeURI(query) : ''}`;
 
 export const GET_DOCUMENT_ROUTE = (
-  parent: string,
-  id: string,
+  folderId: string,
+  docId: string,
   query?: string | null
 ) =>
-  `${DOCUMENTS_ROUTE}?folder=${parent}&document=${id}${query ? '&query=' + encodeURI(query) : ''}`;
+  `${DOCUMENTS_ROUTE}?folder=${folderId}&document=${docId}${query ? '&query=' + encodeURI(query) : ''}`;
 
 export const GET_ITEM_ROUTE = (
   parent: string,
@@ -32,6 +32,10 @@ export const GET_ITEM_ROUTE = (
   docId
     ? GET_DOCUMENT_ROUTE(parent, docId, query)
     : GET_FOLDER_ROUTE(parent, query);
+
+export const isInitRoute = (pathname: string) => {
+  return pathname === INIT_ROUTE;
+};
 
 export const isDocumentRoute = (pathname: string) => {
   return pathname === DOCUMENTS_ROUTE;

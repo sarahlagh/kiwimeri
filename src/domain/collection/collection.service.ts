@@ -227,11 +227,11 @@ class CollectionService {
     historyService.restoreDocumentVersion(rowId, latest.id);
   }
 
-  public itemExists(rowId: Id) {
+  public itemExists(rowId?: Id): rowId is Id {
     if (rowId === ROOT_COLLECTION) {
       return true;
     }
-    return space.hasRow(C, rowId);
+    return rowId !== undefined && space.hasRow(C, rowId);
   }
 
   public getItemParent(rowId: Id) {

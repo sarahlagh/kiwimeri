@@ -675,7 +675,10 @@ describe('import service', () => {
       expect(historyService.getVersions(dId)).toHaveLength(0);
       // expect first folders to be notebook
       expect(notebooksService.getNotebooks()).toHaveLength(2);
-      const createdNotebooks = notebooksService.getNotebooks(ROOT_COLLECTION);
+      const createdNotebooks = notebooksService.getNotebooks(
+        undefined,
+        ROOT_COLLECTION
+      );
       expect(createdNotebooks[0].title).toBe('SimpleNotebook1');
       expect(createdNotebooks[0].id).toBe(DEFAULT_NOTEBOOK_ID);
       expect(createdNotebooks[1].title).toBe('SimpleNotebook2');
@@ -697,7 +700,10 @@ describe('import service', () => {
       expect(historyService.getVersions(dId)).toHaveLength(0);
       // expect first folders to be notebook
       expect(notebooksService.getNotebooks()).toHaveLength(2);
-      const createdNotebooks = notebooksService.getNotebooks(ROOT_COLLECTION);
+      const createdNotebooks = notebooksService.getNotebooks(
+        undefined,
+        ROOT_COLLECTION
+      );
       expect(createdNotebooks[0].title).toBe('SimpleNotebook1');
       expect(createdNotebooks[0].id).toBe(DEFAULT_NOTEBOOK_ID);
       expect(createdNotebooks[1].title).toBe('SimpleNotebook2');

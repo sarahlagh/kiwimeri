@@ -81,7 +81,7 @@ class NotebooksService {
     collectionService.setItemTitle(id, title);
   }
 
-  public getNotebooks(parentId?: string, sort?: NotebookSort) {
+  public getNotebooks(sort?: NotebookSort, parentId?: string) {
     if (!sort) {
       sort = { by: 'createdAt', descending: false };
     }
