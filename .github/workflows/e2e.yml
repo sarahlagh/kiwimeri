@@ -16,6 +16,7 @@ jobs:
           cache-dependency-path: '**/yarn.lock'
       - name: Install dependencies
         run: |
+          yarn install --frozen-lockfile
           yarn playwright install --with-deps
       - name: Run Playwright tests
         run: yarn e2e
